@@ -327,6 +327,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                               // table_calendar は旧 material ライブラリの InkWell を使う（理由は legacy_material_host.dart）
                               LegacyMaterialHost(
                                 child: TableCalendar(
+                                  // 渡さないと日付の読み上げ（と曜日の見出し）が英語になる
+                                  locale: Localizations.localeOf(context).toLanguageTag(),
                                   firstDay: DateTime.utc(2000, 1, 1),
                                   lastDay: DateTime.utc(2100, 12, 31),
                                   focusedDay: _focusedDay,
