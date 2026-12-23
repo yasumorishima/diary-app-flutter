@@ -301,5 +301,11 @@
   "a11yPrevMonth": "पिछला महीना",
   "a11yNextMonth": "अगला महीना",
   "a11yPickYearMonth": "वर्ष और महीना चुनें",
-  "a11yCloseHint": "सुझाव बंद करें"
+  "a11yCloseHint": "सुझाव बंद करें",
+  "diaryTown": "डायरी का शहर",
+  "townHint": "जिस दिन आपने लिखा, वह एक ब्लॉक है। घुमाने के लिए खींचें, बड़ा करने के लिए पिंच करें",
+  "townSummary": "{year} का डायरी का शहर। ब्लॉक: {count}",
+  "townPrevEntry": "पिछली प्रविष्टि",
+  "townNextEntry": "अगली प्रविष्टि",
+  "townResetView": "दृश्य रीसेट करें"
 }

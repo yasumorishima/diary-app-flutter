@@ -1241,5 +1241,33 @@
   "a11yCloseHint": "ヒントを閉じる",
   "@a11yCloseHint": {
     "description": "読み上げ用：ヒントを閉じるボタンの名前"
+  },
+  "diaryTown": "日記のまち",
+  "@diaryTown": {
+    "description": "日記のまち（1年分の日記を立体で見る画面）のタイトル"
+  },
+  "townHint": "書いた日がブロックになります。指で回す・2本指で大きく",
+  "@townHint": {
+    "description": "日記のまち: 見かたの説明"
+  },
+  "townSummary": "{year}年の日記のまち。ブロックは{count}こ",
+  "@townSummary": {
+    "description": "読み上げ用：日記のまちの絵が何かを伝える",
+    "placeholders": {
+      "year": {"type": "int"},
+      "count": {"type": "int"}
+    }
+  },
+  "townPrevEntry": "前の日記",
+  "@townPrevEntry": {
+    "description": "読み上げ用：前の日記へ移るボタンの名前"
+  },
+  "townNextEntry": "次の日記",
+  "@townNextEntry": {
+    "description": "読み上げ用：次の日記へ移るボタンの名前"
+  },
+  "townResetView": "向きを元に戻す",
+  "@townResetView": {
+    "description": "読み上げ用：日記のまちの向きと大きさを元に戻すボタンの名前"
   }
 }

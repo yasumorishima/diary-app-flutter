@@ -423,5 +423,11 @@
   "a11yPrevMonth": "이전 달",
   "a11yNextMonth": "다음 달",
   "a11yPickYearMonth": "연도와 월 고르기",
-  "a11yCloseHint": "힌트 닫기"
+  "a11yCloseHint": "힌트 닫기",
+  "diaryTown": "일기 마을",
+  "townHint": "일기를 쓴 날이 블록이 돼요. 끌어서 돌리고, 두 손가락으로 확대",
+  "townSummary": "{year}년 일기 마을. 블록 {count}개",
+  "townPrevEntry": "이전 일기",
+  "townNextEntry": "다음 일기",
+  "townResetView": "시점 초기화"
 }

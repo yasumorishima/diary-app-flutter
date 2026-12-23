@@ -301,5 +301,11 @@
   "a11yPrevMonth": "Bulan sebelumnya",
   "a11yNextMonth": "Bulan berikutnya",
   "a11yPickYearMonth": "Pilih tahun dan bulan",
-  "a11yCloseHint": "Tutup petunjuk"
+  "a11yCloseHint": "Tutup petunjuk",
+  "diaryTown": "Kota Diari",
+  "townHint": "Setiap hari kamu menulis menjadi satu balok. Geser untuk memutar, cubit untuk memperbesar",
+  "townSummary": "Kota Diari {year}. Balok: {count}",
+  "townPrevEntry": "Entri sebelumnya",
+  "townNextEntry": "Entri berikutnya",
+  "townResetView": "Atur ulang tampilan"
 }
