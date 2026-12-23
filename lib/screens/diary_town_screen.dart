@@ -35,6 +35,9 @@ Color townMoodColor(String mood) => switch (mood) {
       _ => const Color(0xFFB9AECB),
     };
 
+/// 開いたときに、少し横からくるっと回って正面に来る
+double _introYaw(double t) => -1.2 * (1 - Curves.easeOutCubic.transform(t));
+
 class _DiaryTownScreenState extends State<DiaryTownScreen>
     with SingleTickerProviderStateMixin {
   final _db = DatabaseService();
@@ -127,10 +130,26 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
             WriteScreen(targetDate: entry.date, existingEntry: entry),
       ),
     );
-    if (result == true && mounted) await _load(keep: entry.date);
+    if (result != true || !mounted) return;
+    // 「書く」画面で別の日に移って保存することもあるので、いま保存した日を見せる
+    final all = await _db.getAllEntries();
+    if (all.isEmpty || !mounted) return;
+    final saved =
+        all.reduce((a, b) => b.updatedAt.isAfter(a.updatedAt) ? b : a);
+    await _load(keep: saved.date);
+  }
+
+  /// 建っている途中でさわられたら、その向きのまま建て終える。
+  /// 見えている形と押した所の判定をずらさないため
+  void _finishIntro() {
+    if (!_intro.isAnimating) return;
+    final cam = _camera.value;
+    _camera.value = cam.copyWith(yaw: cam.yaw + _introYaw(_intro.value));
+    _intro.value = 1;
   }
 
   void _onScaleStart(ScaleStartDetails d) {
+    _finishIntro();
     _gestureStart = _camera.value;
     _gestureFocal = d.localFocalPoint;
   }
@@ -138,10 +157,8 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
   void _onScaleUpdate(ScaleUpdateDetails d, Size size) {
     final cam = _camera.value;
     if (d.pointerCount < 2) {
-      _camera.value = cam.copyWith(
-        yaw: cam.yaw - d.focalPointDelta.dx * 0.008,
-        pitch: cam.pitch + d.focalPointDelta.dy * 0.006,
-      );
+      _camera.value = cam.turn(-d.focalPointDelta.dx * 0.008,
+          d.focalPointDelta.dy * 0.006, size.width, size.height);
       return;
     }
     // つまんだ所が指の下に残るように拡大する
@@ -153,8 +170,8 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
     final pan = d.localFocalPoint -
         center -
         (_gestureFocal - center - _gestureStart.pan) * ratio;
-    // まちを画面の外へ見失わない
-    final limit = size * (zoom / 2);
+    // まちを画面の外へ見失わない。元の大きさに戻したら真ん中に戻る
+    final limit = size * (zoom / 2 * math.min(1, zoom - 1));
     _camera.value = cam.copyWith(
       zoom: zoom,
       pan: Offset(
@@ -342,6 +359,7 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
           onScaleStart: _onScaleStart,
           onScaleUpdate: (d) => _onScaleUpdate(d, size),
           onTapUp: (d) {
+            _finishIntro();
             final hit = TownProjection(_camera.value, size.width, size.height)
                 .hitTest(town.blocks, d.localPosition);
             if (hit != null) setState(() => _selected = hit);
@@ -554,41 +572,21 @@ class _TownPainter extends CustomPainter {
 
   static const _slab = 0.55;
 
-  /// 四角い柱。向こう側の面は見えないので描かない
   void _box(_Mesh mesh, TownProjection p, double x, double y, double hx,
       double hy, double z0, double z1, Color color) {
-    final corners = [
-      (x - hx, y - hy),
-      (x + hx, y - hy),
-      (x + hx, y + hy),
-      (x - hx, y + hy),
-    ];
-    const normals = [(0.0, -1.0), (1.0, 0.0), (0.0, 1.0), (-1.0, 0.0)];
-    final cos = math.cos(p.camera.yaw), sin = math.sin(p.camera.yaw);
-    for (var i = 0; i < 4; i++) {
-      final (nx, ny) = normals[i];
-      final facing = nx * sin + ny * cos;
-      if (facing <= 0) continue;
-      // 左手前から光が当たっている
-      final light = facing * 0.6 - (nx * cos - ny * sin) * 0.8;
-      final (ax, ay) = corners[i];
-      final (bx, by) = corners[(i + 1) % 4];
+    for (final f in p.boxFaces(x, y, hx, hy, z0, z1)) {
+      final light = f.light;
       mesh.quad(
-        p.project(ax, ay, z1),
-        p.project(bx, by, z1),
-        p.project(bx, by, z0),
-        p.project(ax, ay, z0),
-        Color.lerp(color, const Color(0xFF2A1A4A),
-            (0.30 - light * 0.16).clamp(0.05, 0.5))!,
+        f.a,
+        f.b,
+        f.c,
+        f.d,
+        light == null
+            ? Color.lerp(color, Colors.white, 0.22)!
+            : Color.lerp(color, const Color(0xFF2A1A4A),
+                (0.30 - light * 0.16).clamp(0.05, 0.5))!,
       );
     }
-    mesh.quad(
-      p.project(corners[0].$1, corners[0].$2, z1),
-      p.project(corners[1].$1, corners[1].$2, z1),
-      p.project(corners[2].$1, corners[2].$2, z1),
-      p.project(corners[3].$1, corners[3].$2, z1),
-      Color.lerp(color, Colors.white, 0.22)!,
-    );
   }
 
   double _grown(TownBlock b) {
@@ -600,10 +598,9 @@ class _TownPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.clipRect(Offset.zero & size);
-    final turn = 1 - Curves.easeOutCubic.transform(intro.value);
     final cam = camera.value;
     final p = TownProjection(
-        cam.copyWith(yaw: cam.yaw - turn * 1.2), size.width, size.height);
+        cam.copyWith(yaw: cam.yaw + _introYaw(intro.value)), size.width, size.height);
 
     final ground = _Mesh();
     final slab = isDark ? const Color(0xFF4A4058) : const Color(0xFFF3DDF3);
@@ -625,10 +622,6 @@ class _TownPainter extends CustomPainter {
       }
     }
     ground.paint(canvas);
-    for (final island in town.islands) {
-      _paintLabel(canvas, p, island);
-    }
-
     final mesh = _Mesh();
     for (final i in p.backToFront(town.blocks)) {
       final b = town.blocks[i];
@@ -638,6 +631,10 @@ class _TownPainter extends CustomPainter {
           townMoodColor(b.entry.mood));
     }
     mesh.paint(canvas);
+    // 前の島のブロックに隠れないよう、ブロックより後に書く
+    for (final island in town.islands) {
+      _paintLabel(canvas, p, island);
+    }
 
     final i = selected;
     if (i != null && i < town.blocks.length) {
@@ -670,6 +667,19 @@ class _TownPainter extends CustomPainter {
           height: 1,
           fontWeight: FontWeight.w900,
           color: AppTheme.subTextColor(isDark),
+          // ブロックに重なっても読めるように、背景の色でふちどる
+          shadows: [
+            for (final o in const [
+              Offset(1.5, 0),
+              Offset(-1.5, 0),
+              Offset(0, 1.5),
+              Offset(0, -1.5)
+            ])
+              Shadow(
+                  color: isDark ? AppTheme.darkBg : AppTheme.lightBg,
+                  offset: o,
+                  blurRadius: 1),
+          ],
         ),
       ),
       textDirection: TextDirection.ltr,

@@ -50,7 +50,7 @@ class DiaryTown {
   static const int rows = 4;
   static const double islandWidth = 7.6;
   static const double islandDepth = 6.6;
-  static const double gap = 1.6;
+  static const double gap = 2.2;
 
   /// 前後の間は、月の名前を書くので広め
   static const double rowGap = 3.2;
@@ -159,7 +159,22 @@ class TownCamera {
         zoom: (zoom ?? this.zoom).clamp(1.0, maxZoom).toDouble(),
         pan: pan ?? this.pan,
       );
+
+  /// 向きを変える。画面の真ん中に見えている地面を軸にするので、
+  /// 大きくして見ている月が、回したとたんに画面の外へ飛ばない
+  TownCamera turn(double yawBy, double pitchBy, double width, double height) {
+    final next = copyWith(yaw: yaw + yawBy, pitch: pitch + pitchBy);
+    // 全体が見えているときは、まちの真ん中を軸にする
+    if (zoom == 1) return next;
+    final center = TownProjection.centerOf(width, height);
+    final g = TownProjection(this, width, height).groundAt(center);
+    final moved = TownProjection(next, width, height).project(g.dx, g.dy, 0);
+    return next.copyWith(pan: pan + center - moved);
+  }
 }
+
+/// 柱の、見えている 1 つの面。[light] は光の当たりぐあい（上の面は null）
+typedef TownFace = ({Offset a, Offset b, Offset c, Offset d, double? light});
 
 /// カメラと画面の大きさから、地面の座標を画面の座標にする
 class TownProjection {
@@ -210,6 +225,13 @@ class TownProjection {
         origin.dy + scale * ((x * _sin + y * _cos) * _sinP - z * _cosP),
       );
 
+  /// 画面のその場所に見えている地面の座標（[project] の逆）
+  Offset groundAt(Offset at) {
+    final sx = (at.dx - origin.dx) / scale;
+    final sy = (at.dy - origin.dy) / (scale * _sinP);
+    return Offset(sx * _cos + sy * _sin, -sx * _sin + sy * _cos);
+  }
+
   /// 大きいほど手前
   double depth(double x, double y) => x * _sin + y * _cos;
 
@@ -221,24 +243,69 @@ class TownProjection {
     return order;
   }
 
-  /// 押した所のブロックの番号。手前にあるものを優先し、
+  static const _normals = [(0.0, -1.0), (1.0, 0.0), (0.0, 1.0), (-1.0, 0.0)];
+
+  /// 四角い柱の、こちらから見える面（横の面、最後に上の面）。
+  /// 描くのにも、押した所を調べるのにも同じものを使う
+  List<TownFace> boxFaces(
+      double x, double y, double hx, double hy, double z0, double z1) {
+    final corners = [
+      (x - hx, y - hy),
+      (x + hx, y - hy),
+      (x + hx, y + hy),
+      (x - hx, y + hy),
+    ];
+    final top = [for (final (cx, cy) in corners) project(cx, cy, z1)];
+    final bottom = [for (final (cx, cy) in corners) project(cx, cy, z0)];
+    return [
+      for (var i = 0; i < 4; i++)
+        if (_normals[i].$1 * _sin + _normals[i].$2 * _cos > 0)
+          (
+            a: top[i],
+            b: top[(i + 1) % 4],
+            c: bottom[(i + 1) % 4],
+            d: bottom[i],
+            // 左手前から光が当たっている
+            light: (_normals[i].$1 * _sin + _normals[i].$2 * _cos) * 0.6 -
+                (_normals[i].$1 * _cos - _normals[i].$2 * _sin) * 0.8,
+          ),
+      (a: top[0], b: top[1], c: top[2], d: top[3], light: null),
+    ];
+  }
+
+  /// 押した所のブロックの番号。見えている面の上なら必ずそのブロックを、
   /// 小さくて押しにくいので、外れても [slop] 以内なら一番近いものを選ぶ
   int? hitTest(List<TownBlock> blocks, Offset point, {double slop = 18}) {
+    const half = DiaryTown.blockHalf;
     int? near;
     var nearest = slop;
     for (final i in backToFront(blocks).reversed) {
       final b = blocks[i];
+      if (boxFaces(b.x, b.y, half, half, 0, b.height)
+          .any((f) => _inside(f, point))) {
+        return i;
+      }
       final top = project(b.x, b.y, b.height);
       final bottom = project(b.x, b.y, 0);
-      // ブロックは縦の線分に太さを付けたものとみなす
       final y = point.dy.clamp(top.dy, bottom.dy).toDouble();
       final d = (point - Offset(top.dx, y)).distance;
-      if (d <= DiaryTown.blockHalf * scale) return i;
       if (d < nearest) {
         nearest = d;
         near = i;
       }
     }
     return near;
+  }
+
+  static bool _inside(TownFace f, Offset p) {
+    final q = [f.a, f.b, f.c, f.d];
+    var plus = false, minus = false;
+    for (var i = 0; i < 4; i++) {
+      final e = q[(i + 1) % 4] - q[i], v = p - q[i];
+      final cross = e.dx * v.dy - e.dy * v.dx;
+      if (cross > 0) plus = true;
+      if (cross < 0) minus = true;
+    }
+    return !(plus && minus);
   }
 }

@@ -307,5 +307,5 @@
   "townSummary": "Cidade do diário de {year}. Blocos: {count}",
   "townPrevEntry": "Entrada anterior",
   "townNextEntry": "Próxima entrada",
-  "townResetView": "Repor a vista"
+  "townResetView": "Redefinir a visualização"
 }

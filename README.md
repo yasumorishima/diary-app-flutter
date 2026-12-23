@@ -33,25 +33,20 @@
 
 ## 🏙️ 1年分の日記が、まちになる / Your year becomes a town
 
-<table>
-<tr>
-<td align="center" width="50%"><img src="docs/readme/demo-town.webp" width="300" alt="1月から順にブロックが建ち、指で回すとまちがひとまわりする。ブロックを押すとその日の日記が出る"></td>
-<td width="50%">
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/town.png">
+    <img src="docs/readme/demo-town.webp" width="320" alt="1月から順にブロックが建ち、指で回すとまちがひとまわりする。ブロックを押すとその日の日記が出る">
+  </picture>
+</p>
 
-**日記を書いた日が、立体のブロックになって建ちます。**
-
-- 🎨 **色は気分** — たのしい日は黄色、いいかんじの日は緑
-- 📏 **高さは書いた量** — ひとことの日も、ちゃんと建ちます
-- 👆 **指でくるっと回す** — 2本指で大きくできます
-- 📖 **ブロックを押す** — その日の日記が読めます
-
-ひらき方：ふりかえり → 日記のまち
-
-*Every day you wrote is a 3D block: its colour is your mood, its height is how much you wrote. Drag to turn, pinch to zoom, tap to read that day.*
-
-</td>
-</tr>
-</table>
+<p align="center">
+  <b>日記を書いた日が、立体のブロックになって建ちます</b><br>
+  🎨 色は気分　📏 高さは書いた量<br>
+  👆 指でくるっと回す　📖 押すとその日の日記<br>
+  （ふりかえり → 日記のまち）<br>
+  <i>Each day you wrote becomes a 3D block.<br>Colour = mood, height = length. Drag to turn, tap to read.</i>
+</p>
 
 ## 📱 できること / What you can do
 
@@ -206,7 +201,7 @@ This app was developed using **Claude Code** (AI-assisted development tool by An
 <details>
 <summary><b>How the README images were made</b></summary>
 
-The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a 390×844 phone-sized window. The 3D banner is a three.js scene that shows those screenshots on phone models, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner is a still image. The older Play Store screenshots are in `assets/store/`.
+The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a 390×844 phone-sized window. The 3D banner is a three.js scene that shows those screenshots on phone models, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner and the town are still images. The older Play Store screenshots are in `assets/store/`.
 
 </details>
 
