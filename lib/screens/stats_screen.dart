@@ -8,6 +8,7 @@ import '../providers/theme_provider.dart';
 import '../services/streak_service.dart';
 import '../utils/theme.dart';
 import '../widgets/mood_button.dart';
+import 'diary_town_screen.dart';
 import 'year_review_screen.dart';
 
 /// ふりかえり画面（ゆるのり ポップ版・採点や感情分析はなし）
@@ -201,7 +202,9 @@ class _StatsScreenState extends State<StatsScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        _buildYearReviewCard(isDark, l10n),
+        _buildLinkCard(isDark, '🏙️', l10n.diaryTown, const DiaryTownScreen()),
+        const SizedBox(height: 14),
+        _buildLinkCard(isDark, '🎞️', l10n.yearReview, const YearReviewScreen()),
         const SizedBox(height: 14),
         _buildNumbersCard(isDark, l10n),
         const SizedBox(height: 14),
@@ -225,7 +228,8 @@ class _StatsScreenState extends State<StatsScreen> {
     );
   }
 
-  Widget _buildYearReviewCard(bool isDark, AppLocalizations l10n) {
+  Widget _buildLinkCard(
+      bool isDark, String emoji, String title, Widget screen) {
     return Material(
       color: AppTheme.cardColor(isDark),
       borderRadius: BorderRadius.circular(20),
@@ -233,18 +237,18 @@ class _StatsScreenState extends State<StatsScreen> {
         borderRadius: BorderRadius.circular(20),
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => const YearReviewScreen()),
+          MaterialPageRoute(builder: (context) => screen),
         ),
         child: Padding(
           padding: const EdgeInsets.all(18),
           child: Row(
             children: [
-              const ExcludeSemantics(
-                  child: Text('🎞️', style: TextStyle(fontSize: 26))),
+              ExcludeSemantics(
+                  child: Text(emoji, style: const TextStyle(fontSize: 26))),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  l10n.yearReview,
+                  title,
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 16,

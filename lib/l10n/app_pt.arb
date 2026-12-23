@@ -301,5 +301,11 @@
   "a11yPrevMonth": "Mês anterior",
   "a11yNextMonth": "Próximo mês",
   "a11yPickYearMonth": "Escolher ano e mês",
-  "a11yCloseHint": "Fechar a dica"
+  "a11yCloseHint": "Fechar a dica",
+  "diaryTown": "Cidade do diário",
+  "townHint": "Cada dia escrito vira um bloco. Arraste para girar, use dois dedos para ampliar",
+  "townSummary": "Cidade do diário de {year}. Blocos: {count}",
+  "townPrevEntry": "Entrada anterior",
+  "townNextEntry": "Próxima entrada",
+  "townResetView": "Repor a vista"
 }

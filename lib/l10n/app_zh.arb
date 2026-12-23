@@ -423,5 +423,11 @@
   "a11yPrevMonth": "上个月",
   "a11yNextMonth": "下个月",
   "a11yPickYearMonth": "选择年份和月份",
-  "a11yCloseHint": "关闭提示"
+  "a11yCloseHint": "关闭提示",
+  "diaryTown": "日记小镇",
+  "townHint": "写日记的每一天都会变成一个方块。拖动旋转，双指放大",
+  "townSummary": "{year}年的日记小镇。方块：{count}个",
+  "townPrevEntry": "上一篇日记",
+  "townNextEntry": "下一篇日记",
+  "townResetView": "重置视角"
 }

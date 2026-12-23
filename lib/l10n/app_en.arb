@@ -423,5 +423,11 @@
   "a11yPrevMonth": "Previous month",
   "a11yNextMonth": "Next month",
   "a11yPickYearMonth": "Choose year and month",
-  "a11yCloseHint": "Close the hint"
+  "a11yCloseHint": "Close the hint",
+  "diaryTown": "Diary Town",
+  "townHint": "Each day you wrote is a block. Drag to turn, pinch to zoom",
+  "townSummary": "Diary Town for {year}. Blocks: {count}",
+  "townPrevEntry": "Previous entry",
+  "townNextEntry": "Next entry",
+  "townResetView": "Reset the view"
 }

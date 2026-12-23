@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="docs/readme/hero.jpg" alt="連用日記 Daily Diary — サッと書けて、ゆるっと続く。ポップな日記アプリ" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hero.jpg">
+    <img src="docs/readme/hero-3d.webp" alt="連用日記 Daily Diary — サッと書けて、ゆるっと続く。ポップな日記アプリ" width="100%">
+  </picture>
 </p>
 
 <p align="center">
@@ -25,6 +28,28 @@
 <tr>
 <td align="center"><b>① 気分を選ぶ → ② ひとこと書く → ③ 保存</b><br>保存すると紙吹雪でお祝い🎉<br>続けるとスタンプがもらえます</td>
 <td align="center"><b>書いた日記をながめる</b><br>カレンダー・ふりかえり・スタンプ集め<br>ダークモードにも切り替えられます</td>
+</tr>
+</table>
+
+## 🏙️ 1年分の日記が、まちになる / Your year becomes a town
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/readme/demo-town.webp" width="300" alt="1月から順にブロックが建ち、指で回すとまちがひとまわりする。ブロックを押すとその日の日記が出る"></td>
+<td width="50%">
+
+**日記を書いた日が、立体のブロックになって建ちます。**
+
+- 🎨 **色は気分** — たのしい日は黄色、いいかんじの日は緑
+- 📏 **高さは書いた量** — ひとことの日も、ちゃんと建ちます
+- 👆 **指でくるっと回す** — 2本指で大きくできます
+- 📖 **ブロックを押す** — その日の日記が読めます
+
+ひらき方：ふりかえり → 日記のまち
+
+*Every day you wrote is a 3D block: its colour is your mood, its height is how much you wrote. Drag to turn, pinch to zoom, tap to read that day.*
+
+</td>
 </tr>
 </table>
 
@@ -85,6 +110,7 @@
 | **Onboarding** | Quick 3-page intro on first launch, re-viewable from settings |
 | **Statistics** | Writing streaks, mood breakdown by sticker, and activity — playful, no scoring |
 | **Year in Review** | A year of writing in one shareable card (entries, streak, top words) — diary text never included |
+| **Diary Town (3D)** | The year as a 3D town you can turn, zoom and tap — one block per written day (colour = mood, height = length), months laid out like a calendar. Drawn with Flutter's own canvas, no 3D library. Previous / next buttons reach every entry, so it also works with a screen reader; the opening animation is skipped when the device asks for reduced motion |
 | **Search** | Full-text search and tag-based filtering (case-insensitive) |
 | **Random Entry** | Rediscover past entries randomly |
 | **App Lock** | Biometric / screen-lock protection; FLAG_SECURE blocks screenshots and task-switcher thumbnails |
@@ -159,7 +185,7 @@ This app was developed using **Claude Code** (AI-assisted development tool by An
 
 ### What Claude Code Helped With:
 - UI/UX implementation with consistent design patterns
-- Multi-language localization (10 languages, 281 keys)
+- Multi-language localization (10 languages, 308 keys)
 - Dark mode implementation across all screens
 - Bug fixing and code quality improvements
 - Google Play Store preparation
@@ -180,7 +206,7 @@ This app was developed using **Claude Code** (AI-assisted development tool by An
 <details>
 <summary><b>How the README images were made</b></summary>
 
-The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a 390×844 phone-sized window. The banner and the privacy picture are HTML rendered to images. The older Play Store screenshots are in `assets/store/`.
+The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a 390×844 phone-sized window. The 3D banner is a three.js scene that shows those screenshots on phone models, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner is a still image. The older Play Store screenshots are in `assets/store/`.
 
 </details>
 

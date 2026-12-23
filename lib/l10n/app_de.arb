@@ -301,5 +301,11 @@
   "a11yPrevMonth": "Vorheriger Monat",
   "a11yNextMonth": "Nächster Monat",
   "a11yPickYearMonth": "Jahr und Monat wählen",
-  "a11yCloseHint": "Hinweis schließen"
+  "a11yCloseHint": "Hinweis schließen",
+  "diaryTown": "Tagebuchstadt",
+  "townHint": "Jeder Tag mit Eintrag wird ein Block. Ziehen zum Drehen, zwei Finger zum Zoomen",
+  "townSummary": "Tagebuchstadt {year}. Blöcke: {count}",
+  "townPrevEntry": "Vorheriger Eintrag",
+  "townNextEntry": "Nächster Eintrag",
+  "townResetView": "Ansicht zurücksetzen"
 }
