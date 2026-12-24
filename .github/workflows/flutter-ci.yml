@@ -33,7 +33,7 @@ jobs:
         with:
           channel: 'stable'
           # pinned; flutter-update-check.yml opens an issue when a newer stable is out
-          flutter-version: '3.50.0'
+          flutter-version: '3.50.4'
           cache: true
 
       - name: Install dependencies
