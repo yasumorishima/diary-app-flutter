@@ -76,7 +76,7 @@
   <img src="docs/readme/privacy.png" width="100%" alt="日記はスマホの中に保存。使いたい人だけ自分のGoogleドライブにバックアップ。開発者や広告会社には届かない">
 </p>
 
-- All diary entries are stored locally on your device by default — nothing leaves your device unless you opt in
+- All diary entries are stored locally on your device by default — the App itself sends nothing anywhere unless you opt in. If device backup is on, Android also keeps a copy in your own Google account
 - Optional Google Drive backup (v1.0.27+) stores your diary only in your own Google Drive (app-private area, `drive.appdata` scope) — the developer has no server and can never read or collect your diary
 - No ads and no ad SDK (since v1.0.44), so no advertising ID is collected
 - [Privacy Policy](https://yasumorishima.github.io/diary-app-flutter-privacy/)

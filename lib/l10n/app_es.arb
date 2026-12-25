@@ -101,6 +101,8 @@
   "deleteBackupMessage": "¿Eliminar la copia de seguridad del {date}?",
   "cancel": "Cancelar",
   "import": "Importar",
+  "deleteEntryTitle": "Eliminar esta entrada",
+  "deleteEntryMessage": "Se eliminará la entrada del {date}. Esto no se puede deshacer.",
   "deleteConfirmTitle": "Eliminar Todos los Datos",
   "deleteConfirmMessage": "Todos los diarios serán eliminados. Esto no se puede deshacer.\n\n¿Estás seguro?",
   "delete": "Eliminar",

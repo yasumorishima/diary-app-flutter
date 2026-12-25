@@ -101,6 +101,8 @@
   "deleteBackupMessage": "Supprimer la sauvegarde du {date} ?",
   "cancel": "Annuler",
   "import": "Importer",
+  "deleteEntryTitle": "Supprimer cette note",
+  "deleteEntryMessage": "La note du {date} sera supprimée. C'est irréversible.",
   "deleteConfirmTitle": "Tout supprimer",
   "deleteConfirmMessage": "Toutes tes notes seront supprimées. C'est irréversible.\n\nTu confirmes ?",
   "delete": "Supprimer",

@@ -39,6 +39,17 @@ class StreakService {
     return streak;
   }
 
+  /// 記録率（%）。最初の記録から最後の記録までの日数のうち、書いた日の割合。
+  ///
+  /// 日付だけで数える。date には書いた時刻も入るので、そのまま引くと
+  /// 「1日の夜→2日の朝」が 0 日になり、100% を超えてしまう。
+  static double writeRate(List<DiaryEntry> entries) {
+    if (entries.isEmpty) return 0;
+    final days = _uniqueDays(entries).toList()..sort();
+    final span = days.last.difference(days.first).inDays + 1;
+    return days.length / span * 100;
+  }
+
   /// 過去最長の連続日数。
   static int longestStreak(List<DiaryEntry> entries) {
     if (entries.isEmpty) return 0;

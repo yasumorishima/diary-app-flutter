@@ -133,7 +133,12 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
     if (result != true || !mounted) return;
     // 「書く」画面で別の日に移って保存することもあるので、いま保存した日を見せる
     final all = await _db.getAllEntries();
-    if (all.isEmpty || !mounted) return;
+    if (!mounted) return;
+    if (all.isEmpty) {
+      // 最後の 1 件を消して戻ってきた
+      await _load();
+      return;
+    }
     final saved =
         all.reduce((a, b) => b.updatedAt.isAfter(a.updatedAt) ? b : a);
     await _load(keep: saved.date);

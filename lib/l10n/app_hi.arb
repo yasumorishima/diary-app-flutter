@@ -101,6 +101,8 @@
   "deleteBackupMessage": "क्या {date} का बैकअप हटाना है?",
   "cancel": "रद्द करें",
   "import": "इम्पोर्ट",
+  "deleteEntryTitle": "यह डायरी हटाएँ",
+  "deleteEntryMessage": "{date} की डायरी हट जाएगी। इसे वापस नहीं लाया जा सकता।",
   "deleteConfirmTitle": "सारा डेटा हटाएँ",
   "deleteConfirmMessage": "सारी डायरियाँ हट जाएँगी। इसे वापस नहीं लाया जा सकता।\n\nक्या आप पक्का चाहते हैं?",
   "delete": "हटाएँ",

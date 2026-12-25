@@ -30,6 +30,8 @@ class AppConstants {
   static const String prefDriveLastBackupError = 'drive_last_backup_error';
   static const String prefPromptDismissedDate = 'prompt_dismissed_date';
   static const String prefEarnedStamps = 'earned_stamps';
+  /// 1 件ずつ消した日記の控え（`id=消した時刻のミリ秒`）
+  static const String prefDeletedEntries = 'deleted_entries';
 
   // 気分の絵文字（ゆるのり版: 5スタンプ）
   static const List<String> moods = [

@@ -31,6 +31,44 @@ ProgramSession _session(String id) {
 }
 
 void main() {
+  group('withoutDeleted', () {
+    final deletedAt = DateTime(2026, 3, 1, 12);
+    final deleted = {'2026-02-01': deletedAt.millisecondsSinceEpoch};
+
+    test('a deleted entry does not come back through the upload union', () {
+      final merged = unionNewestEntries(
+        local: [_entry('2026-02-02')],
+        remote: withoutDeleted(
+            [_entry('2026-02-01'), _entry('2026-02-02')], deleted),
+      );
+      expect(merged.map((e) => e.id), ['2026-02-02']);
+    });
+
+    test('a deleted entry is not restored', () {
+      final result = mergeEntries(
+          local: [], remote: withoutDeleted([_entry('2026-02-01')], deleted));
+      expect(result.isEmpty, isTrue);
+    });
+
+    test('an entry written again after the deletion is kept', () {
+      final again = _entry('2026-02-01', updatedAt: DateTime(2026, 3, 1, 13));
+      expect(withoutDeleted([again], deleted), [again]);
+      // 消したあと同じ日にこの端末で書き直したもの（ローカル）も残る
+      expect(
+        unionNewestEntries(
+          local: [again],
+          remote: withoutDeleted([_entry('2026-02-01')], deleted),
+        ),
+        [again],
+      );
+    });
+
+    test('broken lines are skipped', () {
+      expect(parseDeletedEntries(['2026-02-01=5', 'x', '=3', 'a=b']),
+          {'2026-02-01': 5});
+    });
+  });
+
   group('buildBackupPayload / parseBackupPayload', () {
     test('v2 round-trip preserves entries and sessions', () {
       final entries = [

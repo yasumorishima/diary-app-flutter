@@ -141,6 +141,30 @@ EntryMergeResult mergeEntries({
   return EntryMergeResult(toInsert: toInsert, toUpdate: toUpdate);
 }
 
+/// この端末で消した日記を、リモートの一覧から除く。
+///
+/// アップロードは和集合なので、除かないと消した日記がバックアップに残り続け、
+/// 復元で戻ってくる。消したあとに（別の端末などで）書き直されたものは残す。
+List<DiaryEntry> withoutDeleted(
+    List<DiaryEntry> remote, Map<String, int> deletedAtMs) {
+  return remote.where((e) {
+    final at = deletedAtMs[e.id];
+    return at == null || e.updatedAt.millisecondsSinceEpoch > at;
+  }).toList();
+}
+
+/// `id=ミリ秒` の並びを読む。壊れた行は飛ばす。
+Map<String, int> parseDeletedEntries(List<String> lines) {
+  final result = <String, int>{};
+  for (final line in lines) {
+    final i = line.lastIndexOf('=');
+    if (i <= 0) continue;
+    final at = int.tryParse(line.substring(i + 1));
+    if (at != null) result[line.substring(0, i)] = at;
+  }
+  return result;
+}
+
 /// アップロード用: ローカルとリモートの和集合（同一 id は updatedAt が新しい方、
 /// 同時刻はローカル優先）。丸ごと上書きで他端末の新しいエントリーを
 /// 失わないための read-merge-write に使う。

@@ -101,6 +101,8 @@
   "deleteBackupMessage": "Delete the backup from {date}?",
   "cancel": "Cancel",
   "import": "Import",
+  "deleteEntryTitle": "Delete this entry",
+  "deleteEntryMessage": "The entry for {date} will be deleted. This cannot be undone.",
   "deleteConfirmTitle": "Delete All Data",
   "deleteConfirmMessage": "All diaries will be deleted. This cannot be undone.\n\nAre you sure?",
   "delete": "Delete",

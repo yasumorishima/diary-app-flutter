@@ -101,6 +101,8 @@
   "deleteBackupMessage": "Backup vom {date} löschen?",
   "cancel": "Abbrechen",
   "import": "Importieren",
+  "deleteEntryTitle": "Diesen Eintrag löschen",
+  "deleteEntryMessage": "Der Eintrag vom {date} wird gelöscht. Das lässt sich nicht rückgängig machen.",
   "deleteConfirmTitle": "Alle Daten löschen",
   "deleteConfirmMessage": "Alle Einträge werden gelöscht. Das lässt sich nicht rückgängig machen.\n\nBist du sicher?",
   "delete": "Löschen",
