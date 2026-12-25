@@ -101,6 +101,8 @@
   "deleteBackupMessage": "Hapus cadangan dari {date}?",
   "cancel": "Batal",
   "import": "Impor",
+  "deleteEntryTitle": "Hapus diari ini",
+  "deleteEntryMessage": "Diari tanggal {date} akan dihapus. Tindakan ini tidak bisa dibatalkan.",
   "deleteConfirmTitle": "Hapus Semua Data",
   "deleteConfirmMessage": "Semua diari akan dihapus. Tindakan ini tidak bisa dibatalkan.\n\nYakin mau lanjut?",
   "delete": "Hapus",

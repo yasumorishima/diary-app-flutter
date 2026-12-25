@@ -101,6 +101,8 @@
   "deleteBackupMessage": "要删除 {date} 的备份吗？",
   "cancel": "取消",
   "import": "导入",
+  "deleteEntryTitle": "删除这篇日记",
+  "deleteEntryMessage": "{date} 的日记将被删除。此操作无法撤销。",
   "deleteConfirmTitle": "删除所有数据",
   "deleteConfirmMessage": "所有日记将被删除。此操作无法撤销。\n\n确定要删除吗？",
   "delete": "删除",

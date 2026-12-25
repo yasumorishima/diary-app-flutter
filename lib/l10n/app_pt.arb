@@ -101,6 +101,8 @@
   "deleteBackupMessage": "Excluir o backup de {date}?",
   "cancel": "Cancelar",
   "import": "Importar",
+  "deleteEntryTitle": "Apagar este diário",
+  "deleteEntryMessage": "O diário de {date} será apagado. Isso não dá para desfazer.",
   "deleteConfirmTitle": "Apagar todos os dados",
   "deleteConfirmMessage": "Todos os diários serão apagados. Isso não dá para desfazer.\n\nTem certeza?",
   "delete": "Apagar",

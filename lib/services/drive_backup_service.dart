@@ -230,8 +230,9 @@ class DriveBackupService with WidgetsBindingObserver {
           final remote = await _downloadBackup(api, existing!.id!);
           final parsed = remote.parsed;
           if (parsed != null) {
-            entries =
-                unionNewestEntries(local: localEntries, remote: parsed.entries);
+            entries = unionNewestEntries(
+                local: localEntries,
+                remote: withoutDeleted(parsed.entries, await _deletedEntries()));
             sessions =
                 unionSessions(local: localSessions, remote: parsed.sessions);
           } else {
@@ -301,7 +302,9 @@ class DriveBackupService with WidgetsBindingObserver {
 
       final db = DatabaseService();
       final localEntries = await db.getAllEntries();
-      final result = mergeEntries(local: localEntries, remote: remote.entries);
+      final result = mergeEntries(
+          local: localEntries,
+          remote: withoutDeleted(remote.entries, await _deletedEntries()));
       // insertEntry は渡した updatedAt を保持する（updateEntry は now で
       // 上書きするため同期用途では使わない）
       for (final entry in [...result.toInsert, ...result.toUpdate]) {
@@ -388,6 +391,23 @@ class DriveBackupService with WidgetsBindingObserver {
       _debounce!.cancel();
       unawaited(backupNow(interactive: false));
     }
+  }
+
+  Future<Map<String, int>> _deletedEntries() async {
+    final prefs = await SharedPreferences.getInstance();
+    return parseDeletedEntries(
+        prefs.getStringList(AppConstants.prefDeletedEntries) ?? const []);
+  }
+
+  /// 日記を 1 件消すときに、消す前に呼ぶ。
+  /// Drive を使っていなくても控える（あとで使い始めたり、別の端末の控えが
+  /// 残っていたりするため）。
+  Future<void> rememberDeleted(String id) async {
+    final deleted = await _deletedEntries();
+    deleted[id] = DateTime.now().millisecondsSinceEpoch;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(AppConstants.prefDeletedEntries,
+        [for (final e in deleted.entries) '${e.key}=${e.value}']);
   }
 
   /// Hive オブジェクトの二重所属を避けるためのコピー

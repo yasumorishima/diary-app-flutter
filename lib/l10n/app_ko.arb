@@ -101,6 +101,8 @@
   "deleteBackupMessage": "{date} 백업을 삭제할까요?",
   "cancel": "취소",
   "import": "가져오기",
+  "deleteEntryTitle": "이 일기 삭제",
+  "deleteEntryMessage": "{date} 일기가 삭제됩니다. 이 작업은 취소할 수 없습니다.",
   "deleteConfirmTitle": "모든 데이터 삭제",
   "deleteConfirmMessage": "모든 일기가 삭제됩니다. 이 작업은 취소할 수 없습니다.\n\n정말 삭제하시겠습니까?",
   "delete": "삭제",

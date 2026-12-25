@@ -436,6 +436,18 @@
   "@import": {
     "description": "インポートボタン"
   },
+  "deleteEntryTitle": "この日の日記を削除",
+  "@deleteEntryTitle": {
+    "description": "書く画面の、開いている日の日記を 1 件消すボタンと確認ダイアログの題名"
+  },
+  "deleteEntryMessage": "{date} の日記を削除します。この操作は取り消せません。",
+  "@deleteEntryMessage": {
+    "description": "日記を 1 件消す前の確認","placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "deleteConfirmTitle": "全データ削除",
   "@deleteConfirmTitle": {
     "description": "削除確認タイトル"

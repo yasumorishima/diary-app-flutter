@@ -68,10 +68,7 @@ class _StatsScreenState extends State<StatsScreen> {
       }
       _recordingDays = uniqueDates.length;
 
-      if (_firstDate != null && _lastDate != null) {
-        final span = _lastDate!.difference(_firstDate!).inDays + 1;
-        _writeRate = (_recordingDays / span) * 100;
-      }
+      _writeRate = StreakService.writeRate(entries);
 
       var totalChars = 0;
       for (final e in entries) {

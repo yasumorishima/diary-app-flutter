@@ -43,6 +43,8 @@ class _WriteScreenState extends State<WriteScreen> {
   String _selectedMood = '';
   bool _isSaving = false;
   bool _promptDismissed = false;
+  // いま開いている日に、保存済みの日記があるか（あるときだけ削除ボタンを出す）
+  bool _hasSavedEntry = false;
   // 未保存変更の検出用（読み込み時点のベースライン）
   String _loadedContent = '';
   String _loadedTags = '';
@@ -60,6 +62,7 @@ class _WriteScreenState extends State<WriteScreen> {
     super.initState();
     _selectedDate = widget.targetDate ?? DateTime.now();
     if (widget.existingEntry != null) {
+      _hasSavedEntry = true;
       _contentController.text = widget.existingEntry!.content;
       _tagsController.text = widget.existingEntry!.tags;
       _selectedMood = widget.existingEntry!.mood;
@@ -125,10 +128,17 @@ class _WriteScreenState extends State<WriteScreen> {
   }
 
   Future<void> _loadEntryForDate(DateTime date) async {
+    // 読み終わるまでは、前の日の「保存済み」を引き継がない
+    setState(() => _hasSavedEntry = false);
     final db = DatabaseService();
     final entry = await db.getEntryByDate(date);
     if (!mounted) return;
+    // 読んでいるあいだに別の日へ移っていたら、その日の読み込みに任せる
+    if (DiaryEntry.generateId(date) != DiaryEntry.generateId(_selectedDate)) {
+      return;
+    }
     setState(() {
+      _hasSavedEntry = entry != null;
       _contentController.text = entry?.content ?? '';
       _tagsController.text = entry?.tags ?? '';
       _selectedMood = entry?.mood ?? '';
@@ -136,6 +146,53 @@ class _WriteScreenState extends State<WriteScreen> {
       _loadedTags = _tagsController.text;
       _loadedMood = _selectedMood;
     });
+  }
+
+  /// 開いている日の日記を 1 件だけ消す（確認してから）
+  Future<void> _deleteDiary() async {
+    final l10n = AppLocalizations.of(context)!;
+    final date = _selectedDate;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.deleteEntryTitle),
+        content: Text(
+            l10n.deleteEntryMessage(DateFormat('yyyy/M/d').format(date))),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _isSaving = true);
+    try {
+      final id = DiaryEntry.generateId(date);
+      // 控えておかないと、Drive のバックアップに残って復元で戻ってくる
+      await DriveBackupService().rememberDeleted(id);
+      await DatabaseService().delete(id);
+      // 自動バックアップが ON なら、Drive の控えからも消す
+      unawaited(DriveBackupService().onEntrySaved());
+      if (mounted) Navigator.of(context).pop(true);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(l10n.deleteError(e.toString())),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
   }
 
   Future<void> _saveDiary() async {
@@ -279,6 +336,21 @@ class _WriteScreenState extends State<WriteScreen> {
                   _buildTagsField(isDark, l10n),
                   const SizedBox(height: 28),
                   _buildBigSave(l10n),
+                  if (_hasSavedEntry) ...[
+                    const SizedBox(height: 20),
+                    Center(
+                      child: TextButton.icon(
+                        onPressed: _isSaving ? null : _deleteDiary,
+                        icon: const Icon(Icons.delete_outline),
+                        label: Text(l10n.deleteEntryTitle),
+                        style: TextButton.styleFrom(
+                          foregroundColor: isDark
+                              ? Colors.red.shade300
+                              : Colors.red.shade700,
+                        ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 24),
                 ],
               ),

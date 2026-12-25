@@ -59,6 +59,29 @@ void main() {
     });
   });
 
+  group('StreakService.writeRate', () {
+    test('empty entries -> 0', () {
+      expect(StreakService.writeRate([]), 0);
+    });
+
+    test('late night then early next morning is two days, not 200%', () {
+      final entries = [
+        entryOn(DateTime(2026, 1, 1, 23)),
+        entryOn(DateTime(2026, 1, 2, 1)),
+      ];
+      expect(StreakService.writeRate(entries), 100);
+    });
+
+    test('one gap day out of four -> 75%', () {
+      final entries = [
+        entryOn(DateTime(2026, 1, 1, 22)),
+        entryOn(DateTime(2026, 1, 2, 9)),
+        entryOn(DateTime(2026, 1, 4, 7)),
+      ];
+      expect(StreakService.writeRate(entries), 75);
+    });
+  });
+
   group('StreakService.longestStreak', () {
     test('empty -> 0', () {
       expect(StreakService.longestStreak([]), 0);
