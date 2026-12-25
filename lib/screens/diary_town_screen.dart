@@ -642,7 +642,8 @@ class _TownPainter extends CustomPainter {
     }
   }
 
-  /// 月の名前を、見ている側の島のふちに、地面に寝かせて書く
+  /// 月の名前を、見ている側の島のふちに、地面に寝かせて書く。
+  /// 向きによっては前の島のブロックに重なるので、下に背景色の札を敷く
   void _paintLabel(Canvas canvas, TownProjection p, TownIsland island) {
     final quarter = (p.camera.yaw / (math.pi / 2)).round();
     final a = -quarter * math.pi / 2;
@@ -655,9 +656,12 @@ class _TownPainter extends CustomPainter {
     final right = p.project(island.x + dx + math.cos(a),
             island.y + dy + math.sin(a), -_slab) -
         o;
-    final down = p.project(island.x + dx - math.sin(a),
+    final flat = p.project(island.x + dx - math.sin(a),
             island.y + dy + math.cos(a), -_slab) -
         o;
+    // 低い角度から見ると文字がつぶれて読めないので、起こして書く
+    final sinP = math.sin(p.camera.pitch);
+    final down = Offset(flat.dx, flat.dy * math.max(1, 0.75 / sinP));
     const px = 20.0;
     final text = TextPainter(
       text: TextSpan(
@@ -666,20 +670,7 @@ class _TownPainter extends CustomPainter {
           fontSize: px,
           height: 1,
           fontWeight: FontWeight.w900,
-          color: AppTheme.subTextColor(isDark),
-          // ブロックに重なっても読めるように、背景の色でふちどる
-          shadows: [
-            for (final o in const [
-              Offset(1.5, 0),
-              Offset(-1.5, 0),
-              Offset(0, 1.5),
-              Offset(0, -1.5)
-            ])
-              Shadow(
-                  color: isDark ? AppTheme.darkBg : AppTheme.lightBg,
-                  offset: o,
-                  blurRadius: 1),
-          ],
+          color: AppTheme.textColor(isDark),
         ),
       ),
       textDirection: TextDirection.ltr,
@@ -693,6 +684,18 @@ class _TownPainter extends CustomPainter {
         0, 0, 1, 0, //
         o.dx, o.dy, 0, 1,
       ]));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(
+            center: Offset.zero,
+            width: text.width + px * 0.6,
+            height: text.height + px * 0.3),
+        const Radius.circular(px * 0.4),
+      ),
+      Paint()
+        ..color = (isDark ? AppTheme.darkBg : AppTheme.lightBg)
+            .withValues(alpha: 0.85),
+    );
     text.paint(canvas, Offset(-text.width / 2, -text.height / 2));
     canvas.restore();
     text.dispose();

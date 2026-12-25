@@ -259,6 +259,23 @@ void main() {
       expect(find.textContaining('つぎの日'), findsOneWidget);
     });
 
+    testWidgets('横や低い角度に回しても、12か月の名前はブロックの上に札つきで書く', (tester) async {
+      await pump(tester, three);
+      final canvas = find.byWidgetPredicate((w) => w is Semantics && w.properties.image == true);
+      for (final drag in const [Offset.zero, Offset(150, 0), Offset(0, -160)]) {
+        await tester.drag(canvas, drag);
+        await tester.pumpAndSettle();
+        // 札（角丸）→ 文字 の組が、12 か月分
+        var labels = paints;
+        for (var m = 0; m < 12; m++) {
+          labels = labels
+            ..rrect()
+            ..paragraph();
+        }
+        expect(find.descendant(of: canvas, matching: find.byType(CustomPaint)), labels);
+      }
+    });
+
     testWidgets('日記が無いときは、書いてみようと出す', (tester) async {
       await pump(tester, []);
       expect(find.text('日記がまだありません'), findsOneWidget);
