@@ -405,6 +405,19 @@ class DriveBackupService with WidgetsBindingObserver {
   Future<void> rememberDeleted(String id) async {
     final deleted = await _deletedEntries();
     deleted[id] = DateTime.now().millisecondsSinceEpoch;
+    await _saveDeletedEntries(deleted);
+  }
+
+  /// 消した日記をファイルから戻したときに呼ぶ。控えが残っていると、
+  /// あとで Drive から復元するときにその日だけ抜けてしまう。
+  Future<void> forgetDeleted(Iterable<String> ids) async {
+    final deleted = await _deletedEntries();
+    final before = deleted.length;
+    ids.forEach(deleted.remove);
+    if (deleted.length != before) await _saveDeletedEntries(deleted);
+  }
+
+  Future<void> _saveDeletedEntries(Map<String, int> deleted) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(AppConstants.prefDeletedEntries,
         [for (final e in deleted.entries) '${e.key}=${e.value}']);

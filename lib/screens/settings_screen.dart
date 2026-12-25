@@ -510,6 +510,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       for (final entry in entriesToImport) {
         await _db.insertEntry(entry);
       }
+      await DriveBackupService().forgetDeleted(entriesToImport.map((e) => e.id));
 
       // プログラムセッション（v2）は id で上書き復元
       // （1件の失敗で残りを道連れにしない: 旧実装と同じ per-item ガード）

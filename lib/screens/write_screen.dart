@@ -43,8 +43,8 @@ class _WriteScreenState extends State<WriteScreen> {
   String _selectedMood = '';
   bool _isSaving = false;
   bool _promptDismissed = false;
-  // いま開いている日に、保存済みの日記があるか（あるときだけ削除ボタンを出す）
-  bool _hasSavedEntry = false;
+  // いま開いている、保存済みの日記の id（あるときだけ削除ボタンを出す）
+  String? _savedEntryId;
   // 未保存変更の検出用（読み込み時点のベースライン）
   String _loadedContent = '';
   String _loadedTags = '';
@@ -62,7 +62,12 @@ class _WriteScreenState extends State<WriteScreen> {
     super.initState();
     _selectedDate = widget.targetDate ?? DateTime.now();
     if (widget.existingEntry != null) {
-      _hasSavedEntry = true;
+      _savedEntryId = widget.existingEntry!.id;
+      // 日記の日は id が正。date は時刻つきで、時差のある所で開くと前後の日に
+      // ずれるので、そのまま使うと別の日の日記を上書き・削除してしまう
+      if (DiaryEntry.generateId(_selectedDate) != _savedEntryId) {
+        _selectedDate = DateTime.tryParse(_savedEntryId!) ?? _selectedDate;
+      }
       _contentController.text = widget.existingEntry!.content;
       _tagsController.text = widget.existingEntry!.tags;
       _selectedMood = widget.existingEntry!.mood;
@@ -129,7 +134,7 @@ class _WriteScreenState extends State<WriteScreen> {
 
   Future<void> _loadEntryForDate(DateTime date) async {
     // 読み終わるまでは、前の日の「保存済み」を引き継がない
-    setState(() => _hasSavedEntry = false);
+    setState(() => _savedEntryId = null);
     final db = DatabaseService();
     final entry = await db.getEntryByDate(date);
     if (!mounted) return;
@@ -138,7 +143,7 @@ class _WriteScreenState extends State<WriteScreen> {
       return;
     }
     setState(() {
-      _hasSavedEntry = entry != null;
+      _savedEntryId = entry?.id;
       _contentController.text = entry?.content ?? '';
       _tagsController.text = entry?.tags ?? '';
       _selectedMood = entry?.mood ?? '';
@@ -151,6 +156,8 @@ class _WriteScreenState extends State<WriteScreen> {
   /// 開いている日の日記を 1 件だけ消す（確認してから）
   Future<void> _deleteDiary() async {
     final l10n = AppLocalizations.of(context)!;
+    final id = _savedEntryId;
+    if (id == null) return;
     final date = _selectedDate;
     final ok = await showDialog<bool>(
       context: context,
@@ -174,7 +181,6 @@ class _WriteScreenState extends State<WriteScreen> {
     if (ok != true || !mounted) return;
     setState(() => _isSaving = true);
     try {
-      final id = DiaryEntry.generateId(date);
       // 控えておかないと、Drive のバックアップに残って復元で戻ってくる
       await DriveBackupService().rememberDeleted(id);
       await DatabaseService().delete(id);
@@ -336,7 +342,7 @@ class _WriteScreenState extends State<WriteScreen> {
                   _buildTagsField(isDark, l10n),
                   const SizedBox(height: 28),
                   _buildBigSave(l10n),
-                  if (_hasSavedEntry) ...[
+                  if (_savedEntryId != null) ...[
                     const SizedBox(height: 20),
                     Center(
                       child: TextButton.icon(
