@@ -24,7 +24,7 @@ class AppTheme {
   static const Color lightBg = Color(0xFFFFF7FB);
   static const Color lightCard = Color(0xFFFFFFFF);
   static const Color lightText = Color(0xFF2B2B3A);
-  static const Color lightSubText = Color(0xFF8A8AA0);
+  static const Color lightSubText = Color(0xFF6B6B82);
 
   // ダーク（暗すぎない、グレープ寄りのポップ暗色）
   static const Color darkBg = Color(0xFF241F2B);
