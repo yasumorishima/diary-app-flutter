@@ -368,7 +368,7 @@ class _RandomScreenState extends State<RandomScreen> {
                               Expanded(
                                 child: FilledButton.icon(
                                   onPressed: _loadRandomEntry,
-                                  icon: const Icon(Icons.shuffle, color: Colors.white),
+                                  icon: const Icon(Icons.shuffle),
                                   label: Text(l10n.randomTryAgain),
                                   style: FilledButton.styleFrom(
                                     padding: const EdgeInsets.all(16),

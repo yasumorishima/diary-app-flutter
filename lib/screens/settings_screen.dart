@@ -913,7 +913,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           width: 28,
           height: 28,
           decoration: BoxDecoration(
-            color: Colors.green.shade700,
+            color: AppTheme.successFill,
             shape: BoxShape.circle,
           ),
           child: Center(

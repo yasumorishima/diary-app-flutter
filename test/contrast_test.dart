@@ -78,6 +78,15 @@ void main() {
   test('ホームと紫の背景の字', () {
     final pairs = <String, (Color, Color)>{
       '連続日数': (AppTheme.popPinkText, Colors.white),
+      '紫のボタンと、白の上の紫の字': (AppTheme.popGrape, Colors.white),
+      '選んだ日（ダーク）': (
+        AppTheme.darkTheme.colorScheme.onPrimary,
+        AppTheme.darkTheme.colorScheme.primary
+      ),
+      '検索の選んでいる側（ダーク）': (
+        Colors.black,
+        AppTheme.darkTheme.colorScheme.secondary
+      ),
       for (final c in [
         AppTheme.menuCalendar,
         AppTheme.menuReview,

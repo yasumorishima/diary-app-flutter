@@ -263,7 +263,10 @@ class _SearchScreenState extends State<SearchScreen> {
                         label: Text(
                           l10n.keyword,
                           style: TextStyle(
-                            color: isDark ? Colors.white : Colors.black,
+                            // 選んでいる側は明るい色の上にのる
+                            color: isDark && _searchType != 'keyword'
+                                ? Colors.white
+                                : Colors.black,
                           ),
                         ),
                         icon: Icon(
@@ -276,7 +279,10 @@ class _SearchScreenState extends State<SearchScreen> {
                         label: Text(
                           l10n.tags,
                           style: TextStyle(
-                            color: isDark ? Colors.white : Colors.black,
+                            // 選んでいる側は明るい色の上にのる
+                            color: isDark && _searchType != 'tag'
+                                ? Colors.white
+                                : Colors.black,
                           ),
                         ),
                         icon: Icon(

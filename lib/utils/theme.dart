@@ -15,7 +15,8 @@ class AppTheme {
   static const Color popSky2 = Color(0xFF5C9BFF);
   static const Color popMint = Color(0xFF43D19E);
   static const Color popMint2 = Color(0xFF6BCB77);
-  static const Color popGrape = Color(0xFF8A5CFF);
+  // 白い字をのせる・白の上の字に使う。0xFF8A5CFF だと白との比が 4.15 で足りない
+  static const Color popGrape = Color(0xFF7A4BF0);
   static const Color popGrapeShadow = Color(0xFF6A3FE0);
   static const Color popOrange = Color(0xFFFFB03B);
 
