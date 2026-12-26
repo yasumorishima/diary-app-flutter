@@ -73,6 +73,8 @@ class _StampsScreenState extends State<StampsScreen> {
           ),
         ),
         child: SafeArea(
+          // 上は見出しの色を時計の所まで伸ばす（ほかの画面と同じ）
+          top: false,
           child: Column(
             children: [
               _buildHeader(isDark, l10n),
@@ -90,7 +92,8 @@ class _StampsScreenState extends State<StampsScreen> {
 
   Widget _buildHeader(bool isDark, AppLocalizations l10n) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(8, 12, 20, 20),
+      padding: EdgeInsets.fromLTRB(
+          4, MediaQuery.of(context).padding.top + 8, 16, 18),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
