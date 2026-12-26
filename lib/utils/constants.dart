@@ -6,7 +6,7 @@ class AppConstants {
   // アプリ情報
   static const String appName = 'Daily Diary';
   // pubspec.yaml の version と同じにする（test/app_version_test.dart が確かめる）
-  static const String appVersion = '1.0.47';
+  static const String appVersion = '1.0.48';
 
   // こども向け学習サイト（ICP 上の静的サイト）。
   // ホームと設定の 2 箇所から開くので定数に置く。

@@ -4,7 +4,10 @@ import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:diary_app/l10n/app_localizations.dart';
+import 'package:diary_app/models/diary_entry.dart';
 import 'package:diary_app/screens/home_screen.dart';
+import 'package:diary_app/services/database_service.dart';
 import 'package:diary_app/utils/constants.dart';
 
 import 'package:diary_app/main.dart' as app;
@@ -59,7 +62,73 @@ void main() {
       expect(find.textContaining('Write today'), findsOneWidget);
     }
 
-    // 撮影用に書いた設定を端末に残さない。
+    // 1 件だけ消す: 今日の日記を開く → 削除ボタン → 確認 → 今日だけ消える
+    final l10n = AppLocalizations.of(tester.element(home))!;
+    final db = DatabaseService();
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day, 12);
+    final yesterday = DateTime(now.year, now.month, now.day - 1, 12);
+    for (final (date, text) in [
+      (yesterday, kLocale == 'ja' ? '図書館で本を 2 冊借りた。' : 'Borrowed two books.'),
+      (today, kLocale == 'ja' ? '公園を散歩した。空がきれいだった。' : 'Took a walk in the park.'),
+    ]) {
+      await db.insertEntry(DiaryEntry(
+          id: DiaryEntry.generateId(date), date: date, content: text));
+    }
+
+    Future<void> until(bool Function() done, String what) async {
+      final end = DateTime.now().add(const Duration(seconds: 30));
+      while (DateTime.now().isBefore(end)) {
+        await tester.pump(const Duration(milliseconds: 500));
+        if (done()) return;
+      }
+      await binding.takeScreenshot('delete_stuck_${kLocale}_$kTheme');
+      fail('時間切れ: $what');
+    }
+
+    // 画面が切り替わる途中のタップは落ちることがあるので、開くまで押し直す
+    Future<void> tapUntil(Finder target, Finder next, String what) async {
+      for (var i = 0; i < 4 && next.evaluate().isEmpty; i++) {
+        if (target.evaluate().isEmpty) break;
+        await tester.ensureVisible(target);
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.tap(target, warnIfMissed: false);
+        for (var j = 0; j < 12 && next.evaluate().isEmpty; j++) {
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+      }
+      await until(() => next.evaluate().isNotEmpty, what);
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    final button = find.text(l10n.deleteEntryTitle);
+    final dialog = find.byType(AlertDialog);
+    await tapUntil(
+        find.text('＋ ${l10n.writeTodayButton}'), button, '削除ボタンが出ない');
+    await tester.ensureVisible(button);
+    await tester.pump(const Duration(seconds: 1));
+    await binding.takeScreenshot('delete_button_${kLocale}_$kTheme');
+
+    await tapUntil(button, dialog, '確認が出ない');
+    await binding.takeScreenshot('delete_confirm_${kLocale}_$kTheme');
+
+    // やめたら消えない
+    await tester.tap(find.text(l10n.cancel));
+    await until(() => dialog.evaluate().isEmpty, '確認が閉じない');
+    expect((await db.getAllEntries()).length, 2);
+
+    await tapUntil(button, dialog, '確認が出ない（2 回目）');
+    await tester.tap(find.text(l10n.delete));
+    await until(() => button.evaluate().isEmpty, 'ホームへ戻らない');
+    expect((await db.getAllEntries()).map((e) => e.id),
+        [DiaryEntry.generateId(yesterday)],
+        reason: '今日だけが消えるはず');
+    await tester.pump(const Duration(seconds: 1));
+    await binding.takeScreenshot('delete_done_${kLocale}_$kTheme');
+
+    // 撮影用に書いた日記と設定を端末に残さない。
+    await db.deleteAllEntries();
+    await prefs.remove('deleted_entries');
     await prefs.remove('locale');
     await prefs.remove('theme_mode');
   });
