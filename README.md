@@ -54,7 +54,7 @@
 <tr>
 <td align="center" width="33%"><img src="docs/readme/home.png" width="230" alt="ホーム画面"><br><b>ホーム</b><br>気分スタンプと「きょうのお題」<br>（お題は使わなくてもOK）</td>
 <td align="center" width="33%"><img src="docs/readme/calendar.png" width="230" alt="カレンダー画面"><br><b>カレンダー</b><br>書いた日に印がつく<br>日付をタップで読み返し</td>
-<td align="center" width="33%"><img src="docs/readme/review.png" width="230" alt="ふりかえり画面"><br><b>ふりかえり</b><br>続いた日数や<br>気分のわりあいをグラフで</td>
+<td align="center" width="33%"><img src="docs/readme/review.png" width="230" alt="ふりかえり画面"><br><b>ふりかえり</b><br>続いた日数や<br>気分のわりあいがわかる</td>
 </tr>
 <tr>
 <td align="center"><img src="docs/readme/stamps.png" width="230" alt="スタンプ集め画面"><br><b>スタンプ集め</b><br>10こ・30こ書いたり、何日も続けたりで<br>ごほうびスタンプ</td>
@@ -96,11 +96,12 @@
 |---------|-------------|
 | **10 Language Support** | 🇯🇵 Japanese, 🇺🇸 English, 🇨🇳 Chinese, 🇰🇷 Korean, 🇪🇸 Spanish, 🇧🇷 Portuguese, 🇮🇳 Hindi, 🇮🇩 Indonesian, 🇫🇷 French, 🇩🇪 German |
 | **Dark Mode** | Full dark mode support with system preference detection |
+| **Readable Text** | Text colours on the coloured headers, buttons, notices and cards are chosen for a contrast ratio of at least 4.5:1 in light and dark mode; `test/contrast_test.dart` checks the main colour pairs |
 | **Offline-First** | All data stored locally on device — no account needed, works fully offline |
 | **Calendar View** | Visual calendar with mood indicators and quick navigation |
 | **Mood Stickers** | One-tap mood stickers on the home and writing screens |
 | **Daily Prompt** | A light, optional prompt each day — dismiss it anytime, write however you like |
-| **Save Celebration** | A little confetti and streak cheer when you save — keeps it fun |
+| **Save Celebration** | A little confetti and streak cheer when you save — keeps it fun. When the device asks for reduced motion, the card stays up just as long, without the confetti |
 | **Stamp Collection** | Collect reward stamps as you keep writing (entry-count & streak milestones) |
 | **Onboarding** | Quick 3-page intro on first launch, re-viewable from settings |
 | **Statistics** | Writing streaks, mood breakdown by sticker, and activity — playful, no scoring |
@@ -130,7 +131,7 @@
 | **Monetization** | None — no ads and no in-app purchases (AdMob was removed in v1.0.44) |
 | **Localization** | Flutter intl (ARB files) |
 | **Architecture** | Single-codebase cross-platform |
-| **Testing** | flutter_test — unit tests for model + Hive database layer |
+| **Testing** | flutter_test — unit and widget tests (model, Hive database layer, screen-reader labels, text contrast) |
 | **CI/CD** | GitHub Actions (analyze + test + emulator tests and the signed AAB → Google Play release here; store-listing updates from the private repo) |
 
 </details>
@@ -142,7 +143,7 @@ GitHub Actions in this repository:
 
 - **Flutter CI** (`flutter-ci.yml`): `flutter analyze` + `flutter test` + a debug APK build on every push and pull request to `main` (and on pushes to `ccr-**` cloud-session branches), and a check that `pubspec.lock` is up to date
 - **Release** (`release.yml`): when a push to `main` carries a `pubspec.yaml` version that has no `v<version>` tag yet (i.e. a version-bump PR is merged), builds the signed release AAB, checks that no AdMob is left in it and that it carries the upload-key signature (`scripts/build_release.sh`), publishes it to Google Play production and tags `v<version>`. A manual run with `publish` off does the same build and checks without publishing. Signing keys and the service account are Secrets of the `production` environment, which only `main` can use
-- **Integration Test** (`integration-test.yml`): Android emulator (API 34, KVM) — a device audit of every screen (each tappable control must have a name), home screenshots in three themes/languages, and the E2E flow (mood sticker → write & save → save celebration → stamp collection)
+- **Integration Test** (`integration-test.yml`): Android emulator (API 34, KVM) — a device audit of every screen (each tappable control must have a name), screenshots of the main screens (Japanese light, Japanese dark, English light), and the E2E flow (mood sticker → write & save → save celebration → stamp collection)
 - **A11y TTS measure** (`a11y-tts.yml`): on pull requests that change the strings or the probe, the emulator's TTS reads the screen-reader strings and the audio is measured (TalkBack itself is not in the emulator image)
 - **A11y speech capture** (`a11y-speech.yml`): manual dispatch → collects what a screen reader would receive (order, text, live-region events) through a profile-only accessibility service
 - **Flutter update check** (`flutter-update-check.yml`): weekly; when a newer stable Flutter is out, it tries pub get / analyze / test / a debug build with it and opens an issue with the results
@@ -180,7 +181,7 @@ This app was developed using **Claude Code** (AI-assisted development tool by An
 
 ### What Claude Code Helped With:
 - UI/UX implementation with consistent design patterns
-- Multi-language localization (10 languages, 308 keys)
+- Multi-language localization (10 languages, 310 keys)
 - Dark mode implementation across all screens
 - Bug fixing and code quality improvements
 - Google Play Store preparation
@@ -201,7 +202,7 @@ This app was developed using **Claude Code** (AI-assisted development tool by An
 <details>
 <summary><b>How the README images were made</b></summary>
 
-The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a 390×844 phone-sized window. The 3D banner is a three.js scene that shows those screenshots on phone models, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner and the town are still images. The older Play Store screenshots are in `assets/store/`.
+The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a 390×844 phone-sized window. The 3D banner is an HTML/CSS 3D scene that shows those screenshots on phones, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner and the town are still images. The older Play Store screenshots are in `assets/store/`.
 
 </details>
 
