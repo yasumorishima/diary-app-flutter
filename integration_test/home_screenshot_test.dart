@@ -9,12 +9,17 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:diary_app/models/diary_entry.dart';
 import 'package:diary_app/screens/calendar_screen.dart';
+import 'package:diary_app/screens/diary_town_screen.dart';
 import 'package:diary_app/screens/home_screen.dart';
 import 'package:diary_app/screens/lock_screen.dart';
+import 'package:diary_app/screens/onboarding_screen.dart';
 import 'package:diary_app/screens/past_today_screen.dart';
 import 'package:diary_app/screens/random_screen.dart';
 import 'package:diary_app/screens/search_screen.dart';
 import 'package:diary_app/screens/settings_screen.dart';
+import 'package:diary_app/screens/stamps_screen.dart';
+import 'package:diary_app/screens/stats_screen.dart';
+import 'package:diary_app/screens/year_review_screen.dart';
 import 'package:diary_app/services/database_service.dart';
 import 'package:diary_app/utils/constants.dart';
 import 'package:diary_app/widgets/celebration.dart';
@@ -163,7 +168,41 @@ void main() {
     final pastToday = find.byType(PastTodayScreen);
     await tapUntil(find.text(l10n.pastToday), pastToday, '過去の今日が開かない');
     await shotAndPop(pastToday, 'past_today_entry');
+
+    // 色つきの見出しの画面（去年の分があるうちに撮ると、年の切り替えも写る）
+    for (final (screen, name) in <(Widget, String)>[
+      (const StampsScreen(), 'stamps'),
+      (const StatsScreen(), 'stats'),
+      (const DiaryTownScreen(), 'town'),
+      (const YearReviewScreen(), 'year_review'),
+    ]) {
+      unawaited(Navigator.of(tester.element(home))
+          .push(MaterialPageRoute<void>(builder: (_) => screen)));
+      final page = find.byType(screen.runtimeType);
+      await until(() => page.evaluate().isNotEmpty, '$name が開かない');
+      await tester.pump(const Duration(seconds: 2));
+      await shotAndPop(page, name);
+    }
     await db.delete(DiaryEntry.generateId(lastYear));
+
+    // 初回の案内 3 枚
+    unawaited(Navigator.of(tester.element(home)).push(
+        MaterialPageRoute<void>(builder: (_) => const OnboardingScreen())));
+    final guide = find.byType(OnboardingScreen);
+    for (final (i, title) in [
+      l10n.onboard1Title,
+      l10n.onboard2Title,
+      l10n.onboard3Title,
+    ].indexed) {
+      await until(() => find.text(title).evaluate().isNotEmpty, '案内 ${i + 1} が出ない');
+      await tester.pump(const Duration(seconds: 1));
+      if (i == 2) {
+        await shotAndPop(guide, 'onboard3');
+      } else {
+        await binding.takeScreenshot('onboard${i + 1}_${kLocale}_$kTheme');
+        await tester.tap(find.text(l10n.onboardNext));
+      }
+    }
 
     // ロック画面（認証は呼ばない）
     unawaited(Navigator.of(tester.element(home)).push(MaterialPageRoute<void>(

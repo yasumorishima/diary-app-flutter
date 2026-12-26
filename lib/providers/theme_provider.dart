@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../utils/theme.dart';
 
 /// テーマモード管理プロバイダー
 class ThemeProvider extends ChangeNotifier {
@@ -36,12 +37,8 @@ class ThemeProvider extends ChangeNotifier {
   /// ステータスバーのアイコン色を現在のテーマに合わせる。
   /// ダーク時はヘッダーが暗色になるため light アイコン、ライト時は dark アイコン。
   void _applySystemOverlay() {
-    final dark = isDarkMode;
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
-      statusBarBrightness: dark ? Brightness.dark : Brightness.light,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+        AppTheme.systemOverlay(darkIcons: !isDarkMode));
   }
 
   ThemeProvider() {

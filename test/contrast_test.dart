@@ -101,7 +101,32 @@ void main() {
         ...AppTheme.headerGradient,
       ])
         '明るい色 $c': (AppTheme.inkOnPop, c),
+      // 端の色だけでなく、間の色も見る
+      for (final (name, g) in [
+        ('スタンプと 1 年', AppTheme.stampsGradient),
+        ('まち', AppTheme.townGradient),
+        ('ふりかえり', AppTheme.reviewGradient),
+        ('案内 1', AppTheme.headerGradient),
+        ('案内 3', AppTheme.onboardLastGradient),
+      ])
+        for (final t in [0.0, 0.25, 0.5, 0.75, 1.0]) ...{
+          '$name $t': (AppTheme.inkOnPop, Color.lerp(g[0], g[1], t)!),
+          for (final isDark in [false, true])
+            '$name の見出し $t $isDark': (
+              AppTheme.headerText(isDark),
+              Color.lerp(AppTheme.dimForDark(g, isDark)[0],
+                  AppTheme.dimForDark(g, isDark)[1], t)!
+            ),
+        },
       for (final isDark in [false, true]) ...{
+        for (final (name, c) in [
+          ('日記の数', AppTheme.statEntries(isDark)),
+          ('連続', AppTheme.statStreak(isDark)),
+          ('今月', AppTheme.statMonth(isDark)),
+          ('文字数', AppTheme.statChars(isDark)),
+        ])
+          'ふりかえりの$name $isDark': (c, AppTheme.cardColor(isDark)),
+        'タグ $isDark': (AppTheme.stampsTitle(isDark), AppTheme.tagBg(isDark)),
         'お題 $isDark': (AppTheme.promptText(isDark), AppTheme.promptBg(isDark)),
         'お題の見出し $isDark': (
           AppTheme.promptLabel(isDark),
@@ -134,6 +159,20 @@ void main() {
   test('画面で、読めない組み合わせの色をじかに使っていない', () {
     final bad = RegExp(r'Colors\.(red|green|orange)(Accent)?\s*[,;:)]');
     for (final f in sources) {
+      expect(bad.allMatches(f.readAsStringSync()), isEmpty, reason: f.path);
+    }
+  });
+
+  test('色つきの見出しの画面で、字や印の色に白をじかに使っていない', () {
+    final bad = RegExp(r'(\bcolor|iconEnabledColor): Colors\.white(70)?\s*[,)]');
+    for (final name in [
+      'stamps',
+      'diary_town',
+      'stats',
+      'year_review',
+      'onboarding'
+    ]) {
+      final f = File('lib/screens/${name}_screen.dart');
       expect(bad.allMatches(f.readAsStringSync()), isEmpty, reason: f.path);
     }
   });

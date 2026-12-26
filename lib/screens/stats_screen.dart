@@ -142,14 +142,14 @@ class _StatsScreenState extends State<StatsScreen> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: AppTheme.dimForDark(
-              const [AppTheme.popSky2, AppTheme.popMint], isDark),
+              AppTheme.reviewGradient, isDark),
         ),
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       child: Row(
         children: [
           IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
+            icon: Icon(Icons.arrow_back, color: AppTheme.headerText(isDark)),
             tooltip: l10n.a11yBack,
             onPressed: () => Navigator.pop(context),
           ),
@@ -157,10 +157,10 @@ class _StatsScreenState extends State<StatsScreen> {
             child: Text(
               '✨ ${l10n.reviewTitle}',
               semanticsLabel: l10n.reviewTitle,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
-                color: Colors.white,
+                color: AppTheme.headerText(isDark),
               ),
             ),
           ),
@@ -298,17 +298,18 @@ class _StatsScreenState extends State<StatsScreen> {
           Row(
             children: [
               tile('📖', '$_totalEntries', l10n.statsTotalEntries,
-                  AppTheme.popSky),
+                  AppTheme.statEntries(isDark)),
               tile('🔥', '$_currentStreak', l10n.statsCurrentStreak,
-                  AppTheme.popOrange),
+                  AppTheme.statStreak(isDark)),
             ],
           ),
           const SizedBox(height: 16),
           Row(
             children: [
               tile('🗓️', '$_thisMonth', l10n.statsThisMonth,
-                  AppTheme.popPink2),
-              tile('✍️', '$_avgChars', l10n.statsAvgChars, AppTheme.popMint),
+                  AppTheme.statMonth(isDark)),
+              tile('✍️', '$_avgChars', l10n.statsAvgChars,
+                  AppTheme.statChars(isDark)),
             ],
           ),
         ],
@@ -443,9 +444,7 @@ class _StatsScreenState extends State<StatsScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 decoration: BoxDecoration(
-                  color: isDark
-                      ? const Color(0xFF3A2E44)
-                      : const Color(0xFFFFE3F4),
+                  color: AppTheme.tagBg(isDark),
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
@@ -454,9 +453,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    color: isDark
-                        ? const Color(0xFFE6A8D6)
-                        : const Color(0xFFC65CB0),
+                    color: AppTheme.stampsTitle(isDark),
                   ),
                 ),
               );

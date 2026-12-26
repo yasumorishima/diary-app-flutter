@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,9 +20,19 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final _controller = PageController();
   int _page = 0;
+  bool _isDark = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _isDark = Theme.of(context).brightness == Brightness.dark;
+  }
 
   @override
   void dispose() {
+    // 時計・電池の色を、元の画面に合わせて戻す
+    SystemChrome.setSystemUIOverlayStyle(
+        AppTheme.systemOverlay(darkIcons: !_isDark));
     _controller.dispose();
     super.dispose();
   }
@@ -54,25 +65,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final pages = [
       _OnboardPage(
         emoji: '📔',
-        bg: const [AppTheme.popPink, AppTheme.popYellow],
+        bg: AppTheme.headerGradient,
         title: l10n.onboard1Title,
         body: l10n.onboard1Body,
       ),
       _OnboardPage(
         emoji: '😆',
-        bg: const [AppTheme.popSky2, AppTheme.popMint],
+        bg: AppTheme.reviewGradient,
         title: l10n.onboard2Title,
         body: l10n.onboard2Body,
       ),
       _OnboardPage(
         emoji: '🎈',
-        bg: const [AppTheme.popGrape, AppTheme.popPink2],
+        bg: AppTheme.onboardLastGradient,
         title: l10n.onboard3Title,
         body: l10n.onboard3Body,
       ),
     ];
 
-    return Scaffold(
+    final page = Scaffold(
       body: Stack(
         children: [
           PageView(
@@ -89,7 +100,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: Text(
                 l10n.onboardSkip,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppTheme.inkOnPop,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -113,7 +124,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       height: 8,
                       decoration: BoxDecoration(
                         color:
-                            Colors.white.withValues(alpha: on ? 1 : 0.5),
+                            AppTheme.inkOnPop.withValues(alpha: on ? 1 : 0.5),
                         borderRadius: BorderRadius.circular(4),
                       ),
                     );
@@ -156,6 +167,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ],
       ),
     );
+    // 案内はダークでも明るい背景なので、時計・電池は濃い色にする
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.systemOverlay(darkIcons: true),
+      child: page,
+    );
   }
 }
 
@@ -197,7 +213,7 @@ class _OnboardPage extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w900,
-                  color: Colors.white,
+                  color: AppTheme.inkOnPop,
                 ),
               ),
               const SizedBox(height: 16),
@@ -208,7 +224,7 @@ class _OnboardPage extends StatelessWidget {
                   fontSize: 16,
                   height: 1.5,
                   fontWeight: FontWeight.w600,
-                  color: Colors.white.withValues(alpha: 0.95),
+                  color: AppTheme.inkOnPop,
                 ),
               ),
             ],
