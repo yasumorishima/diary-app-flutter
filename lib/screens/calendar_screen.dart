@@ -9,6 +9,7 @@ import 'write_screen.dart';
 import '../widgets/language_dialog.dart';
 import '../widgets/mood_button.dart';
 import '../widgets/legacy_material_host.dart';
+import '../utils/theme.dart';
 
 /// カレンダー画面
 class CalendarScreen extends StatefulWidget {
@@ -136,9 +137,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark
-                ? [const Color(0xFF2c3e50), const Color(0xFF34495e)]
-                : [const Color(0xFF667eea), const Color(0xFF764ba2)],
+            colors: AppTheme.purpleGradient(isDark),
           ),
         ),
         child: SafeArea(
@@ -360,6 +359,16 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                       color: Theme.of(context).colorScheme.primary,
                                       shape: BoxShape.circle,
                                     ),
+                                    selectedTextStyle: TextStyle(
+                                      color: Theme.of(context).colorScheme.onPrimary,
+                                      fontSize: 16,
+                                    ),
+                                    todayTextStyle: TextStyle(
+                                      color: isDark
+                                          ? Colors.white
+                                          : AppTheme.inkOnPop,
+                                      fontSize: 16,
+                                    ),
                                     // ダークモード対応：日付の数字の色
                                     defaultTextStyle: TextStyle(
                                       color: isDark
@@ -377,6 +386,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                           : Colors.grey[400],
                                     ),
                                   ),
+                                  // 既定の 16 では日本語の曜日の下が切れる
+                                  daysOfWeekHeight: 24,
                                   daysOfWeekStyle: DaysOfWeekStyle(
                                     weekdayStyle: TextStyle(
                                       color: isDark
@@ -493,11 +504,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                             width: 56,
                                             height: 56,
                                             decoration: BoxDecoration(
-                                              gradient: const LinearGradient(
-                                                colors: [
-                                                  Color(0xFF667eea),
-                                                  Color(0xFF764ba2)
-                                                ],
+                                              gradient: LinearGradient(
+                                                colors: AppTheme.purpleGradient(false),
                                               ),
                                               borderRadius:
                                                   BorderRadius.circular(12),

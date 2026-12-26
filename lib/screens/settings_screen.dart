@@ -913,7 +913,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           width: 28,
           height: 28,
           decoration: BoxDecoration(
-            color: Colors.green.shade700,
+            color: AppTheme.successFill,
             shape: BoxShape.circle,
           ),
           child: Center(
@@ -992,9 +992,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark
-                ? [const Color(0xFF2c3e50), const Color(0xFF34495e)]
-                : [const Color(0xFF667eea), const Color(0xFF764ba2)],
+            colors: AppTheme.purpleGradient(isDark),
           ),
         ),
         child: SafeArea(

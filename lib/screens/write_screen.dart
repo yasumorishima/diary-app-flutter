@@ -484,7 +484,7 @@ class _WriteScreenState extends State<WriteScreen> {
                 fontWeight: FontWeight.bold,
                 color: isDark
                     ? const Color(0xFFC7B8E8)
-                    : const Color(0xFF8A5CFF),
+                    : AppTheme.popGrape,
               ),
             ),
           ),

@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:diary_app/l10n/app_localizations.dart';
 
+import '../utils/theme.dart';
+
 /// アプリロック画面（生体認証 / 画面ロックで解除）
 ///
 /// 表示された時点で自動的に認証を1回試み、失敗・キャンセル時は
@@ -40,9 +42,7 @@ class _LockScreenState extends State<LockScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark
-                ? [const Color(0xFF2c3e50), const Color(0xFF34495e)]
-                : [const Color(0xFF667eea), const Color(0xFF764ba2)],
+            colors: AppTheme.purpleGradient(isDark),
           ),
         ),
         child: SafeArea(
@@ -67,7 +67,7 @@ class _LockScreenState extends State<LockScreen> {
                     style: FilledButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor:
-                          isDark ? const Color(0xFF2c3e50) : const Color(0xFF667eea),
+                          AppTheme.purpleGradient(isDark).first,
                       padding: const EdgeInsets.symmetric(
                           horizontal: 24, vertical: 12),
                     ),

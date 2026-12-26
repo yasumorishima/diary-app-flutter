@@ -6,7 +6,11 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:diary_app/models/diary_entry.dart';
+import 'package:diary_app/screens/calendar_screen.dart';
 import 'package:diary_app/screens/home_screen.dart';
+import 'package:diary_app/screens/past_today_screen.dart';
+import 'package:diary_app/screens/random_screen.dart';
+import 'package:diary_app/screens/search_screen.dart';
 import 'package:diary_app/screens/settings_screen.dart';
 import 'package:diary_app/services/database_service.dart';
 import 'package:diary_app/utils/constants.dart';
@@ -100,6 +104,22 @@ void main() {
       }
       await until(() => next.evaluate().isNotEmpty, what);
       await tester.pump(const Duration(seconds: 1));
+    }
+
+    // 紫の背景の画面も撮る
+    for (final (label, screen, name) in [
+      (l10n.calendar, CalendarScreen, 'calendar'),
+      (l10n.search, SearchScreen, 'search'),
+      (l10n.pastToday, PastTodayScreen, 'past_today'),
+      (l10n.random, RandomScreen, 'random'),
+      (l10n.settings, SettingsScreen, 'settings'),
+    ]) {
+      final page = find.byType(screen);
+      await tapUntil(find.text(label), page, '$name が開かない');
+      await tester.pump(const Duration(seconds: 1));
+      await binding.takeScreenshot('${name}_${kLocale}_$kTheme');
+      Navigator.of(tester.element(page)).pop();
+      await until(() => page.evaluate().isEmpty, '$name から戻らない');
     }
 
     final button = find.text(l10n.deleteEntryTitle);

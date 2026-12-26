@@ -9,6 +9,7 @@ import '../providers/theme_provider.dart';
 import 'write_screen.dart';
 import '../widgets/language_dialog.dart';
 import '../widgets/mood_button.dart';
+import '../utils/theme.dart';
 
 /// ランダム日記表示画面
 /// 全ての日記からランダムに1件を表示
@@ -83,9 +84,7 @@ class _RandomScreenState extends State<RandomScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark
-                ? [const Color(0xFF2c3e50), const Color(0xFF34495e)]
-                : [const Color(0xFF667eea), const Color(0xFF764ba2)],
+            colors: AppTheme.purpleGradient(isDark),
           ),
         ),
         child: SafeArea(
@@ -369,7 +368,7 @@ class _RandomScreenState extends State<RandomScreen> {
                               Expanded(
                                 child: FilledButton.icon(
                                   onPressed: _loadRandomEntry,
-                                  icon: const Icon(Icons.shuffle, color: Colors.white),
+                                  icon: const Icon(Icons.shuffle),
                                   label: Text(l10n.randomTryAgain),
                                   style: FilledButton.styleFrom(
                                     padding: const EdgeInsets.all(16),

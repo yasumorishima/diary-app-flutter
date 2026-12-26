@@ -210,6 +210,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _buildHeader(
       ThemeProvider themeProvider, bool isDark, AppLocalizations l10n) {
+    final headerInk = isDark ? Colors.white : AppTheme.inkOnPop;
     return Container(
       padding: EdgeInsets.only(
         top: MediaQuery.of(context).padding.top + 16,
@@ -236,18 +237,20 @@ class _HomeScreenState extends State<HomeScreen> {
                   // 題名の先頭の絵文字は飾り。そのままだと読み上げが
                   // 「本 連用日記」のように読む（2026-09-01 に実機で確認）。
                   semanticsLabel: spokenText(l10n.appTitle),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w900,
-                    color: Colors.white,
+                    color: headerInk,
                   ),
                 ),
               ),
-              _circleBtn(Icons.language, _showLanguageDialog, l10n.language),
+              _circleBtn(Icons.language, _showLanguageDialog, l10n.language,
+                  headerInk),
               _circleBtn(
                 isDark ? Icons.wb_sunny : Icons.nightlight_round,
                 themeProvider.toggleTheme,
                 isDark ? l10n.a11yLightMode : l10n.a11yDarkMode,
+                headerInk,
               ),
             ],
           ),
@@ -278,7 +281,8 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _circleBtn(IconData icon, VoidCallback onTap, String label) {
+  Widget _circleBtn(
+      IconData icon, VoidCallback onTap, String label, Color ink) {
     return Container(
       margin: const EdgeInsets.only(left: 6),
       decoration: BoxDecoration(
@@ -286,7 +290,7 @@ class _HomeScreenState extends State<HomeScreen> {
         shape: BoxShape.circle,
       ),
       child: IconButton(
-        icon: Icon(icon, color: Colors.white, size: 20),
+        icon: Icon(icon, color: ink, size: 20),
         onPressed: onTap,
         tooltip: label,
       ),
@@ -297,7 +301,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 8, 14),
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF1F3A2C) : const Color(0xFFEAFFF2),
+        color: AppTheme.promptBg(isDark),
         border: Border.all(
             color: const Color(0xFF4AD991), width: 3, style: BorderStyle.solid),
         borderRadius: BorderRadius.circular(20),
@@ -318,19 +322,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       l10n.homePromptLabel,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF37B06F),
+                        color: AppTheme.promptLabel(isDark),
                       ),
                     ),
                     const SizedBox(width: 8),
                     Text(
                       '· ${l10n.homePromptSkip}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF6FC79B),
+                        color: AppTheme.promptSub(isDark),
                       ),
                     ),
                   ],
@@ -339,10 +343,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 Text(
                   _todayPrompt(l10n),
                   semanticsLabel: spokenText(_todayPrompt(l10n)),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF1C9D5E),
+                    color: AppTheme.promptText(isDark),
                   ),
                 ),
               ],
@@ -357,9 +361,10 @@ class _HomeScreenState extends State<HomeScreen> {
             child: InkWell(
               onTap: _dismissPrompt,
               borderRadius: BorderRadius.circular(999),
-              child: const Padding(
-                padding: EdgeInsets.all(6),
-                child: Icon(Icons.close, size: 18, color: Color(0xFF37B06F)),
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: Icon(Icons.close,
+                    size: 18, color: AppTheme.promptLabel(isDark)),
               ),
             ),
           ),
@@ -429,13 +434,13 @@ class _HomeScreenState extends State<HomeScreen> {
       crossAxisSpacing: 12,
       childAspectRatio: 2.6,
       children: [
-        _menuChip('📅', l10n.calendar, const Color(0xFFFF7B9C),
+        _menuChip('📅', l10n.calendar, AppTheme.menuCalendar,
             () => _pushScreen(const CalendarScreen())),
-        _menuChip('✨', l10n.reviewTitle, const Color(0xFF4DC9FF),
+        _menuChip('✨', l10n.reviewTitle, AppTheme.menuReview,
             () => _pushScreen(const StatsScreen())),
-        _menuChip('🔍', l10n.search, const Color(0xFFFFB03B),
+        _menuChip('🔍', l10n.search, AppTheme.menuSearch,
             () => _pushScreen(const SearchScreen())),
-        _menuChip('🎁', l10n.stampsMenu, const Color(0xFF43D19E),
+        _menuChip('🎁', l10n.stampsMenu, AppTheme.menuStamps,
             () => _pushScreen(const StampsScreen())),
       ],
     );
@@ -463,7 +468,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
-                    color: Colors.white,
+                    color: AppTheme.inkOnPop,
                   ),
                 ),
               ),
@@ -607,7 +612,7 @@ class _HomeScreenState extends State<HomeScreen> {
         .where((s) => _earnedStamps.contains(s.id))
         .toList();
     final card = Material(
-      color: isDark ? const Color(0xFF2E2836) : const Color(0xFFFFF4FB),
+      color: AppTheme.stampsBg(isDark),
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -622,9 +627,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w800,
-                  color: isDark
-                      ? const Color(0xFFE6A8D6)
-                      : const Color(0xFFC65CB0),
+                  color: AppTheme.stampsTitle(isDark),
                 ),
               ),
               const SizedBox(height: 10),

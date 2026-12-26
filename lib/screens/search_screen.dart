@@ -176,9 +176,7 @@ class _SearchScreenState extends State<SearchScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark
-                ? [const Color(0xFF2c3e50), const Color(0xFF34495e)]
-                : [const Color(0xFF667eea), const Color(0xFF764ba2)],
+            colors: AppTheme.purpleGradient(isDark),
           ),
         ),
         child: SafeArea(
@@ -265,7 +263,10 @@ class _SearchScreenState extends State<SearchScreen> {
                         label: Text(
                           l10n.keyword,
                           style: TextStyle(
-                            color: isDark ? Colors.white : Colors.black,
+                            // 選んでいる側は明るい色の上にのる
+                            color: isDark && _searchType != 'keyword'
+                                ? Colors.white
+                                : Colors.black,
                           ),
                         ),
                         icon: Icon(
@@ -278,7 +279,10 @@ class _SearchScreenState extends State<SearchScreen> {
                         label: Text(
                           l10n.tags,
                           style: TextStyle(
-                            color: isDark ? Colors.white : Colors.black,
+                            // 選んでいる側は明るい色の上にのる
+                            color: isDark && _searchType != 'tag'
+                                ? Colors.white
+                                : Colors.black,
                           ),
                         ),
                         icon: Icon(
