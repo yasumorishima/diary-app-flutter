@@ -590,7 +590,7 @@ class _WriteScreenState extends State<WriteScreen> {
                 _isSaving ? l10n.saving : '💾 ${l10n.save}',
                 semanticsLabel: _isSaving ? l10n.saving : l10n.save,
                 style: const TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.w900,
                   color: Colors.white,
                 ),
