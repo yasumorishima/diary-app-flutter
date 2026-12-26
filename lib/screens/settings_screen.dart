@@ -389,6 +389,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 FilledButton(
                                   onPressed: () =>
                                       Navigator.of(context).pop(true),
+                                  style: AppTheme.dangerButton,
                                   child: Text(l10n.delete),
                                 ),
                               ],

@@ -75,10 +75,31 @@ void main() {
     }
   });
 
+  final sources = [
+    for (final dir in ['lib/screens', 'lib/widgets'])
+      ...Directory(dir)
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart')),
+  ];
+
   test('画面で、読めない組み合わせの色をじかに使っていない', () {
-    final bad = RegExp(r'Colors\.(red|green|orange)\s*[,;:)]');
-    for (final f in Directory('lib/screens').listSync().whereType<File>()) {
+    final bad = RegExp(r'Colors\.(red|green|orange)(Accent)?\s*[,;:)]');
+    for (final f in sources) {
       expect(bad.allMatches(f.readAsStringSync()), isEmpty, reason: f.path);
     }
+  });
+
+  test('「削除する」ボタンは、どれも赤いボタンにしている', () {
+    final button =
+        RegExp(r'style: AppTheme\.dangerButton,\s*child: Text\(l10n\.delete\)');
+    var count = 0;
+    for (final f in sources) {
+      final text = f.readAsStringSync();
+      final all = 'Text(l10n.delete)'.allMatches(text).length;
+      expect(button.allMatches(text).length, all, reason: f.path);
+      count += all;
+    }
+    expect(count, greaterThan(0));
   });
 }
