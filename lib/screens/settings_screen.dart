@@ -992,9 +992,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark
-                ? [const Color(0xFF2c3e50), const Color(0xFF34495e)]
-                : [const Color(0xFF667eea), const Color(0xFF764ba2)],
+            colors: AppTheme.purpleGradient(isDark),
           ),
         ),
         child: SafeArea(

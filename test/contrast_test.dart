@@ -75,6 +75,39 @@ void main() {
     }
   });
 
+  test('ホームと紫の背景の字', () {
+    final pairs = <String, (Color, Color)>{
+      '連続日数': (AppTheme.popPinkText, Colors.white),
+      for (final c in [
+        AppTheme.menuCalendar,
+        AppTheme.menuReview,
+        AppTheme.menuSearch,
+        AppTheme.menuStamps,
+        ...AppTheme.headerGradient,
+      ])
+        '明るい色 $c': (AppTheme.inkOnPop, c),
+      for (final isDark in [false, true]) ...{
+        'お題 $isDark': (AppTheme.promptText(isDark), AppTheme.promptBg(isDark)),
+        'お題の見出し $isDark': (
+          AppTheme.promptLabel(isDark),
+          AppTheme.promptBg(isDark)
+        ),
+        'お題の補足 $isDark': (
+          AppTheme.promptSub(isDark),
+          AppTheme.promptBg(isDark)
+        ),
+        'スタンプ $isDark': (
+          AppTheme.stampsTitle(isDark),
+          AppTheme.stampsBg(isDark)
+        ),
+        for (final c in AppTheme.purpleGradient(isDark))
+          '紫の背景の説明 $c': (Color.alphaBlend(Colors.white70, c), c),
+      },
+    };
+    pairs.forEach((name, p) =>
+        expect(_ratio(p.$1, p.$2), greaterThanOrEqualTo(4.5), reason: name));
+  });
+
   final sources = [
     for (final dir in ['lib/screens', 'lib/widgets'])
       ...Directory(dir)

@@ -8,6 +8,7 @@ import '../providers/theme_provider.dart';
 import 'write_screen.dart';
 import '../widgets/language_dialog.dart';
 import '../widgets/mood_button.dart';
+import '../utils/theme.dart';
 
 /// 過去の今日画面
 /// 同じ月日の過去の日記を表示
@@ -38,9 +39,7 @@ class _PastTodayScreenState extends State<PastTodayScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark
-                ? [const Color(0xFF2c3e50), const Color(0xFF34495e)]
-                : [const Color(0xFF667eea), const Color(0xFF764ba2)],
+            colors: AppTheme.purpleGradient(isDark),
           ),
         ),
         child: SafeArea(

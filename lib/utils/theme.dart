@@ -8,7 +8,7 @@ class AppTheme {
   // ---- ポップ配色パレット ----
   static const Color popPink = Color(0xFFFF8FD0);
   static const Color popPink2 = Color(0xFFFF6FB5);
-  static const Color popPinkText = Color(0xFFFF5A9E);
+  static const Color popPinkText = Color(0xFFC2185B);
   static const Color popYellow = Color(0xFFFFD166);
   static const Color popYellow2 = Color(0xFFFFD93D);
   static const Color popSky = Color(0xFF4D96FF);
@@ -56,6 +56,37 @@ class AppTheme {
           color: Colors.white,
         ),
       );
+
+  /// 明るい色（ピンク・水色・黄・緑）の上にのせる字。白だと比が 2 前後で読めない
+  static const Color inkOnPop = lightText;
+
+  /// 白い字をのせる紫の背景（設定・カレンダー・検索など）。
+  /// 小さい説明の字（white70）でも読める濃さにしている
+  static List<Color> purpleGradient(bool isDark) => isDark
+      ? const [Color(0xFF2C3E50), Color(0xFF34495E)]
+      : const [Color(0xFF3D4CA6), Color(0xFF5C3888)];
+
+  /// 「きょうのお題」の吹き出し
+  static Color promptBg(bool isDark) =>
+      isDark ? const Color(0xFF1F3A2C) : const Color(0xFFEAFFF2);
+  static Color promptText(bool isDark) =>
+      isDark ? const Color(0xFFB7F0CE) : const Color(0xFF0F6B3C);
+  static Color promptLabel(bool isDark) =>
+      isDark ? const Color(0xFF8FE3B4) : const Color(0xFF1B7A47);
+  static Color promptSub(bool isDark) =>
+      isDark ? const Color(0xFFA9DCC0) : const Color(0xFF3B6F55);
+
+  /// ホームの「あつめたスタンプ」
+  static Color stampsBg(bool isDark) =>
+      isDark ? darkCard : const Color(0xFFFFF4FB);
+  static Color stampsTitle(bool isDark) =>
+      isDark ? const Color(0xFFE6A8D6) : const Color(0xFFA8368F);
+
+  /// ホームの 4 つのボタン（字は inkOnPop）
+  static const Color menuCalendar = Color(0xFFFF7B9C);
+  static const Color menuReview = Color(0xFF4DC9FF);
+  static const Color menuSearch = popOrange;
+  static const Color menuStamps = popMint;
 
   /// ホームのヘッダーグラデ（ピンク→サニー黄）
   static const List<Color> headerGradient = [popPink, popYellow];

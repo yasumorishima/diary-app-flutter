@@ -9,6 +9,7 @@ import 'write_screen.dart';
 import '../widgets/language_dialog.dart';
 import '../widgets/mood_button.dart';
 import '../widgets/legacy_material_host.dart';
+import '../utils/theme.dart';
 
 /// カレンダー画面
 class CalendarScreen extends StatefulWidget {
@@ -136,9 +137,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: isDark
-                ? [const Color(0xFF2c3e50), const Color(0xFF34495e)]
-                : [const Color(0xFF667eea), const Color(0xFF764ba2)],
+            colors: AppTheme.purpleGradient(isDark),
           ),
         ),
         child: SafeArea(
@@ -493,11 +492,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                             width: 56,
                                             height: 56,
                                             decoration: BoxDecoration(
-                                              gradient: const LinearGradient(
-                                                colors: [
-                                                  Color(0xFF667eea),
-                                                  Color(0xFF764ba2)
-                                                ],
+                                              gradient: LinearGradient(
+                                                colors: AppTheme.purpleGradient(false),
                                               ),
                                               borderRadius:
                                                   BorderRadius.circular(12),
