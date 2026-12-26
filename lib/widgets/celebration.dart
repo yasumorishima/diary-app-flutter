@@ -88,6 +88,10 @@ class _CelebrationViewState extends State<_CelebrationView>
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1800),
+      // 既定のままだと、端末で「アニメーションを削除」にしている人には
+      // 5%（約 0.09 秒）で消えて読めない。出している時間は変えず、
+      // 動き（紙吹雪・はずみ）だけを build で止める
+      animationBehavior: AnimationBehavior.preserve,
     )..forward();
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
@@ -105,6 +109,7 @@ class _CelebrationViewState extends State<_CelebrationView>
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final still = MediaQuery.of(context).disableAnimations;
     return Positioned.fill(
       child: Material(
         color: Colors.black.withValues(alpha: 0.25),
@@ -114,12 +119,15 @@ class _CelebrationViewState extends State<_CelebrationView>
             final t = _controller.value;
             return Stack(
               children: [
-                for (final p in _pieces) _buildPiece(p, t, size),
+                if (!still)
+                  for (final p in _pieces) _buildPiece(p, t, size),
                 Center(
                   child: Transform.scale(
-                    scale: Curves.elasticOut.transform(
-                      (t / 0.4).clamp(0.0, 1.0),
-                    ),
+                    scale: still
+                        ? 1.0
+                        : Curves.elasticOut.transform(
+                            (t / 0.4).clamp(0.0, 1.0),
+                          ),
                     child: child,
                   ),
                 ),

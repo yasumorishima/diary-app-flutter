@@ -594,9 +594,8 @@ class _SearchScreenState extends State<SearchScreen> {
                                               : Text(
                                                   '${entry.date.day}',
                                                   style: TextStyle(
-                                                    color: Theme.of(context)
-                                                        .colorScheme
-                                                        .primary,
+                                                    // 地が primary の薄い色なので、同じ色の字だと薄い
+                                                    color: AppTheme.textColor(isDark),
                                                     fontWeight: FontWeight.bold,
                                                   ),
                                                 ),

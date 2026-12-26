@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -8,12 +10,14 @@ import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:diary_app/models/diary_entry.dart';
 import 'package:diary_app/screens/calendar_screen.dart';
 import 'package:diary_app/screens/home_screen.dart';
+import 'package:diary_app/screens/lock_screen.dart';
 import 'package:diary_app/screens/past_today_screen.dart';
 import 'package:diary_app/screens/random_screen.dart';
 import 'package:diary_app/screens/search_screen.dart';
 import 'package:diary_app/screens/settings_screen.dart';
 import 'package:diary_app/services/database_service.dart';
 import 'package:diary_app/utils/constants.dart';
+import 'package:diary_app/widgets/celebration.dart';
 
 import 'package:diary_app/main.dart' as app;
 
@@ -121,6 +125,66 @@ void main() {
       Navigator.of(tester.element(page)).pop();
       await until(() => page.evaluate().isEmpty, '$name から戻らない');
     }
+
+    Future<void> shotAndPop(Finder page, String name) async {
+      await tester.pump(const Duration(seconds: 1));
+      await binding.takeScreenshot('${name}_${kLocale}_$kTheme');
+      Navigator.of(tester.element(page)).pop();
+      await until(() => page.evaluate().isEmpty, '$name から戻らない');
+    }
+
+    // カレンダーで今日以外を選んだとき（「今日」の印が見える）
+    final calendar = find.byType(CalendarScreen);
+    await tapUntil(find.text(l10n.calendar), calendar, 'カレンダーが開かない');
+    await tester.tap(find.text(now.day == 15 ? '16' : '15').first);
+    await shotAndPop(calendar, 'calendar_other_day');
+
+    // 検索の結果
+    final search = find.byType(SearchScreen);
+    await tapUntil(find.text(l10n.search), search, '検索が開かない');
+    await tester.enterText(
+        find.byType(TextField).first, kLocale == 'ja' ? '散歩' : 'walk');
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.bySubtype<FilledButton>().first);
+    final hit = find.textContaining(kLocale == 'ja' ? '空がきれい' : 'in the park',
+        findRichText: true);
+    await until(() => hit.evaluate().isNotEmpty, '検索の結果が出ない');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await shotAndPop(search, 'search_result');
+
+    // 日記がある「過去の今日」。去年の分は撮ったら消す
+    final lastYear = DateTime(now.year - 1, now.month, now.day, 12);
+    await db.insertEntry(DiaryEntry(
+        id: DiaryEntry.generateId(lastYear),
+        date: lastYear,
+        content: kLocale == 'ja' ? '初雪が降った。' : 'First snow of the year.',
+        mood: '😆',
+        tags: kLocale == 'ja' ? '冬,散歩' : 'winter,walk'));
+    final pastToday = find.byType(PastTodayScreen);
+    await tapUntil(find.text(l10n.pastToday), pastToday, '過去の今日が開かない');
+    await shotAndPop(pastToday, 'past_today_entry');
+    await db.delete(DiaryEntry.generateId(lastYear));
+
+    // ロック画面（認証は呼ばない）
+    unawaited(Navigator.of(tester.element(home)).push(MaterialPageRoute<void>(
+        builder: (_) => LockScreen(onUnlock: (_) async {}))));
+    final lock = find.byType(LockScreen);
+    await until(() => lock.evaluate().isNotEmpty, 'ロック画面が開かない');
+    await shotAndPop(lock, 'lock');
+
+    // 記録したときのお祝い
+    unawaited(showCelebration(tester.element(home),
+        title: l10n.celebrateTitle,
+        streakLine: l10n.celebrateStreak(3),
+        stampLine: l10n.celebrateStampGet('🌱')));
+    final party = find.text(l10n.celebrateTitle);
+    // 1.8 秒で消えるので、until（0.5 秒きざみ）ではなく細かく進める
+    for (var i = 0; i < 3; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(party, findsOneWidget, reason: 'お祝いが出ない');
+    await binding.takeScreenshot('celebration_${kLocale}_$kTheme');
+    await until(() => party.evaluate().isEmpty, 'お祝いが消えない');
 
     final button = find.text(l10n.deleteEntryTitle);
     final dialog = find.byType(AlertDialog);
