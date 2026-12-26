@@ -101,6 +101,23 @@ void main() {
         ...AppTheme.headerGradient,
       ])
         '明るい色 $c': (AppTheme.inkOnPop, c),
+      // 端の色だけでなく、間の色も見る
+      for (final (name, g) in [
+        ('スタンプと 1 年', AppTheme.stampsGradient),
+        ('まち', AppTheme.townGradient),
+        ('ふりかえり', AppTheme.reviewGradient),
+        ('案内 1', AppTheme.headerGradient),
+        ('案内 3', AppTheme.onboardLastGradient),
+      ])
+        for (final t in [0.0, 0.25, 0.5, 0.75, 1.0]) ...{
+          '$name $t': (AppTheme.inkOnPop, Color.lerp(g[0], g[1], t)!),
+          for (final isDark in [false, true])
+            '$name の見出し $t $isDark': (
+              AppTheme.headerText(isDark),
+              Color.lerp(AppTheme.dimForDark(g, isDark)[0],
+                  AppTheme.dimForDark(g, isDark)[1], t)!
+            ),
+        },
       for (final isDark in [false, true]) ...{
         'お題 $isDark': (AppTheme.promptText(isDark), AppTheme.promptBg(isDark)),
         'お題の見出し $isDark': (

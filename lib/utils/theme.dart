@@ -95,6 +95,15 @@ class AppTheme {
   /// 「書く」系ヘッダー/ボタンのグラデ（グレープ→スカイ）
   static const List<Color> writeGradient = [popGrape, popSky2];
 
+  /// 色つきの見出し・案内・1 年のカードのグラデ。端から端まで inkOnPop が読める明るさ
+  static const List<Color> stampsGradient = [Color(0xFFFF7FBF), Color(0xFFC9A6FF)];
+  static const List<Color> townGradient = [Color(0xFFC4A8FF), Color(0xFF7DB8FF)];
+  static const List<Color> reviewGradient = [Color(0xFF6FA8FF), popMint];
+  static const List<Color> onboardLastGradient = [Color(0xFFC4A8FF), Color(0xFFFF8FC6)];
+
+  /// 色つきの見出しの字。ダークは dimForDark で背景が暗くなるので白
+  static Color headerText(bool isDark) => isDark ? Colors.white : inkOnPop;
+
   /// 画面背景のグラデ（ほんのりポップ）
   static List<Color> pageGradient(bool isDark) => isDark
       ? const [Color(0xFF2A2333), Color(0xFF241F2B)]

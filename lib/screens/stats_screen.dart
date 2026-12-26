@@ -142,14 +142,14 @@ class _StatsScreenState extends State<StatsScreen> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: AppTheme.dimForDark(
-              const [AppTheme.popSky2, AppTheme.popMint], isDark),
+              AppTheme.reviewGradient, isDark),
         ),
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       child: Row(
         children: [
           IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
+            icon: Icon(Icons.arrow_back, color: AppTheme.headerText(isDark)),
             tooltip: l10n.a11yBack,
             onPressed: () => Navigator.pop(context),
           ),
@@ -157,10 +157,10 @@ class _StatsScreenState extends State<StatsScreen> {
             child: Text(
               '✨ ${l10n.reviewTitle}',
               semanticsLabel: l10n.reviewTitle,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
-                color: Colors.white,
+                color: AppTheme.headerText(isDark),
               ),
             ),
           ),

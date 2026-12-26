@@ -227,14 +227,14 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: AppTheme.dimForDark(
-              const [AppTheme.popGrape, AppTheme.popSky2], isDark),
+              AppTheme.townGradient, isDark),
         ),
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       child: Row(
         children: [
           IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
+            icon: Icon(Icons.arrow_back, color: AppTheme.headerText(isDark)),
             tooltip: l10n.a11yBack,
             onPressed: () => Navigator.pop(context),
           ),
@@ -242,10 +242,10 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
             child: Text(
               '🏙️ ${l10n.diaryTown}',
               semanticsLabel: l10n.diaryTown,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
-                color: Colors.white,
+                color: AppTheme.headerText(isDark),
               ),
             ),
           ),
@@ -253,11 +253,11 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
             DropdownButton<int>(
               value: _town?.year,
               underline: const SizedBox.shrink(),
-              iconEnabledColor: Colors.white,
+              iconEnabledColor: AppTheme.headerText(isDark),
               dropdownColor: AppTheme.cardColor(isDark),
               selectedItemBuilder: (context) => [
                 for (final y in _years)
-                  Center(child: yearText(y, Colors.white)),
+                  Center(child: yearText(y, AppTheme.headerText(isDark))),
               ],
               items: [
                 for (final y in _years)

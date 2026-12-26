@@ -54,19 +54,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final pages = [
       _OnboardPage(
         emoji: '📔',
-        bg: const [AppTheme.popPink, AppTheme.popYellow],
+        bg: AppTheme.headerGradient,
         title: l10n.onboard1Title,
         body: l10n.onboard1Body,
       ),
       _OnboardPage(
         emoji: '😆',
-        bg: const [AppTheme.popSky2, AppTheme.popMint],
+        bg: AppTheme.reviewGradient,
         title: l10n.onboard2Title,
         body: l10n.onboard2Body,
       ),
       _OnboardPage(
         emoji: '🎈',
-        bg: const [AppTheme.popGrape, AppTheme.popPink2],
+        bg: AppTheme.onboardLastGradient,
         title: l10n.onboard3Title,
         body: l10n.onboard3Body,
       ),
@@ -89,7 +89,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: Text(
                 l10n.onboardSkip,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: AppTheme.inkOnPop,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -113,7 +113,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       height: 8,
                       decoration: BoxDecoration(
                         color:
-                            Colors.white.withValues(alpha: on ? 1 : 0.5),
+                            AppTheme.inkOnPop.withValues(alpha: on ? 1 : 0.5),
                         borderRadius: BorderRadius.circular(4),
                       ),
                     );
@@ -197,7 +197,7 @@ class _OnboardPage extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w900,
-                  color: Colors.white,
+                  color: AppTheme.inkOnPop,
                 ),
               ),
               const SizedBox(height: 16),
@@ -208,7 +208,7 @@ class _OnboardPage extends StatelessWidget {
                   fontSize: 16,
                   height: 1.5,
                   fontWeight: FontWeight.w600,
-                  color: Colors.white.withValues(alpha: 0.95),
+                  color: AppTheme.inkOnPop,
                 ),
               ),
             ],

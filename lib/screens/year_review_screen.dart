@@ -45,7 +45,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
   static const _sectionStyle = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.bold,
-    color: Colors.white,
+    color: AppTheme.inkOnPop,
   );
 
   @override
@@ -175,7 +175,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: AppTheme.dimForDark(
-                    const [AppTheme.popPink2, AppTheme.popGrape], isDark),
+                    AppTheme.stampsGradient, isDark),
               ),
               borderRadius:
                   const BorderRadius.vertical(bottom: Radius.circular(28)),
@@ -183,7 +183,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
             child: Row(
               children: [
                 IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.white),
+                  icon: Icon(Icons.arrow_back, color: AppTheme.headerText(isDark)),
                   tooltip: l10n.a11yBack,
                   onPressed: () => Navigator.pop(context),
                 ),
@@ -191,10 +191,10 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
                   child: Text(
                     '🎞️ ${l10n.yearReview}',
                     semanticsLabel: l10n.yearReview,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w900,
-                      color: Colors.white,
+                      color: AppTheme.headerText(isDark),
                     ),
                   ),
                 ),
@@ -202,15 +202,15 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
                   DropdownButton<int>(
                     value: _selectedYear,
                     underline: const SizedBox.shrink(),
-                    iconEnabledColor: Colors.white,
+                    iconEnabledColor: AppTheme.headerText(isDark),
                     dropdownColor:
                         isDark ? AppTheme.darkCard : Colors.white,
                     selectedItemBuilder: (context) => _years
                         .map((y) => Center(
                               child: Text(
                                 '$y',
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: AppTheme.headerText(isDark),
                                   fontWeight: FontWeight.bold,
                                   fontSize: 18,
                                 ),
@@ -293,7 +293,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppTheme.popPink2, AppTheme.popGrape],
+            colors: AppTheme.stampsGradient,
           ),
           borderRadius: BorderRadius.circular(24),
         ),
@@ -309,7 +309,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
                   style: const TextStyle(
                     fontSize: 44,
                     fontWeight: FontWeight.w900,
-                    color: Colors.white,
+                    color: AppTheme.inkOnPop,
                   ),
                 ),
                 const Padding(
@@ -317,13 +317,14 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
                   child: Text(
                     '📔 Daily Diary',
                     semanticsLabel: 'Daily Diary',
-                    style: TextStyle(fontSize: 14, color: Colors.white70),
+                    style: TextStyle(fontSize: 14, color: AppTheme.inkOnPop),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 4),
-            Container(height: 2, color: Colors.white.withValues(alpha: 0.4)),
+            Container(
+                height: 2, color: AppTheme.inkOnPop.withValues(alpha: 0.4)),
             const SizedBox(height: 16),
             Row(
               children: [
@@ -347,13 +348,13 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
+                            color: Colors.white.withValues(alpha: 0.45),
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: Text(
                             '${word.key} ×${word.value}',
                             style: const TextStyle(
-                                color: Colors.white, fontSize: 13),
+                                color: AppTheme.inkOnPop, fontSize: 13),
                           ),
                         ))
                     .toList(),
@@ -368,7 +369,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
                           child: Text(
                             '${mood.key} ×${mood.value}',
                             style: const TextStyle(
-                                fontSize: 20, color: Colors.white),
+                                fontSize: 20, color: AppTheme.inkOnPop),
                           ),
                         ))
                     .toList(),
@@ -394,13 +395,13 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
               style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: AppTheme.inkOnPop,
               ),
             ),
             const SizedBox(height: 2),
             Text(
               label,
-              style: const TextStyle(fontSize: 10, color: Colors.white70),
+              style: const TextStyle(fontSize: 10, color: AppTheme.inkOnPop),
               textAlign: TextAlign.center,
             ),
           ],

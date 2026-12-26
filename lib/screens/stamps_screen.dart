@@ -96,14 +96,14 @@ class _StampsScreenState extends State<StampsScreen> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: AppTheme.dimForDark(
-              const [AppTheme.popPink2, AppTheme.popGrape], isDark),
+              AppTheme.stampsGradient, isDark),
         ),
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       child: Row(
         children: [
           IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
+            icon: Icon(Icons.arrow_back, color: AppTheme.headerText(isDark)),
             tooltip: l10n.a11yBack,
             onPressed: () => Navigator.pop(context),
           ),
@@ -114,10 +114,10 @@ class _StampsScreenState extends State<StampsScreen> {
                 Text(
                   '🎁 ${l10n.stampsTitle}',
                   semanticsLabel: l10n.stampsTitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w900,
-                    color: Colors.white,
+                    color: AppTheme.headerText(isDark),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -126,7 +126,7 @@ class _StampsScreenState extends State<StampsScreen> {
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white.withValues(alpha: 0.9),
+                    color: AppTheme.headerText(isDark),
                   ),
                 ),
               ],
