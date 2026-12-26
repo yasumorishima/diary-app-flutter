@@ -54,7 +54,7 @@
 <tr>
 <td align="center" width="33%"><img src="docs/readme/home.png" width="230" alt="ホーム画面"><br><b>ホーム</b><br>気分スタンプと「きょうのお題」<br>（お題は使わなくてもOK）</td>
 <td align="center" width="33%"><img src="docs/readme/calendar.png" width="230" alt="カレンダー画面"><br><b>カレンダー</b><br>書いた日に印がつく<br>日付をタップで読み返し</td>
-<td align="center" width="33%"><img src="docs/readme/review.png" width="230" alt="ふりかえり画面"><br><b>ふりかえり</b><br>続いた日数や<br>気分のわりあいをグラフで</td>
+<td align="center" width="33%"><img src="docs/readme/review.png" width="230" alt="ふりかえり画面"><br><b>ふりかえり</b><br>続いた日数や<br>気分のわりあいがわかる</td>
 </tr>
 <tr>
 <td align="center"><img src="docs/readme/stamps.png" width="230" alt="スタンプ集め画面"><br><b>スタンプ集め</b><br>10こ・30こ書いたり、何日も続けたりで<br>ごほうびスタンプ</td>
@@ -202,7 +202,7 @@ This app was developed using **Claude Code** (AI-assisted development tool by An
 <details>
 <summary><b>How the README images were made</b></summary>
 
-The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a 390×844 phone-sized window. The 3D banner is a three.js scene that shows those screenshots on phone models, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner and the town are still images. The older Play Store screenshots are in `assets/store/`.
+The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a 390×844 phone-sized window. The 3D banner is an HTML/CSS 3D scene that shows those screenshots on phones, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner and the town are still images. The older Play Store screenshots are in `assets/store/`.
 
 </details>
 
