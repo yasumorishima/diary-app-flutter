@@ -115,7 +115,7 @@ class _PastTodayScreenState extends State<PastTodayScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Icon(Icons.error_outline, size: 60, color: Colors.red),
+                            const Icon(Icons.error_outline, size: 60, color: Colors.white),
                             const SizedBox(height: 16),
                             Text(
                               l10n.randomError(snapshot.error.toString()),

@@ -93,7 +93,7 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.randomError(e.toString())),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }

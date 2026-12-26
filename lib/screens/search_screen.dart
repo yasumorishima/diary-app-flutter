@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../models/diary_entry.dart';
 import '../services/database_service.dart';
 import '../providers/theme_provider.dart';
+import '../utils/theme.dart';
 import 'write_screen.dart';
 import '../widgets/language_dialog.dart';
 import '../widgets/mood_button.dart';
@@ -136,7 +137,7 @@ class _SearchScreenState extends State<SearchScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.randomError(e.toString())),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }

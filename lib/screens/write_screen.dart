@@ -123,7 +123,7 @@ class _WriteScreenState extends State<WriteScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            style: AppTheme.dangerButton,
             child: Text(l10n.discardChanges),
           ),
         ],
@@ -172,7 +172,7 @@ class _WriteScreenState extends State<WriteScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            style: AppTheme.dangerButton,
             child: Text(l10n.delete),
           ),
         ],
@@ -192,7 +192,7 @@ class _WriteScreenState extends State<WriteScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.deleteError(e.toString())),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }
@@ -251,7 +251,7 @@ class _WriteScreenState extends State<WriteScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.saveError(e.toString())),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }
@@ -350,9 +350,7 @@ class _WriteScreenState extends State<WriteScreen> {
                         icon: const Icon(Icons.delete_outline),
                         label: Text(l10n.deleteEntryTitle),
                         style: TextButton.styleFrom(
-                          foregroundColor: isDark
-                              ? Colors.red.shade300
-                              : Colors.red.shade700,
+                          foregroundColor: AppTheme.dangerText(isDark),
                         ),
                       ),
                     ),

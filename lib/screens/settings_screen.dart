@@ -18,6 +18,7 @@ import '../services/drive_backup_service.dart';
 import '../services/program_service.dart';
 import '../services/notification_service.dart';
 import '../utils/constants.dart';
+import '../utils/theme.dart';
 import '../providers/theme_provider.dart';
 import '../providers/locale_provider.dart';
 import 'onboarding_screen.dart';
@@ -108,7 +109,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(l10n.reminderPermissionDenied),
-              backgroundColor: Colors.orange,
+              backgroundColor: AppTheme.warningFill,
             ),
           );
         }
@@ -176,7 +177,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(l10n.appLockUnavailable),
-              backgroundColor: Colors.orange,
+              backgroundColor: AppTheme.warningFill,
             ),
           );
         }
@@ -237,7 +238,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(l10n.noExportData),
-              backgroundColor: Colors.orange,
+              backgroundColor: AppTheme.warningFill,
             ),
           );
           setState(() {
@@ -290,7 +291,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.exportSuccess(entries.length)),
-            backgroundColor: Colors.green,
+            backgroundColor: AppTheme.successFill,
           ),
         );
       }
@@ -300,7 +301,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.exportError(e.toString())),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }
@@ -338,7 +339,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(l10n.noBackupsFound),
-              backgroundColor: Colors.orange,
+              backgroundColor: AppTheme.warningFill,
             ),
           );
           setState(() {
@@ -388,6 +389,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                 FilledButton(
                                   onPressed: () =>
                                       Navigator.of(context).pop(true),
+                                  style: AppTheme.dangerButton,
                                   child: Text(l10n.delete),
                                 ),
                               ],
@@ -528,7 +530,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.importSuccess(entriesToImport.length)),
-            backgroundColor: Colors.green,
+            backgroundColor: AppTheme.successFill,
           ),
         );
         // ホーム画面に戻る
@@ -540,7 +542,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.importError(e.toString())),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }
@@ -569,9 +571,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.red,
-            ),
+            style: AppTheme.dangerButton,
             child: Text(l10n.delete),
           ),
         ],
@@ -594,7 +594,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.deleteSuccess),
-            backgroundColor: Colors.green,
+            backgroundColor: AppTheme.successFill,
           ),
         );
         // ホーム画面に戻る
@@ -606,7 +606,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.deleteError(e.toString())),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }
@@ -626,7 +626,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(l10n.driveError(message)),
-        backgroundColor: Colors.red,
+        backgroundColor: AppTheme.dangerFill,
       ),
     );
   }
@@ -702,7 +702,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           SnackBar(
             content: Text(
                 failed ? l10n.driveBackupFailed : l10n.driveBackupDone),
-            backgroundColor: failed ? Colors.orange : Colors.green,
+            backgroundColor: failed ? AppTheme.warningFill : AppTheme.successFill,
           ),
         );
       }
@@ -748,7 +748,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(l10n.driveNoBackup),
-              backgroundColor: Colors.orange,
+              backgroundColor: AppTheme.warningFill,
             ),
           );
         } else {
@@ -756,7 +756,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SnackBar(
               content: Text(l10n.driveRestoreResult(
                   result.added, result.updated)),
-              backgroundColor: Colors.green,
+              backgroundColor: AppTheme.successFill,
             ),
           );
           if (result.added > 0 || result.updated > 0) {
@@ -792,7 +792,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            style: FilledButton.styleFrom(backgroundColor: Colors.red),
+            style: AppTheme.dangerButton,
             child: Text(l10n.delete),
           ),
         ],
@@ -807,7 +807,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.driveDeleteBackupDone),
-            backgroundColor: Colors.green,
+            backgroundColor: AppTheme.successFill,
           ),
         );
       }
@@ -855,7 +855,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               l10n.urlOpenError,
               style: const TextStyle(color: Colors.white),
             ),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }
@@ -1116,7 +1116,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     l10n.dataLossWarning,
                     style: TextStyle(
                       fontSize: 13,
-                      color: isDark ? Colors.red.shade300 : Colors.red.shade700,
+                      color: isDark ? Colors.red.shade200 : Colors.red.shade900,
                     ),
                   ),
                 ),
@@ -1307,24 +1307,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Divider(height: 1),
 
           // 全データ削除
-          ListTile(
-            leading: const Icon(Icons.delete_forever, color: Colors.red),
-            title: Text(
-              l10n.deleteAllData,
-              style: const TextStyle(color: Colors.red),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            child: Material(
+              color: AppTheme.cardColor(isDark),
+              borderRadius: BorderRadius.circular(12),
+              clipBehavior: Clip.antiAlias,
+              child: ListTile(
+                leading: Icon(Icons.delete_forever,
+                    color: AppTheme.dangerText(isDark)),
+                title: Text(
+                  l10n.deleteAllData,
+                  style: TextStyle(color: AppTheme.dangerText(isDark)),
+                ),
+                subtitle: Text(
+                  l10n.deleteAllDataDesc,
+                  style: TextStyle(color: AppTheme.textColor(isDark)),
+                ),
+                trailing: _isDeleting
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Icon(Icons.chevron_right,
+                        color: AppTheme.dangerText(isDark)),
+                onTap: _isDeleting ? null : _deleteAllData,
+              ),
             ),
-            subtitle: Text(
-              l10n.deleteAllDataDesc,
-              style: const TextStyle(color: Colors.white70),
-            ),
-            trailing: _isDeleting
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.chevron_right, color: Colors.red),
-            onTap: _isDeleting ? null : _deleteAllData,
           ),
 
           const SizedBox(height: 16),
@@ -1414,13 +1424,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               const Divider(height: 1),
               // バックアップ削除（アカウントデータ削除導線）
-              ListTile(
-                leading: const Icon(Icons.delete_outline, color: Colors.red),
-                title: Text(l10n.driveDeleteBackup,
-                    style: const TextStyle(color: Colors.red)),
-                subtitle: Text(l10n.driveDeleteBackupDesc,
-                    style: const TextStyle(color: Colors.white70)),
-                onTap: _driveBusy ? null : _driveDeleteBackup,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                child: Material(
+                  color: AppTheme.cardColor(isDark),
+                  borderRadius: BorderRadius.circular(12),
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: Icon(Icons.delete_outline,
+                        color: AppTheme.dangerText(isDark)),
+                    title: Text(l10n.driveDeleteBackup,
+                        style: TextStyle(color: AppTheme.dangerText(isDark))),
+                    subtitle: Text(l10n.driveDeleteBackupDesc,
+                        style: TextStyle(color: AppTheme.textColor(isDark))),
+                    onTap: _driveBusy ? null : _driveDeleteBackup,
+                  ),
+                ),
               ),
               const Divider(height: 1),
               // ログアウト

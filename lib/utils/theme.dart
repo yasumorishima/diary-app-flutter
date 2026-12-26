@@ -31,6 +31,32 @@ class AppTheme {
   static const Color darkText = Color(0xFFF2ECF7);
   static const Color darkSubText = Color(0xFFB9AECB);
 
+  // ---- 白い字をのせる塗り（ボタンとお知らせ）----
+  // Colors.red / green / orange は白い字との濃淡の比が 4.5 に届かないので使わない
+  static const Color dangerFill = Color(0xFFC62828);
+  static const Color successFill = Color(0xFF2E7D32);
+  static const Color warningFill = Color(0xFF9A4A00);
+
+  /// カードの上にのせる「消す」系の赤い字。カードの外（グラデの上）では読めない
+  static Color dangerText(bool isDark) =>
+      isDark ? const Color(0xFFE57373) : const Color(0xFFD32F2F);
+
+  /// 取り消せない操作を確定するボタン
+  static ButtonStyle get dangerButton => FilledButton.styleFrom(
+        backgroundColor: dangerFill,
+        foregroundColor: Colors.white,
+      );
+
+  /// お知らせの字は、明るい画面でもダークでも白。塗りの色はどれも白が読める濃さ
+  static SnackBarThemeData _snackBarTheme(Color fill) => SnackBarThemeData(
+        backgroundColor: fill,
+        contentTextStyle: const TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 14,
+          color: Colors.white,
+        ),
+      );
+
   /// ホームのヘッダーグラデ（ピンク→サニー黄）
   static const List<Color> headerGradient = [popPink, popYellow];
 
@@ -66,6 +92,7 @@ class AppTheme {
         onSurface: lightText,
       ),
       scaffoldBackgroundColor: lightBg,
+      snackBarTheme: _snackBarTheme(lightText),
       fontFamily: 'Roboto',
       appBarTheme: const AppBarTheme(
         backgroundColor: lightCard,
@@ -122,6 +149,7 @@ class AppTheme {
         onSurface: darkText,
       ),
       scaffoldBackgroundColor: darkBg,
+      snackBarTheme: _snackBarTheme(const Color(0xFF4A4358)),
       fontFamily: 'Roboto',
       appBarTheme: const AppBarTheme(
         backgroundColor: darkCard,

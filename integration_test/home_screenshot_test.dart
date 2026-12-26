@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:diary_app/models/diary_entry.dart';
 import 'package:diary_app/screens/home_screen.dart';
+import 'package:diary_app/screens/settings_screen.dart';
 import 'package:diary_app/services/database_service.dart';
 import 'package:diary_app/utils/constants.dart';
 
@@ -125,6 +126,22 @@ void main() {
         reason: '今日だけが消えるはず');
     await tester.pump(const Duration(seconds: 1));
     await binding.takeScreenshot('delete_done_${kLocale}_$kTheme');
+
+    // 設定の「全データ削除」と、消したあとのお知らせの読みやすさを撮る
+    final deleteAll = find.text(l10n.deleteAllData);
+    await tapUntil(
+        find.text(l10n.settings), find.byType(SettingsScreen), '設定が開かない');
+    await tester.scrollUntilVisible(deleteAll, 250,
+        scrollable: find.byType(Scrollable).last);
+    await tester.pump(const Duration(seconds: 1));
+    await binding.takeScreenshot('settings_delete_${kLocale}_$kTheme');
+    await tapUntil(deleteAll, dialog, '全データ削除の確認が出ない');
+    await tester.tap(find.widgetWithText(FilledButton, l10n.delete));
+    await until(
+        () => find.text(l10n.deleteSuccess).evaluate().isNotEmpty, 'お知らせが出ない');
+    await tester.pump(const Duration(seconds: 1));
+    await binding.takeScreenshot('notice_${kLocale}_$kTheme');
+    expect(await db.getAllEntries(), isEmpty);
 
     // 撮影用に書いた日記と設定を端末に残さない。
     await db.deleteAllEntries();

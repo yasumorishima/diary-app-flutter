@@ -72,7 +72,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.randomError(e.toString())),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }
@@ -145,7 +145,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(l10n.randomError(e.toString())),
-            backgroundColor: Colors.red,
+            backgroundColor: AppTheme.dangerFill,
           ),
         );
       }

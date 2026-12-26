@@ -553,7 +553,7 @@ class _HomeScreenState extends State<HomeScreen> {
           l10n.urlOpenError,
           style: const TextStyle(color: Colors.white),
         ),
-        backgroundColor: Colors.red,
+        backgroundColor: AppTheme.dangerFill,
       ),
     );
   }
