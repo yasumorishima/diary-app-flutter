@@ -181,6 +181,17 @@ void main() {
       final page = find.byType(screen.runtimeType);
       await until(() => page.evaluate().isNotEmpty, '$name が開かない');
       await tester.pump(const Duration(seconds: 2));
+      if (name == 'stats') {
+        // 下のほうにあるタグも撮る
+        await binding.takeScreenshot('${name}_${kLocale}_$kTheme');
+        await tester.scrollUntilVisible(
+            find.textContaining(kLocale == 'ja' ? '冬' : 'winter'), 250,
+            scrollable: find
+                .descendant(of: page, matching: find.byType(Scrollable))
+                .first);
+        await shotAndPop(page, 'stats_tags');
+        continue;
+      }
       await shotAndPop(page, name);
     }
     await db.delete(DiaryEntry.generateId(lastYear));
@@ -195,7 +206,20 @@ void main() {
       l10n.onboard3Title,
     ].indexed) {
       await until(() => find.text(title).evaluate().isNotEmpty, '案内 ${i + 1} が出ない');
-      await tester.pump(const Duration(seconds: 1));
+      // 点の動きが終わるまで描く
+      for (var j = 0; j < 6; j++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+      final dots = find.descendant(
+          of: guide, matching: find.byType(AnimatedContainer));
+      final widths = [
+        for (var j = 0; j < 3; j++) tester.getSize(dots.at(j)).width
+      ];
+      for (var j = 0; j < 3; j++) {
+        if (j != i) {
+          expect(widths[i], greaterThan(widths[j]), reason: '案内 ${i + 1} の点');
+        }
+      }
       if (i == 2) {
         await shotAndPop(guide, 'onboard3');
       } else {
