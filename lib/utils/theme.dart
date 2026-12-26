@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'constants.dart';
 
 /// アプリのテーマ設定（ゆるのり ポップ版）
@@ -103,6 +104,27 @@ class AppTheme {
 
   /// 色つきの見出しの字。ダークは dimForDark で背景が暗くなるので白
   static Color headerText(bool isDark) => isDark ? Colors.white : inkOnPop;
+
+  /// ふりかえりの数字（カードの上）。明るい画面は白の上で読める濃さにする
+  static Color statEntries(bool isDark) =>
+      isDark ? popSky : const Color(0xFF2F62C9);
+  static Color statStreak(bool isDark) =>
+      isDark ? popOrange : const Color(0xFFA84A00);
+  static Color statMonth(bool isDark) => isDark ? popPink2 : popPinkText;
+  static Color statChars(bool isDark) =>
+      isDark ? popMint : const Color(0xFF0F7A57);
+
+  /// タグの札
+  static Color tagBg(bool isDark) =>
+      isDark ? const Color(0xFF3A2E44) : const Color(0xFFFFE3F4);
+
+  /// 時計・電池の色。[darkIcons] は明るい背景のとき true
+  static SystemUiOverlayStyle systemOverlay({required bool darkIcons}) =>
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: darkIcons ? Brightness.dark : Brightness.light,
+        statusBarBrightness: darkIcons ? Brightness.light : Brightness.dark,
+      );
 
   /// 画面背景のグラデ（ほんのりポップ）
   static List<Color> pageGradient(bool isDark) => isDark

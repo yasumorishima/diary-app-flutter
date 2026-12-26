@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,9 +20,19 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   final _controller = PageController();
   int _page = 0;
+  bool _isDark = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _isDark = Theme.of(context).brightness == Brightness.dark;
+  }
 
   @override
   void dispose() {
+    // 時計・電池の色を、元の画面に合わせて戻す
+    SystemChrome.setSystemUIOverlayStyle(
+        AppTheme.systemOverlay(darkIcons: !_isDark));
     _controller.dispose();
     super.dispose();
   }
@@ -72,7 +83,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     ];
 
-    return Scaffold(
+    final page = Scaffold(
       body: Stack(
         children: [
           PageView(
@@ -155,6 +166,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ),
         ],
       ),
+    );
+    // 案内はダークでも明るい背景なので、時計・電池は濃い色にする
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: AppTheme.systemOverlay(darkIcons: true),
+      child: page,
     );
   }
 }

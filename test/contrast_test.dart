@@ -119,6 +119,14 @@ void main() {
             ),
         },
       for (final isDark in [false, true]) ...{
+        for (final (name, c) in [
+          ('日記の数', AppTheme.statEntries(isDark)),
+          ('連続', AppTheme.statStreak(isDark)),
+          ('今月', AppTheme.statMonth(isDark)),
+          ('文字数', AppTheme.statChars(isDark)),
+        ])
+          'ふりかえりの$name $isDark': (c, AppTheme.cardColor(isDark)),
+        'タグ $isDark': (AppTheme.stampsTitle(isDark), AppTheme.tagBg(isDark)),
         'お題 $isDark': (AppTheme.promptText(isDark), AppTheme.promptBg(isDark)),
         'お題の見出し $isDark': (
           AppTheme.promptLabel(isDark),
@@ -151,6 +159,20 @@ void main() {
   test('画面で、読めない組み合わせの色をじかに使っていない', () {
     final bad = RegExp(r'Colors\.(red|green|orange)(Accent)?\s*[,;:)]');
     for (final f in sources) {
+      expect(bad.allMatches(f.readAsStringSync()), isEmpty, reason: f.path);
+    }
+  });
+
+  test('色つきの見出しの画面で、字や印の色に白をじかに使っていない', () {
+    final bad = RegExp(r'(\bcolor|iconEnabledColor): Colors\.white(70)?\s*[,)]');
+    for (final name in [
+      'stamps',
+      'diary_town',
+      'stats',
+      'year_review',
+      'onboarding'
+    ]) {
+      final f = File('lib/screens/${name}_screen.dart');
       expect(bad.allMatches(f.readAsStringSync()), isEmpty, reason: f.path);
     }
   });
