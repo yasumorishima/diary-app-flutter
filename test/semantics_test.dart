@@ -73,6 +73,34 @@ void main() {
   });
 
   group('showCelebration', () {
+    testWidgets('アニメーションを削除にしていても、読める時間だけ出ている', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+          tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      late BuildContext ctx;
+      await tester.pumpWidget(MaterialApp(
+        home: Builder(builder: (context) {
+          ctx = context;
+          return const Scaffold(body: SizedBox());
+        }),
+      ));
+
+      var closed = false;
+      showCelebration(ctx, title: 'かけました！', streakLine: '3日 つづいています')
+          .then((_) => closed = true);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 1500));
+      expect(find.text('かけました！'), findsOneWidget);
+      // 動くのは止める（紙吹雪は Opacity で包んでいる）
+      expect(find.byType(Opacity), findsNothing);
+
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump();
+      expect(find.text('かけました！'), findsNothing);
+      expect(closed, isTrue);
+    });
+
     testWidgets('お祝いの中身を読み上げへ渡し、紙吹雪は読ませない', (tester) async {
       final handle = tester.ensureSemantics();
       final announced = <String>[];

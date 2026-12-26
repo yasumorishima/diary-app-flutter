@@ -179,7 +179,7 @@ void main() {
         stampLine: l10n.celebrateStampGet('🌱')));
     final party = find.text(l10n.celebrateTitle);
     // 1.8 秒で消えるので、until（0.5 秒きざみ）ではなく細かく進める
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 3; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(party, findsOneWidget, reason: 'お祝いが出ない');
