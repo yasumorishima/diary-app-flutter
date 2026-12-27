@@ -3,6 +3,7 @@ import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../providers/furigana_provider.dart';
 import '../providers/theme_provider.dart';
 import '../utils/a11y_text.dart';
 import '../utils/constants.dart';
@@ -255,29 +256,101 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
           ),
-          if (_streak > 0) ...[
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(999),
-                boxShadow: const [
-                  BoxShadow(color: Color(0xFFFFD0E5), offset: Offset(0, 4)),
+          // ふりがなは日本語の画面でだけ使えるので、ボタンも ja のときだけ出す
+          if (Localizations.localeOf(context).languageCode == 'ja') ...[
+            const SizedBox(height: 6),
+            SizedBox(
+              width: double.infinity,
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                children: [
+                  if (_streak > 0) _buildStreakPill(l10n),
+                  _buildFuriganaToggle(l10n, headerInk),
                 ],
               ),
-              child: RubyText(
-                '🔥 ${l10n.homeStreakDays(_streak)}',
-                semanticsLabel: l10n.homeStreakDays(_streak),
-                style: const TextStyle(
-                  color: AppTheme.popPinkText,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 14,
-                ),
-              ),
             ),
+          ] else if (_streak > 0) ...[
+            const SizedBox(height: 12),
+            _buildStreakPill(l10n),
           ],
         ],
+      ),
+    );
+  }
+
+  Widget _buildStreakPill(AppLocalizations l10n) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(999),
+        boxShadow: const [
+          BoxShadow(color: Color(0xFFFFD0E5), offset: Offset(0, 4)),
+        ],
+      ),
+      child: RubyText(
+        '🔥 ${l10n.homeStreakDays(_streak)}',
+        semanticsLabel: l10n.homeStreakDays(_streak),
+        style: const TextStyle(
+          color: AppTheme.popPinkText,
+          fontWeight: FontWeight.w900,
+          fontSize: 14,
+        ),
+      ),
+    );
+  }
+
+  /// ふりがなのオン・オフ。設定の奥まで行かなくても切り替えられるようにする。
+  /// 見た目は低くても、押せる高さは 48 を保つ。
+  Widget _buildFuriganaToggle(AppLocalizations l10n, Color ink) {
+    final furigana = context.watch<FuriganaProvider>();
+    final on = furigana.enabled;
+    final color = on ? AppTheme.popPinkText : ink;
+    return Semantics(
+      container: true,
+      toggled: on,
+      // 見出しの色の上に下地と押した跡を描くため、ここに Material を置く
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+        key: const Key('home_furigana_toggle'),
+        borderRadius: BorderRadius.circular(999),
+        onTap: () => furigana.setEnabled(!on),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Ink(
+              padding: const EdgeInsets.fromLTRB(14, 3, 10, 3),
+              decoration: BoxDecoration(
+                color: on ? Colors.white : Colors.white.withValues(alpha: 0.25),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(
+                      l10n.furigana,
+                      style: TextStyle(
+                        color: color,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Icon(on ? Icons.toggle_on : Icons.toggle_off,
+                      color: color, size: 30),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
       ),
     );
   }
@@ -319,7 +392,8 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
+                Wrap(
+                  spacing: 8,
                   children: [
                     RubyText(
                       l10n.homePromptLabel,
@@ -329,7 +403,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: AppTheme.promptLabel(isDark),
                       ),
                     ),
-                    const SizedBox(width: 8),
                     RubyText(
                       '· ${l10n.homePromptSkip}',
                       style: TextStyle(
@@ -463,13 +536,17 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Text(emoji, style: const TextStyle(fontSize: 22))),
               const SizedBox(width: 10),
               Expanded(
-                child: RubyText(
-                  label,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w800,
-                    color: AppTheme.inkOnPop,
+                // 幅の狭い画面や大きな文字でも「カレ…」と切らず、縮めて全部見せる
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: RubyText(
+                    label,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: AppTheme.inkOnPop,
+                    ),
                   ),
                 ),
               ),
