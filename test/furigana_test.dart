@@ -216,16 +216,16 @@ void main() {
     }
   });
 
-  test('設定は最初はオフで、変えたら保存される', () async {
+  test('設定は最初はオンで、オフにしたら次に開いてもオフのまま', () async {
     SharedPreferences.setMockInitialValues({});
     final p = FuriganaProvider();
     await p.initialize();
-    expect(p.enabled, isFalse);
-    await p.setEnabled(true);
+    expect(p.enabled, isTrue);
+    await p.setEnabled(false);
     final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getBool(AppConstants.prefFurigana), isTrue);
+    expect(prefs.getBool(AppConstants.prefFurigana), isFalse);
     final next = FuriganaProvider();
     await next.initialize();
-    expect(next.enabled, isTrue);
+    expect(next.enabled, isFalse);
   });
 }

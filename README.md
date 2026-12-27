@@ -73,17 +73,17 @@
 ## 🔤 漢字に、ふりがな / Readings above the kanji
 
 <p align="center">
-  <img src="docs/readme/home_furigana.png" width="346" alt="ふりがなを入れたホーム画面。連用日記、お題、記録などの漢字の上に読みが出ている">&nbsp;&nbsp;
+  <img src="docs/readme/home_furigana.png" width="346" alt="ホーム画面。連用日記、お題、記録などの漢字の上に読みが出ていて、右上に「ふりがな」の切り替えボタンがある">&nbsp;&nbsp;
   <img src="docs/readme/settings_furigana.png" width="360" alt="設定画面の表示設定。「ふりがな」のスイッチを入れたところ">
 </p>
 
 <p align="center">
   <b>ボタンや説明の漢字に、読みがつきます</b><br>
   お子さんや、日本語を勉強している人にも<br>
-  設定 → 表示設定 → ふりがな でオンに<br>
+  いらないときは、ホームの「ふりがな」ボタンですぐ消せます<br>
   （アプリを日本語で表示しているときに使えます）<br>
   自分で書いた日記には、つきません<br>
-  <i>Small hiragana readings above the kanji in the app's buttons and labels.<br>Off by default. When the app is in Japanese, turn it on in Settings.<br>Your own diary entries stay as you wrote them.</i>
+  <i>Small hiragana readings above the kanji in the app's buttons and labels.<br>On by default when the app is in Japanese. One tap on the home screen turns them off.<br>Your own diary entries stay as you wrote them.</i>
 </p>
 
 ## 🔒 あなたの日記は、あなたのもの / Your diary stays yours
@@ -113,7 +113,7 @@
 | **10 Language Support** | 🇯🇵 Japanese, 🇺🇸 English, 🇨🇳 Chinese, 🇰🇷 Korean, 🇪🇸 Spanish, 🇧🇷 Portuguese, 🇮🇳 Hindi, 🇮🇩 Indonesian, 🇫🇷 French, 🇩🇪 German |
 | **Dark Mode** | Full dark mode support with system preference detection |
 | **Readable Text** | Text colours on the coloured headers, buttons, notices and cards are chosen for a contrast ratio of at least 4.5:1 in light and dark mode; `test/contrast_test.dart` checks the main colour pairs |
-| **Furigana (Japanese)** | Optional readings above the kanji in the app's own text (off by default, Japanese display only). Diary text and tags are left alone. The readings are bundled with the app and nothing is sent anywhere. They are drawn on top of the text, so a screen reader still hears each sentence once. `test/furigana_test.dart` fails if any string in the Japanese language file has a kanji without a reading |
+| **Furigana (Japanese)** | Optional readings above the kanji in the app's own text (on by default, Japanese display only, one-tap switch on the home screen). Diary text and tags are left alone. The readings are bundled with the app and nothing is sent anywhere. They are drawn on top of the text, so a screen reader still hears each sentence once. `test/furigana_test.dart` fails if any string in the Japanese language file has a kanji without a reading |
 | **Offline-First** | All data stored locally on device — no account needed, works fully offline |
 | **Calendar View** | Visual calendar with mood indicators and quick navigation |
 | **Mood Stickers** | One-tap mood stickers on the home and writing screens |
