@@ -68,7 +68,23 @@
 </tr>
 </table>
 
-ほかにも：アプリのロック（指紋・顔）、毎日のリマインダー通知、ランダムに昔の日記を読む、読み上げ（TalkBack）対応、漢字のふりがな（設定で入れる）、機種変更のときのデータ移行。
+ほかにも：アプリのロック（指紋・顔）、毎日のリマインダー通知、ランダムに昔の日記を読む、読み上げ（TalkBack）対応、機種変更のときのデータ移行。
+
+## 🔤 漢字に、ふりがな / Readings above the kanji
+
+<p align="center">
+  <img src="docs/readme/home_furigana.png" width="346" alt="ふりがなを入れたホーム画面。連用日記、お題、記録などの漢字の上に読みが出ている">&nbsp;&nbsp;
+  <img src="docs/readme/settings_furigana.png" width="360" alt="設定画面の表示設定。「ふりがな」のスイッチを入れたところ">
+</p>
+
+<p align="center">
+  <b>ボタンや説明の漢字に、読みがつきます</b><br>
+  お子さんや、日本語を勉強している人にも<br>
+  設定 → 表示設定 → ふりがな でオンに<br>
+  （アプリを日本語で表示しているときに使えます）<br>
+  自分で書いた日記には、つきません<br>
+  <i>Small hiragana readings above the kanji in the app's buttons and labels.<br>Off by default. When the app is in Japanese, turn it on in Settings.<br>Your own diary entries stay as you wrote them.</i>
+</p>
 
 ## 🔒 あなたの日記は、あなたのもの / Your diary stays yours
 
@@ -97,6 +113,7 @@
 | **10 Language Support** | 🇯🇵 Japanese, 🇺🇸 English, 🇨🇳 Chinese, 🇰🇷 Korean, 🇪🇸 Spanish, 🇧🇷 Portuguese, 🇮🇳 Hindi, 🇮🇩 Indonesian, 🇫🇷 French, 🇩🇪 German |
 | **Dark Mode** | Full dark mode support with system preference detection |
 | **Readable Text** | Text colours on the coloured headers, buttons, notices and cards are chosen for a contrast ratio of at least 4.5:1 in light and dark mode; `test/contrast_test.dart` checks the main colour pairs |
+| **Furigana (Japanese)** | Optional readings above the kanji in the app's own text (off by default, Japanese display only). Diary text and tags are left alone. The readings are bundled with the app and nothing is sent anywhere. They are drawn on top of the text, so a screen reader still hears each sentence once. `test/furigana_test.dart` fails if any string in the Japanese language file has a kanji without a reading |
 | **Offline-First** | All data stored locally on device — no account needed, works fully offline |
 | **Calendar View** | Visual calendar with mood indicators and quick navigation |
 | **Mood Stickers** | One-tap mood stickers on the home and writing screens |
@@ -131,7 +148,7 @@
 | **Monetization** | None — no ads and no in-app purchases (AdMob was removed in v1.0.44) |
 | **Localization** | Flutter intl (ARB files) |
 | **Architecture** | Single-codebase cross-platform |
-| **Testing** | flutter_test — unit and widget tests (model, Hive database layer, screen-reader labels, text contrast) |
+| **Testing** | flutter_test — unit and widget tests (model, Hive database layer, screen-reader labels, text contrast, furigana) |
 | **CI/CD** | GitHub Actions (analyze + test + emulator tests and the signed AAB → Google Play release here; store-listing updates from the private repo) |
 
 </details>
@@ -181,7 +198,7 @@ This app was developed using **Claude Code** (AI-assisted development tool by An
 
 ### What Claude Code Helped With:
 - UI/UX implementation with consistent design patterns
-- Multi-language localization (10 languages, 310 keys)
+- Multi-language localization (10 languages, 312 keys)
 - Dark mode implementation across all screens
 - Bug fixing and code quality improvements
 - Google Play Store preparation
