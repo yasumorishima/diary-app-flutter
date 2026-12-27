@@ -219,7 +219,7 @@ This app was developed using **Claude Code** (AI-assisted development tool by An
 <details>
 <summary><b>How the README images were made</b></summary>
 
-The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a 390×844 phone-sized window. The 3D banner is an HTML/CSS 3D scene that shows those screenshots on phones, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner and the town are still images. The older Play Store screenshots are in `assets/store/`.
+The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a phone-sized window. The 3D banner is an HTML/CSS 3D scene that shows those screenshots on phones, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner and the town are still images. The older Play Store screenshots are in `assets/store/`.
 
 </details>
 
