@@ -73,7 +73,7 @@
 ## 🔤 漢字に、ふりがな / Readings above the kanji
 
 <p align="center">
-  <img src="docs/readme/home_furigana.png" width="342" alt="ふりがなを入れたホーム画面。連用日記、お題、記録などの漢字の上に読みが出ている">&nbsp;&nbsp;
+  <img src="docs/readme/home_furigana.png" width="346" alt="ふりがなを入れたホーム画面。連用日記、お題、記録などの漢字の上に読みが出ている">&nbsp;&nbsp;
   <img src="docs/readme/settings_furigana.png" width="360" alt="設定画面の表示設定。「ふりがな」のスイッチを入れたところ">
 </p>
 
