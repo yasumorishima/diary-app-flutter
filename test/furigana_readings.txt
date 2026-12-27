@@ -1,0 +1,312 @@
+appTitle	📖 連(れん)用(よう)日(にっ)記(き)
+appSubtitle	毎(まい)日(にち)の記(き)録(ろく)を残(のこ)そう
+previousDay	前(まえ)の日(ひ)
+nextDay	次(つぎ)の日(ひ)
+calendar	カレンダー
+writeDiary	日(にっ)記(き)を書(か)く
+random	ランダム
+search	検(けん)索(さく)
+stats	統(とう)計(けい)
+settings	設(せっ)定(てい)
+pastToday	過(か)去(こ)の{今日}(きょう)
+export	エクスポート
+tagView	タグ別(べつ)表(ひょう)示(じ)
+date	日(ひ)付(づけ)
+selectFromCalendar	カレンダーから選(せん)択(たく)
+pastFutureDateNote	過(か)去(こ)や未(み)来(らい)の日(ひ)付(づけ)も選(せん)択(たく)できます
+todayMood	{今日}(きょう)の気(き)分(ぶん)
+moodHappy	嬉(うれ)しい
+moodSad	悲(かな)しい
+moodAngry	怒(いか)り
+moodSleepy	眠(ねむ)い
+moodThinking	考(かんが)え中(ちゅう)
+moodCalm	穏(おだ)やか
+moodFun	楽(たの)しい
+moodAnxious	不(ふ)安(あん)
+diary	日(にっ)記(き)
+diaryPlaceholder	{今日}(きょう)あったことを書(か)いてみましょう...
+diaryValidationError	日(にっ)記(き)の内(ない)容(よう)を入(にゅう)力(りょく)してください
+tags	タグ
+tagsPlaceholder	例(れい): 仕(し)事(ごと), 趣(しゅ)味(み), 家(か)族(ぞく)
+tagsHelper	カンマ区(く)切(ぎ)りで複(ふく)数(すう)入(にゅう)力(りょく)できます
+save	保(ほ)存(ぞん)する
+saving	保(ほ)存(ぞん)中(ちゅう)...
+searching	検(けん)索(さく)中(ちゅう)...
+clear	クリア
+keyword	キーワード
+tag	タグ
+searchDiaryPlaceholder	日(にっ)記(き)の内(ない)容(よう)を検(けん)索(さく)...
+searchTagPlaceholder	タグ名(めい)を入(にゅう)力(りょく)（例(れい): 仕(し)事(ごと)）
+noTagsYet	タグがまだありません
+tagSuggestions	タグ候(こう)補(ほ)（{count}件(けん)）
+searchKeywordOrTag	キーワードまたはタグで検(けん)索(さく)
+noDiariesFound	該(がい)当(とう)する日(にっ)記(き)が見(み)つかりませんでした
+tryDifferentKeyword	別(べつ)のキーワードで試(ため)してみてください
+searchResults	検(けん)索(さく)結(けっ)果(か)（{count}件(けん)）
+searchInputRequired	キーワードまたはタグを入(にゅう)力(りょく)してください
+searchError	エラーが発(はっ)生(せい)しました: {error}
+statsTitle	📊 統(とう)計(けい)
+recordStats	記(き)録(ろく)統(とう)計(けい)
+totalDiaries	総(そう)日(にっ)記(き)数(すう)
+consecutiveRecords	連(れん)続(ぞく)記(き)録(ろく)
+averageLength	平(へい)均(きん)文(も)字(じ)数(すう)
+recordRate	記(き)録(ろく)率(りつ)
+recordPeriod	記(き)録(ろく)期(き)間(かん)
+firstDiary	最(さい)初(しょ)の日(にっ)記(き)
+latestDiary	最(さい)新(しん)の日(にっ)記(き)
+periodLabel	記(き)録(ろく)期(き)間(かん)
+moodRecord	気(き)分(ぶん)の記(き)録(ろく)
+moodUnset	未(み)設(せっ)定(てい)
+noDiariesYet	まだ日(にっ)記(き)がありません
+statsWillAppear	日(にっ)記(き)を書(か)き始(はじ)めると統(とう)計(けい)が表(ひょう)示(じ)されます
+statsLoadError	統(とう)計(けい)の読(よ)み込(こ)みに失(しっ)敗(ぱい)しました: {error}
+settingsTitle	⚙️ 設(せっ)定(てい)
+displaySettings	表(ひょう)示(じ)設(せっ)定(てい)
+theme	テーマ
+themeLight	ライトモード
+themeLightDesc	常(つね)に明(あか)るいテーマを使(し)用(よう)
+themeDark	ダークモード
+themeDarkDesc	常(つね)に暗(くら)いテーマを使(し)用(よう)
+themeSystem	システム設(せっ)定(てい)
+themeSystemDesc	端(たん)末(まつ)の設(せっ)定(てい)に従(したが)う
+dataManagement	データ管(かん)理(り)
+dataExport	データエクスポート
+dataExportDesc	日(にっ)記(き)をファイルに保(ほ)存(ぞん)（機(き)種(しゅ)変(へん)更(こう)・アンインストール前(まえ)に）
+dataImport	データインポート
+dataImportDesc	保(ほ)存(ぞん)したファイルから日(にっ)記(き)を復(ふく)元(げん)
+deleteAllData	全(ぜん)データ削(さく)除(じょ)
+deleteAllDataDesc	全(すべ)ての日(にっ)記(き)を削(さく)除(じょ)します（取(と)り消(け)せません）
+deviceMigration	データのバックアップと移(い)行(こう)
+dataLossWarning	⚠ アプリをアンインストールするとデータは全(すべ)て削(さく)除(じょ)されます。事(じ)前(ぜん)にエクスポートしてください。
+migrationStep1	旧(きゅう)端(たん)末(まつ)で「データエクスポート」
+migrationStep1Desc	ファイルがダウンロードされます
+migrationStep2	ファイルを新(しん)端(たん)末(まつ)に転(てん)送(そう)
+migrationStep2Desc	メール、クラウド等(とう)で転(てん)送(そう)
+migrationStep3	新(しん)端(たん)末(まつ)で「データインポート」
+migrationStep3Desc	ファイルを選(せん)択(たく)して復(ふく)元(げん)完(かん)了(りょう)
+appInfo	アプリ情(じょう)報(ほう)
+version	バージョン
+appName	アプリ名(めい)
+noExportData	エクスポートする日(にっ)記(き)がありません
+exportError	エクスポートに失(しっ)敗(ぱい)しました: {error}
+importDialogTitle	データインポート
+importError	インポートに失(しっ)敗(ぱい)しました: {error}
+fileReadError	ファイルの読(よ)み込(こ)みに失(しっ)敗(ぱい)しました
+noValidData	有(ゆう)効(こう)なデータが見(み)つかりませんでした
+noBackupsFound	バックアップが見(み)つかりません
+importTapToRestore	復(ふく)元(げん)するバックアップをタップしてください
+deleteBackupTitle	バックアップを削(さく)除(じょ)
+deleteBackupMessage	{date} のバックアップを削(さく)除(じょ)しますか？
+cancel	キャンセル
+import	インポート
+deleteEntryTitle	この日(ひ)の日(にっ)記(き)を削(さく)除(じょ)
+deleteEntryMessage	{date} の日(にっ)記(き)を削(さく)除(じょ)します。この操(そう)作(さ)は取(と)り消(け)せません。
+deleteConfirmTitle	全(ぜん)データ削(さく)除(じょ)
+deleteConfirmMessage	全(すべ)ての日(にっ)記(き)を削(さく)除(じょ)します。この操(そう)作(さ)は取(と)り消(け)せません。⏎⏎本(ほん)当(とう)に削(さく)除(じょ)しますか？
+delete	削(さく)除(じょ)する
+deleteSuccess	全(すべ)てのデータを削(さく)除(じょ)しました
+deleteError	削(さく)除(じょ)に失(しっ)敗(ぱい)しました: {error}
+themeSelectTitle	テーマ選(せん)択(たく)
+selectYear	年(とし)を選(せん)択(たく)
+thisMonthDiaries	今(こん)月(げつ)の日(にっ)記(き) ({count}件(けん))
+calendarError	エラーが発(はっ)生(せい)しました⏎{error}
+pastTodayNote	日(にっ)記(き)を続(つづ)けていると、過(か)去(こ)の思(おも)い出(で)が見(み)られます
+edit	編(へん)集(しゅう)
+randomNoDiary	まだ日(にっ)記(き)がありません
+randomError	エラーが発(はっ)生(せい)しました: {error}
+randomTryAgain	もう一(いち)度(ど)
+backToHome	ホームへ
+startWritingDiary	日(にっ)記(き)を書(か)いてみましょう
+saveSaved	✅ 保(ほ)存(ぞん)しました！
+saveError	❌ エラーが発(はっ)生(せい)しました: {error}
+language	言(げん)語(ご)
+selectLanguage	言(げん)語(ご)を選(せん)択(たく)
+pastTodayTitle	過(か)去(こ)の{今日}(きょう)（{monthDay}）
+pastTodayNoPastEntries	{monthDay}の過(か)去(こ)の日(にっ)記(き)はまだありません
+pastTodayKeepWriting	日(にっ)記(き)を書(か)き続(つづ)けて、思(おも)い出(で)を残(のこ)しましょう
+searchEnterKeywordOrTag	キーワードまたはタグを入(にゅう)力(りょく)してください
+searchDiaryContent	日(にっ)記(き)の内(ない)容(よう)を検(けん)索(さく)
+count	件(けん)
+searchByKeywordOrTag	キーワードまたはタグで検(けん)索(さく)
+searchNoResults	該(がい)当(とう)する日(にっ)記(き)が見(み)つかりませんでした
+searchTryDifferentKeyword	別(べつ)のキーワードで検(けん)索(さく)してみてください
+statsRecordStats	記(き)録(ろく)統(とう)計(けい)
+statsTotalEntries	合(ごう)計(けい)日(にっ)記(き)数(すう)
+statsCurrentStreak	連(れん)続(ぞく)記(き)録(ろく)日(にっ)数(すう)
+days	日(にち)
+statsAvgChars	平(へい)均(きん)文(も)字(じ)数(すう)
+chars	文(も)字(じ)
+statsWriteRate	記(き)録(ろく)率(りつ)
+statsPeriod	記(き)録(ろく)期(き)間(かん)
+statsRecordingDays	記(き)録(ろく)日(にっ)数(すう)
+statsFirstEntry	最(さい)初(しょ)の日(にっ)記(き)
+statsLatestEntry	最(さい)新(しん)の日(にっ)記(き)
+daysCount	日(にち)間(かん)
+statsMoodRecord	気(き)分(ぶん)の記(き)録(ろく)
+notSet	未(み)設(せっ)定(てい)
+times	回(かい)
+thisMonthEntries	今(こん)月(げつ)の日(にっ)記(き)（{count}件(けん)）
+exportSuccess	{count}件(けん)の日(にっ)記(き)をエクスポートしました
+importConfirmMessage	{count}件(けん)の日(にっ)記(き)をインポートします。⏎⏎インポートしますか？
+importConflictMessage	ファイル内(ない): {total}件(けん)（新(しん)規(き): {newCount}件(けん)、重(ちょう)複(ふく): {duplicateCount}件(けん)）⏎⏎重(ちょう)複(ふく)する日(にっ)記(き)をどうしますか？
+importSkipExisting	既(き)存(そん)を残(のこ)す
+importOverwrite	上(うわ)書(が)き
+importSuccess	{count}件(けん)の日(にっ)記(き)をインポートしました
+privacyPolicy	プライバシーポリシー
+termsOfService	利(り)用(よう)規(き)約(やく)
+urlOpenError	URLを開(ひら)けませんでした
+goToToday	{今日}(きょう)に戻(もど)る
+reminderSection	リマインダー
+reminderDaily	毎(まい)日(にち)のリマインダー
+reminderDailyDesc	毎(まい)日(にち)決(き)まった時(じ)刻(こく)に通(つう)知(ち)します
+reminderTime	通(つう)知(ち)時(じ)刻(こく)
+reminderNotificationTitle	{今日}(きょう)の日(にっ)記(き)
+reminderNotificationBody	{今日}(きょう)の出(で)来(き)事(ごと)を書(か)き残(のこ)しましょう
+reminderPermissionDenied	通(つう)知(ち)が許(きょ)可(か)されていません。端(たん)末(まつ)の設(せっ)定(てい)から通(つう)知(ち)を許(きょ)可(か)してください
+securitySection	セキュリティ
+appLock	アプリロック
+appLockDesc	起(き)動(どう)時(じ)に生(せい)体(たい)認(にん)証(しょう)または画(が)面(めん)ロックで保(ほ)護(ご)します
+appLockUnavailable	この端(たん)末(まつ)では生(せい)体(たい)認(にん)証(しょう)または画(が)面(めん)ロックが設(せっ)定(てい)されていません
+appLockUnlock	ロック解(かい)除(じょ)
+appLockReason	日(にっ)記(き)を表(ひょう)示(じ)するには認(にん)証(しょう)してください
+lastBackup	最(さい)終(しゅう)バックアップ: {date}
+lastBackupNever	バックアップ履(り)歴(れき)がありません
+backupReminderTitle	バックアップのおすすめ
+backupReminderMessage	最(さい)後(ご)のバックアップから30日(にち)以(い)上(じょう)経(けい)過(か)しています。データを守(まも)るためにエクスポートしましょう
+backupNow	今(いま)すぐバックアップ
+later	あとで
+statsEmotionTitle	こころの動(うご)き
+statsEmotionSubtitle	日(にっ)記(き)の言(こと)葉(ば)から端(たん)末(まつ)内(ない)で自(じ)動(どう)分(ぶん)析(せき)（送(そう)信(しん)なし）
+statsTopWordsTitle	今(こん)月(げつ)よく使(つか)った言(こと)葉(ば)
+emotionPositive	ポジティブ
+emotionNegative	ネガティブ
+yearReview	1年(ねん)の振(ふ)り返(かえ)り
+yearReviewEntries	書(か)いた日(にっ)記(き)
+yearReviewChars	書(か)いた文(も)字(じ)数(すう)
+yearReviewMaxStreak	最(さい)長(ちょう)連(れん)続(ぞく)記(き)録(ろく)
+yearReviewTopWords	{今年}(ことし)よく使(つか)った言(こと)葉(ば)
+yearReviewMonthlyMood	月(つき)ごとのこころの動(うご)き
+yearReviewShare	画(が)像(ぞう)でシェア
+yearReviewNoData	日(にっ)記(き)がまだありません
+statsMeaningTitle	意(い)味(み)づけのことば
+statsMeaningSubtitle	「気(き)づいた」「だから」など、気(き)づきと理(り)由(ゆう)づけの言(こと)葉(ば)の密(みつ)度(ど)（100文(も)字(じ)あたり）
+programs	プログラム
+pennebakerTitle	筆(ひっ)記(き)開(かい)示(じ)（{4日}(よっか)間(かん)コース）
+pennebakerDesc	心(こころ)に引(ひ)っかかっている出(で)来(き)事(ごと)について、うまく書(か)こうとせず思(おも)うまま15分(ふん)書(か)きます。同(おな)じテーマで{4日}(よっか)間(かん)続(つづ)けます
+pennebakerCitation	Pennebaker & Beall (1986) 以(い)降(こう)、200本(ぽん)以(い)上(じょう)の研(けん)究(きゅう)がある書(か)き方(かた)です
+tgtTitle	3つの良(よ)いこと
+tgtDesc	{今日}(きょう)あった良(よ)いことを3つと、その理(り)由(ゆう)を書(か)きます
+tgtCitation	Seligman ら (2005) のポジティブ心(しん)理(り)学(がく)研(けん)究(きゅう)に基(もと)づく書(か)き方(かた)です
+programDisclaimer	これらは研(けん)究(きゅう)で効(こう)果(か)が報(ほう)告(こく)されている書(か)き方(かた)を実(じっ)践(せん)するための機(き)能(のう)であり、治(ち)療(りょう)や効(こう)果(か)を保(ほ)証(しょう)するものではありません
+startWriting	書(か)きはじめる
+continueWriting	つづける
+newCourse	新(あたら)しいテーマで始(はじ)める
+themeLabel	書(か)くテーマ（{4日}(よっか)間(かん)向(む)き合(あ)うこと）
+themeHint	例(れい): 仕(し)事(ごと)の失(しっ)敗(ぱい)、人(にん)間(げん)関(かん)係(けい)のもやもや
+timerKeepWriting	手(て)を止(と)めずに、思(おも)うまま書(か)き続(つづ)けましょう
+timerDone	15分(ふん)経(た)ちました。区(く)切(ぎ)りのいいところまで書(か)いて終(お)えましょう
+finishEarlyTitle	早(はや)めに終(お)わりますか？
+finishEarlyMessage	研(けん)究(きゅう)では15分(ふん)書(か)き続(つづ)けることが推(すい)奨(しょう)されています
+finishSession	終(しゅう)了(りょう)して保(ほ)存(ぞん)
+sessionSaved	保(ほ)存(ぞん)しました（日(にっ)記(き)本(ほん)体(たい)とは別(べつ)に保(ほ)存(ぞん)されます）
+goodThingLabel	良(よ)かったこと
+whyLabel	なぜ良(よ)かった？（任(にん)意(い)）
+tgtDoneToday	{今日}(きょう)は記(き)入(にゅう)済(ず)み ✅
+sessionHistory	これまでの記(き)録(ろく)
+tgtValidation	少(すく)なくとも1つ書(か)いてください
+pennebakerCompleted	{4日}(よっか)間(かん)コース完(かん)了(りょう)！おつかれさまでした
+ok	OK
+themeValidation	テーマを入(にゅう)力(りょく)してください
+homeStreakDays	{count}日(にち)つづいてる！
+homePromptLabel	きょうのお題(だい)
+homePromptSkip	使(つか)わなくてもOK
+writeTodayButton	きょうの記(き)録(ろく)
+reviewTitle	ふりかえり
+stampsMenu	スタンプ
+homeCollectedStamps	あつめたスタンプ {count}こ
+moodGood	いいかんじ
+moodMeh	ふつう
+writePromptHint	お題(だい)「{prompt}」— 使(つか)わなくてもOK
+celebrateTitle	かけた！やったね
+celebrateStreak	{count}日(にち)れんぞく！🔥
+celebrateStampGet	スタンプ「{name}」ゲット！
+stampsTitle	スタンプ集(あつ)め
+stampsCount	{count}こ集(あつ)めた
+stampLockedHint	まだ ひみつ
+onboardSkip	スキップ
+onboardNext	つぎへ
+onboardStart	はじめる！
+onboard1Title	ようこそ！
+onboard1Body	サクッと書(か)ける、ゆるい日(にっ)記(き)アプリ
+onboard2Title	気(き)分(ぶん)タップ→パッと書(か)くだけ
+onboard2Body	お題(だい)もあるよ。使(つか)わなくてもOK
+onboard3Title	つづけるとスタンプがたまる🎈
+onboard3Body	自(じ)分(ぶん)のペースでゆるっと続(つづ)けよう
+howToUse	使(つか)い方(かた)をもう一(いち)度(ど)見(み)る
+statsMoodShare	きぶんのわりあい
+statsTopTags	よく使(つか)ったタグ
+promptQuestion1	きょう、いちばん笑(わら)ったことは？😆
+promptQuestion2	きょう食(た)べておいしかったものは？🍰
+promptQuestion3	いま応(おう)援(えん)してることは？📣
+promptQuestion4	きょう会(あ)えてうれしかった人(ひと)は？🙌
+promptQuestion5	最(さい)近(きん)ハマってることは？🎮
+promptQuestion6	きょうの小(ちい)さなラッキーは？🍀
+promptQuestion7	あした楽(たの)しみなことは？✨
+promptQuestion8	きょうの気(き)分(ぶん)を一(ひと)言(こと)で言(い)うと？💬
+stampNameFirst	はじめの一(いっ)歩(ぽ)
+stampNameCount10	10コ達(たっ)成(せい)
+stampNameCount30	30コ達(たっ)成(せい)
+stampNameCount50	50コ達(たっ)成(せい)
+stampNameCount100	100コ達(たっ)成(せい)
+stampNameStreak3	{3日}(みっか)れんぞく
+stampNameStreak7	1週(しゅう)間(かん)れんぞく
+stampNameStreak14	2週(しゅう)間(かん)れんぞく
+stampNameStreak30	1ヶ(か)月(げつ)れんぞく
+statsThisMonth	今(こん)月(げつ)
+driveSection	Google Driveバックアップ
+driveSignIn	Googleでログイン
+driveSignInDesc	日(にっ)記(き)をあなたのGoogle Driveにバックアップ。機(き)種(しゅ)変(へん)更(こう)やほかの端(たん)末(まつ)でも続(つづ)きが書(か)けます。データはあなたのDriveだけに保(ほ)存(ぞん)され、開(かい)発(はつ)者(しゃ)は見(み)られません。
+driveAutoBackup	自(じ)動(どう)バックアップ
+driveAutoBackupDesc	日(にっ)記(き)を保(ほ)存(ぞん)したら自(じ)動(どう)でバックアップ
+driveBackupNow	今(いま)すぐバックアップ
+driveBackupDone	バックアップしました
+driveBackupFailed	前(ぜん)回(かい)のバックアップに失(しっ)敗(ぱい)しました
+driveLastBackup	最(さい)終(しゅう)バックアップ: {time}
+driveBackupNever	まだバックアップはありません
+driveRestore	復(ふく)元(げん)
+driveRestoreDesc	Driveのバックアップから日(にっ)記(き)を取(と)り込(こ)みます
+driveRestoreConfirmTitle	バックアップから復(ふく)元(げん)
+driveRestoreConfirmMessage	Driveのバックアップと端(たん)末(まつ)の日(にっ)記(き)をまとめます。同(おな)じ日(ひ)の日(にっ)記(き)は新(あたら)しいほうが残(のこ)ります。復(ふく)元(げん)しますか？
+driveRestoreResult	{added}件(けん)追(つい)加(か)、{updated}件(けん)更(こう)新(しん)しました
+driveNoBackup	バックアップが見(み)つかりません
+driveSignOut	ログアウト
+driveDeleteBackup	バックアップを削(さく)除(じょ)
+driveDeleteBackupDesc	Drive上(じょう)のバックアップファイルを削(さく)除(じょ)します
+driveDeleteBackupConfirm	Google Drive上(じょう)のバックアップを削(さく)除(じょ)します。端(たん)末(まつ)の中(なか)の日(にっ)記(き)はそのまま残(のこ)ります。削(さく)除(じょ)しますか？
+driveDeleteBackupDone	バックアップを削(さく)除(じょ)しました
+driveError	エラー: {error}
+migrationDriveNote	☁️ Google Driveバックアップでも引(ひ)き継(つ)げます（Googleでログインするだけ・下(した)の「Google Driveバックアップ」から）
+unsavedChangesTitle	書(か)きかけの変(へん)更(こう)
+unsavedChangesMessage	保(ほ)存(ぞん)していない変(へん)更(こう)があります。破(は)棄(き)して移(い)動(どう)しますか？
+discardChanges	破(は)棄(き)
+kidsSite	さんすう しょうぎ そら
+kidsSiteDesc	こども向(む)けの学(がく)習(しゅう)サイト
+a11yGuideTitle	読(よ)み上(あ)げでつかうとき
+a11yGuideStart	読(よ)み上(あ)げをするのはこのアプリではなく端(たん)末(まつ)の機(き)能(のう)です。設(せっ)定(てい) → ユーザー補(ほ)助(じょ) → TalkBack を ON にしてください。端(たん)末(まつ)によっては音(おん)量(りょう)の大(だい)小(しょう)ボタンの同(どう)時(じ)長(なが)押(お)しでも切(き)り替(か)えられます。
+a11yGuideNames	画(が)面(めん)の押(お)せるところにはすべて名(な)前(まえ)がついています。スワイプで次(つぎ)の要(よう)素(そ)へ移(うつ)り、ダブルタップで押(お)します。
+a11yGuideCalendar	カレンダーの日(ひ)付(づけ)につく「日(にっ)記(き)あり」の点(てん)だけは読(よ)み上(あ)げに出(だ)せません。同(おな)じ画(が)面(めん)の下(した)にある今(こん)月(げつ)の日(にっ)記(き)の一(いち)覧(らん)をお使(つか)いください。
+a11yBack	戻(もど)る
+a11yDarkMode	ダークモードにする
+a11yLightMode	ライトモードにする
+a11yPrevMonth	前(まえ)の月(つき)
+a11yNextMonth	次(つぎ)の月(つき)
+a11yPickYearMonth	年(とし)と月(つき)を選(えら)ぶ
+a11yCloseHint	ヒントを閉(と)じる
+diaryTown	日(にっ)記(き)のまち
+townHint	書(か)いた日(ひ)がブロックになります。指(ゆび)で回(まわ)す・2本(ほん)指(ゆび)で大(おお)きく
+townSummary	{year}年(ねん)の日(にっ)記(き)のまち。ブロックは{count}こ
+townPrevEntry	前(まえ)の日(にっ)記(き)
+townNextEntry	次(つぎ)の日(にっ)記(き)
+townResetView	向(む)きを元(もと)に戻(もど)す
+furigana	ふりがな
+furiganaDesc	画(が)面(めん)の漢(かん)字(じ)に読(よ)みがなをつけます（日(にっ)記(き)の本(ほん)文(ぶん)にはつきません）

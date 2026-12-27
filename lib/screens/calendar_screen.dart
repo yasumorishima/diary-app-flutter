@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -10,6 +11,7 @@ import '../widgets/language_dialog.dart';
 import '../widgets/mood_button.dart';
 import '../widgets/legacy_material_host.dart';
 import '../utils/theme.dart';
+import '../widgets/ruby_text.dart';
 
 /// カレンダー画面
 class CalendarScreen extends StatefulWidget {
@@ -74,7 +76,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text(l10n.selectYear),
+          title: RubyText(l10n.selectYear),
           content: SizedBox(
             width: 300,
             height: 400,
@@ -114,7 +116,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(l10n.cancel),
+              child: RubyText(l10n.cancel),
             ),
           ],
         );
@@ -164,7 +166,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       onPressed: () => Navigator.pop(context),
                     ),
                     Expanded(
-                      child: Text(
+                      child: RubyText(
                         '📆 ${l10n.calendar}',
                         semanticsLabel: l10n.calendar,
                         style: const TextStyle(
@@ -217,7 +219,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                             const Icon(Icons.error_outline,
                                 size: 60, color: Colors.white),
                             const SizedBox(height: 16),
-                            Text(
+                            RubyText(
                               l10n.randomError(snapshot.error.toString()),
                               style: const TextStyle(color: Colors.white),
                             ),
@@ -387,7 +389,24 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                     ),
                                   ),
                                   // 既定の 16 では日本語の曜日の下が切れる
-                                  daysOfWeekHeight: 24,
+                                  daysOfWeekHeight: furiganaOn(context) ? 32 : 24,
+                                  calendarBuilders: CalendarBuilders(
+                                    dowBuilder: furiganaOn(context)
+                                        ? (context, day) => Center(
+                                              // 日付の読み上げに曜日が入っている
+                                              child: ExcludeSemantics(
+                                                child: RubyText(
+                                                  DateFormat.E('ja').format(day),
+                                                  style: TextStyle(
+                                                    color: isDark
+                                                        ? const Color(0xFFb0b0b0)
+                                                        : const Color(0xFF5f6368),
+                                                  ),
+                                                ),
+                                              ),
+                                            )
+                                        : null,
+                                  ),
                                   daysOfWeekStyle: DaysOfWeekStyle(
                                     weekdayStyle: TextStyle(
                                       color: isDark
@@ -415,7 +434,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         const SizedBox(height: 24),
 
                         // 今月の日記セクション
-                        Text(
+                        RubyText(
                           l10n.thisMonthEntries(thisMonthEntries.length),
                           style: const TextStyle(
                             fontSize: 18,
@@ -445,7 +464,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                       : Colors.grey[600],
                                 ),
                                 const SizedBox(height: 16),
-                                Text(
+                                RubyText(
                                   l10n.randomNoDiary,
                                   style: TextStyle(
                                     fontSize: 16,

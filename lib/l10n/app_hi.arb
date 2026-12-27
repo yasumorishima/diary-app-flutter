@@ -309,5 +309,7 @@
   "townSummary": "{year} का डायरी का शहर। ब्लॉक: {count}",
   "townPrevEntry": "पिछली प्रविष्टि",
   "townNextEntry": "अगली प्रविष्टि",
-  "townResetView": "दृश्य रीसेट करें"
+  "townResetView": "दृश्य रीसेट करें",
+  "furigana": "फ़ुरिगाना",
+  "furiganaDesc": "स्क्रीन के कांजी के ऊपर उच्चारण दिखाएँ (डायरी के लेख में नहीं)"
 }

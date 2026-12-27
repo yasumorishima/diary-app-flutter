@@ -309,5 +309,7 @@
   "townSummary": "Cidade do diário de {year}. Blocos: {count}",
   "townPrevEntry": "Entrada anterior",
   "townNextEntry": "Próxima entrada",
-  "townResetView": "Redefinir a visualização"
+  "townResetView": "Redefinir a visualização",
+  "furigana": "Furigana",
+  "furiganaDesc": "Mostra a leitura acima dos kanji da tela (não no texto do diário)"
 }

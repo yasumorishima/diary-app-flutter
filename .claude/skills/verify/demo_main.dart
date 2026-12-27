@@ -32,6 +32,7 @@ void main() async {
   if (q['fresh'] != '1') {
     await prefs.setBool(AppConstants.prefOnboardingDone, true);
   }
+  if (q['furigana'] == '1') await prefs.setBool(AppConstants.prefFurigana, true);
   if (q['lang'] != null) await prefs.setString('locale', q['lang']!);
   await Hive.initFlutter();
   Hive.registerAdapter(DiaryEntryAdapter());

@@ -309,5 +309,7 @@
   "townSummary": "Kota Diari {year}. Balok: {count}",
   "townPrevEntry": "Entri sebelumnya",
   "townNextEntry": "Entri berikutnya",
-  "townResetView": "Atur ulang tampilan"
+  "townResetView": "Atur ulang tampilan",
+  "furigana": "Furigana",
+  "furiganaDesc": "Tampilkan cara baca di atas kanji di layar (tidak pada isi buku harian)"
 }

@@ -4,6 +4,7 @@ import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../utils/constants.dart';
 import '../utils/theme.dart';
+import '../widgets/ruby_text.dart';
 
 /// 初回オンボーディング（ポップな3枚）。
 ///
@@ -97,7 +98,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             right: 12,
             child: TextButton(
               onPressed: _finish,
-              child: Text(
+              child: RubyText(
                 l10n.onboardSkip,
                 style: const TextStyle(
                   color: AppTheme.inkOnPop,
@@ -151,7 +152,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           borderRadius: BorderRadius.circular(22),
                         ),
                       ),
-                      child: Text(
+                      child: RubyText(
                         _page >= 2 ? l10n.onboardStart : l10n.onboardNext,
                         style: const TextStyle(
                           fontSize: 18,
@@ -207,7 +208,7 @@ class _OnboardPage extends StatelessWidget {
               ExcludeSemantics(
                   child: Text(emoji, style: const TextStyle(fontSize: 96))),
               const SizedBox(height: 32),
-              Text(
+              RubyText(
                 title,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
@@ -217,7 +218,7 @@ class _OnboardPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
-              Text(
+              RubyText(
                 body,
                 textAlign: TextAlign.center,
                 style: TextStyle(

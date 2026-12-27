@@ -431,5 +431,7 @@
   "townSummary": "Diary Town for {year}. Blocks: {count}",
   "townPrevEntry": "Previous entry",
   "townNextEntry": "Next entry",
-  "townResetView": "Reset the view"
+  "townResetView": "Reset the view",
+  "furigana": "Furigana",
+  "furiganaDesc": "Show readings above kanji on screen (not in your diary text)"
 }

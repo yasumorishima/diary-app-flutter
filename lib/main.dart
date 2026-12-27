@@ -18,6 +18,7 @@ import 'services/app_lock_service.dart';
 import 'services/notification_service.dart';
 import 'providers/theme_provider.dart';
 import 'providers/locale_provider.dart';
+import 'providers/furigana_provider.dart';
 
 void main() async {
   // Flutter初期化
@@ -40,11 +41,15 @@ void main() async {
   final localeProvider = LocaleProvider();
   await localeProvider.initialize();
 
+  final furiganaProvider = FuriganaProvider();
+  await furiganaProvider.initialize();
+
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider.value(value: localeProvider),
+        ChangeNotifierProvider.value(value: furiganaProvider),
       ],
       child: const DiaryApp(),
     ),

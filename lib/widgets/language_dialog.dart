@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/locale_provider.dart';
+import 'ruby_text.dart';
 
 /// 言語選択ダイアログ（全画面共通）。
 /// 選択肢は LocaleProvider.supportedLocales / localeNames を単一ソースとして
@@ -15,7 +16,7 @@ Future<void> showLanguageSelectDialog(BuildContext context) async {
     context: context,
     builder: (dialogContext) {
       return AlertDialog(
-        title: Text(l10n.selectLanguage),
+        title: RubyText(l10n.selectLanguage),
         content: SizedBox(
           width: double.maxFinite,
           child: SingleChildScrollView(
@@ -53,7 +54,7 @@ Future<void> showLanguageSelectDialog(BuildContext context) async {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: Text(l10n.cancel),
+            child: RubyText(l10n.cancel),
           ),
         ],
       );

@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import '../utils/theme.dart';
+import 'ruby_text.dart';
 
 /// 保存後のお祝いオーバーレイを表示し、約1.8秒後に自動で閉じる。
 /// 完了する Future を返すので、呼び出し側は await してから pop できる。
@@ -185,7 +186,7 @@ class _CelebrationViewState extends State<_CelebrationView>
           const ExcludeSemantics(
               child: Text('🎉🎊✨', style: TextStyle(fontSize: 40))),
           const SizedBox(height: 8),
-          Text(
+          RubyText(
             widget.title,
             textAlign: TextAlign.center,
             style: const TextStyle(
@@ -195,7 +196,7 @@ class _CelebrationViewState extends State<_CelebrationView>
             ),
           ),
           const SizedBox(height: 6),
-          Text(
+          RubyText(
             widget.streakLine,
             textAlign: TextAlign.center,
             style: const TextStyle(
@@ -206,7 +207,7 @@ class _CelebrationViewState extends State<_CelebrationView>
           ),
           if (widget.stampLine != null) ...[
             const SizedBox(height: 4),
-            Text(
+            RubyText(
               widget.stampLine!,
               textAlign: TextAlign.center,
               style: const TextStyle(

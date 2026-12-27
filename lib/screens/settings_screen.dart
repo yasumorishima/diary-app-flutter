@@ -23,6 +23,8 @@ import '../providers/theme_provider.dart';
 import '../providers/locale_provider.dart';
 import 'onboarding_screen.dart';
 import '../widgets/language_dialog.dart';
+import '../widgets/ruby_text.dart';
+import '../providers/furigana_provider.dart';
 
 /// 設定画面
 class SettingsScreen extends StatefulWidget {
@@ -108,7 +110,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(l10n.reminderPermissionDenied),
+              content: RubyText(l10n.reminderPermissionDenied),
               backgroundColor: AppTheme.warningFill,
             ),
           );
@@ -176,7 +178,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(l10n.appLockUnavailable),
+              content: RubyText(l10n.appLockUnavailable),
               backgroundColor: AppTheme.warningFill,
             ),
           );
@@ -237,7 +239,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           final l10n = AppLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(l10n.noExportData),
+              content: RubyText(l10n.noExportData),
               backgroundColor: AppTheme.warningFill,
             ),
           );
@@ -290,7 +292,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.exportSuccess(entries.length)),
+            content: RubyText(l10n.exportSuccess(entries.length)),
             backgroundColor: AppTheme.successFill,
           ),
         );
@@ -300,7 +302,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.exportError(e.toString())),
+            content: RubyText(l10n.exportError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -338,7 +340,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(l10n.noBackupsFound),
+              content: RubyText(l10n.noBackupsFound),
               backgroundColor: AppTheme.warningFill,
             ),
           );
@@ -354,12 +356,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         context: context,
         builder: (dialogContext) => StatefulBuilder(
           builder: (context, setDialogState) => SimpleDialog(
-            title: Text(l10n.importDialogTitle),
+            title: RubyText(l10n.importDialogTitle),
             children: [
               // 操作説明。復元=行タップ / 削除=ゴミ箱アイコン
               Padding(
                 padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-                child: Text(
+                child: RubyText(
                   l10n.importTapToRestore,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -369,7 +371,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onPressed: () => Navigator.of(dialogContext).pop(f),
                   child: Row(
                     children: [
-                      Expanded(child: Text(_backupLabel(f))),
+                      Expanded(child: RubyText(_backupLabel(f))),
                       IconButton(
                         icon: const Icon(Icons.delete_outline),
                         tooltip: l10n.deleteBackupTitle,
@@ -377,20 +379,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           final confirmed = await showDialog<bool>(
                             context: dialogContext,
                             builder: (context) => AlertDialog(
-                              title: Text(l10n.deleteBackupTitle),
-                              content: Text(
+                              title: RubyText(l10n.deleteBackupTitle),
+                              content: RubyText(
                                   l10n.deleteBackupMessage(_backupLabel(f))),
                               actions: [
                                 TextButton(
                                   onPressed: () =>
                                       Navigator.of(context).pop(false),
-                                  child: Text(l10n.cancel),
+                                  child: RubyText(l10n.cancel),
                                 ),
                                 FilledButton(
                                   onPressed: () =>
                                       Navigator.of(context).pop(true),
                                   style: AppTheme.dangerButton,
-                                  child: Text(l10n.delete),
+                                  child: RubyText(l10n.delete),
                                 ),
                               ],
                             ),
@@ -458,16 +460,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final confirmed = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            title: Text(l10n.importDialogTitle),
-            content: Text(l10n.importConfirmMessage(entries.length)),
+            title: RubyText(l10n.importDialogTitle),
+            content: RubyText(l10n.importConfirmMessage(entries.length)),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
-                child: Text(l10n.cancel),
+                child: RubyText(l10n.cancel),
               ),
               FilledButton(
                 onPressed: () => Navigator.of(context).pop(true),
-                child: Text(l10n.import),
+                child: RubyText(l10n.import),
               ),
             ],
           ),
@@ -477,21 +479,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
         importAction = await showDialog<String>(
           context: context,
           builder: (context) => AlertDialog(
-            title: Text(l10n.importDialogTitle),
-            content: Text(l10n.importConflictMessage(
+            title: RubyText(l10n.importDialogTitle),
+            content: RubyText(l10n.importConflictMessage(
               entries.length, newEntries.length, duplicateEntries.length)),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(context).pop(null),
-                child: Text(l10n.cancel),
+                child: RubyText(l10n.cancel),
               ),
               OutlinedButton(
                 onPressed: () => Navigator.of(context).pop('skip'),
-                child: Text(l10n.importSkipExisting),
+                child: RubyText(l10n.importSkipExisting),
               ),
               FilledButton(
                 onPressed: () => Navigator.of(context).pop('overwrite'),
-                child: Text(l10n.importOverwrite),
+                child: RubyText(l10n.importOverwrite),
               ),
             ],
           ),
@@ -529,7 +531,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.importSuccess(entriesToImport.length)),
+            content: RubyText(l10n.importSuccess(entriesToImport.length)),
             backgroundColor: AppTheme.successFill,
           ),
         );
@@ -541,7 +543,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.importError(e.toString())),
+            content: RubyText(l10n.importError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -562,17 +564,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.deleteConfirmTitle),
-        content: Text(l10n.deleteConfirmMessage),
+        title: RubyText(l10n.deleteConfirmTitle),
+        content: RubyText(l10n.deleteConfirmMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancel),
+            child: RubyText(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: AppTheme.dangerButton,
-            child: Text(l10n.delete),
+            child: RubyText(l10n.delete),
           ),
         ],
       ),
@@ -593,7 +595,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.deleteSuccess),
+            content: RubyText(l10n.deleteSuccess),
             backgroundColor: AppTheme.successFill,
           ),
         );
@@ -605,7 +607,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.deleteError(e.toString())),
+            content: RubyText(l10n.deleteError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -625,7 +627,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final l10n = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(l10n.driveError(message)),
+        content: RubyText(l10n.driveError(message)),
         backgroundColor: AppTheme.dangerFill,
       ),
     );
@@ -700,7 +702,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
+            content: RubyText(
                 failed ? l10n.driveBackupFailed : l10n.driveBackupDone),
             backgroundColor: failed ? AppTheme.warningFill : AppTheme.successFill,
           ),
@@ -724,16 +726,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.driveRestoreConfirmTitle),
-        content: Text(l10n.driveRestoreConfirmMessage),
+        title: RubyText(l10n.driveRestoreConfirmTitle),
+        content: RubyText(l10n.driveRestoreConfirmMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancel),
+            child: RubyText(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.driveRestore),
+            child: RubyText(l10n.driveRestore),
           ),
         ],
       ),
@@ -747,14 +749,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (result == null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(l10n.driveNoBackup),
+              content: RubyText(l10n.driveNoBackup),
               backgroundColor: AppTheme.warningFill,
             ),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(l10n.driveRestoreResult(
+              content: RubyText(l10n.driveRestoreResult(
                   result.added, result.updated)),
               backgroundColor: AppTheme.successFill,
             ),
@@ -783,17 +785,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.driveDeleteBackup),
-        content: Text(l10n.driveDeleteBackupConfirm),
+        title: RubyText(l10n.driveDeleteBackup),
+        content: RubyText(l10n.driveDeleteBackupConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancel),
+            child: RubyText(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: AppTheme.dangerButton,
-            child: Text(l10n.delete),
+            child: RubyText(l10n.delete),
           ),
         ],
       ),
@@ -806,7 +808,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.driveDeleteBackupDone),
+            content: RubyText(l10n.driveDeleteBackupDone),
             backgroundColor: AppTheme.successFill,
           ),
         );
@@ -851,7 +853,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
+            content: RubyText(
               l10n.urlOpenError,
               style: const TextStyle(color: Colors.white),
             ),
@@ -869,7 +871,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text(l10n.themeSelectTitle),
+          title: RubyText(l10n.themeSelectTitle),
           content: RadioGroup<ThemeMode>(
             groupValue: themeProvider.themeMode,
             onChanged: (value) {
@@ -882,18 +884,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 RadioListTile<ThemeMode>(
-                  title: Text(l10n.themeLight),
-                  subtitle: Text(l10n.themeLightDesc),
+                  title: RubyText(l10n.themeLight),
+                  subtitle: RubyText(l10n.themeLightDesc),
                   value: ThemeMode.light,
                 ),
                 RadioListTile<ThemeMode>(
-                  title: Text(l10n.themeDark),
-                  subtitle: Text(l10n.themeDarkDesc),
+                  title: RubyText(l10n.themeDark),
+                  subtitle: RubyText(l10n.themeDarkDesc),
                   value: ThemeMode.dark,
                 ),
                 RadioListTile<ThemeMode>(
-                  title: Text(l10n.themeSystem),
-                  subtitle: Text(l10n.themeSystemDesc),
+                  title: RubyText(l10n.themeSystem),
+                  subtitle: RubyText(l10n.themeSystemDesc),
                   value: ThemeMode.system,
                 ),
               ],
@@ -932,7 +934,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              RubyText(
                 title,
                 style: TextStyle(
                   fontSize: 14,
@@ -941,7 +943,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
               ),
               const SizedBox(height: 4),
-              Text(
+              RubyText(
                 description,
                 style: TextStyle(
                   fontSize: 13,
@@ -1019,7 +1021,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onPressed: () => Navigator.pop(context),
                     ),
                     Expanded(
-                      child: Text(
+                      child: RubyText(
                         '⚙️ ${l10n.settings}',
                         semanticsLabel: l10n.settings,
                         style: const TextStyle(
@@ -1074,7 +1076,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     Icon(Icons.phone_android, color: Colors.green.shade700, size: 28),
                     const SizedBox(width: 8),
-                    Text(
+                    RubyText(
                       l10n.deviceMigration,
                       style: TextStyle(
                         fontSize: 16,
@@ -1092,7 +1094,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 _buildStep('3', l10n.migrationStep3, l10n.migrationStep3Desc, isDark),
                 if (DriveBackupService.isAvailable) ...[
                   const SizedBox(height: 12),
-                  Text(
+                  RubyText(
                     l10n.migrationDriveNote,
                     style: TextStyle(
                       fontSize: 13,
@@ -1110,7 +1112,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       color: isDark ? Colors.red.shade700 : Colors.red.shade200,
                     ),
                   ),
-                  child: Text(
+                  child: RubyText(
                     l10n.dataLossWarning,
                     style: TextStyle(
                       fontSize: 13,
@@ -1125,7 +1127,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // 表示設定セクション
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text(
+            child: RubyText(
               l10n.displaySettings,
               style: const TextStyle(
                 fontSize: 14,
@@ -1141,14 +1143,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Icons.language,
               color: Colors.white,
             ),
-            title: Text(l10n.language, style: const TextStyle(color: Colors.white)),
-            subtitle: Text(_getLanguageName(context, localeProvider.locale), style: const TextStyle(color: Colors.white70)),
+            title: RubyText(l10n.language, style: const TextStyle(color: Colors.white)),
+            subtitle: RubyText(_getLanguageName(context, localeProvider.locale), style: const TextStyle(color: Colors.white70)),
             trailing: const Icon(
               Icons.chevron_right,
               color: Colors.white,
             ),
             onTap: () => _showLanguageDialog(context),
           ),
+
+          // ふりがな（日本語の画面のときだけ意味がある）
+          if (Localizations.localeOf(context).languageCode == 'ja')
+            Consumer<FuriganaProvider>(
+              builder: (context, furigana, child) => SwitchListTile(
+                secondary: const Icon(Icons.translate, color: Colors.white),
+                title: RubyText(l10n.furigana,
+                    style: const TextStyle(color: Colors.white)),
+                subtitle: RubyText(l10n.furiganaDesc,
+                    style: const TextStyle(color: Colors.white70)),
+                value: furigana.enabled,
+                onChanged: furigana.setEnabled,
+              ),
+            ),
 
           // ダークモード切り替え
           Consumer<ThemeProvider>(
@@ -1158,8 +1174,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   Icons.brightness_6,
                   color: Colors.white,
                 ),
-                title: Text(l10n.theme, style: const TextStyle(color: Colors.white)),
-                subtitle: Text(_getThemeModeName(themeProvider.themeMode, l10n), style: const TextStyle(color: Colors.white70)),
+                title: RubyText(l10n.theme, style: const TextStyle(color: Colors.white)),
+                subtitle: RubyText(_getThemeModeName(themeProvider.themeMode, l10n), style: const TextStyle(color: Colors.white70)),
                 trailing: const Icon(
                   Icons.chevron_right,
                   color: Colors.white,
@@ -1174,7 +1190,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // リマインダーセクション
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text(
+            child: RubyText(
               l10n.reminderSection,
               style: const TextStyle(
                 fontSize: 14,
@@ -1188,9 +1204,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           SwitchListTile(
             secondary: const Icon(Icons.notifications_active_outlined,
                 color: Colors.white),
-            title: Text(l10n.reminderDaily,
+            title: RubyText(l10n.reminderDaily,
                 style: const TextStyle(color: Colors.white)),
-            subtitle: Text(l10n.reminderDailyDesc,
+            subtitle: RubyText(l10n.reminderDailyDesc,
                 style: const TextStyle(color: Colors.white70)),
             value: _reminderEnabled,
             onChanged: kIsWeb ? null : _toggleReminder,
@@ -1200,7 +1216,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ListTile(
             enabled: _reminderEnabled,
             leading: const Icon(Icons.schedule, color: Colors.white),
-            title: Text(l10n.reminderTime,
+            title: RubyText(l10n.reminderTime,
                 style: TextStyle(
                     color: _reminderEnabled ? Colors.white : Colors.white38)),
             subtitle: Text(
@@ -1218,7 +1234,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // セキュリティセクション
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text(
+            child: RubyText(
               l10n.securitySection,
               style: const TextStyle(
                 fontSize: 14,
@@ -1232,8 +1248,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           SwitchListTile(
             secondary: const Icon(Icons.lock_outline, color: Colors.white),
             title:
-                Text(l10n.appLock, style: const TextStyle(color: Colors.white)),
-            subtitle: Text(l10n.appLockDesc,
+                RubyText(l10n.appLock, style: const TextStyle(color: Colors.white)),
+            subtitle: RubyText(l10n.appLockDesc,
                 style: const TextStyle(color: Colors.white70)),
             value: _appLockEnabled,
             onChanged: kIsWeb ? null : _toggleAppLock,
@@ -1244,7 +1260,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // データ管理セクション
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text(
+            child: RubyText(
               l10n.dataManagement,
               style: const TextStyle(
                 fontSize: 14,
@@ -1260,8 +1276,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Icons.download,
               color: Colors.white,
             ),
-            title: Text(l10n.dataExport, style: const TextStyle(color: Colors.white)),
-            subtitle: Text(
+            title: RubyText(l10n.dataExport, style: const TextStyle(color: Colors.white)),
+            subtitle: RubyText(
               '${l10n.dataExportDesc}\n${_lastBackupLabel(l10n)}',
               style: const TextStyle(color: Colors.white70),
             ),
@@ -1287,8 +1303,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Icons.upload,
               color: Colors.white,
             ),
-            title: Text(l10n.dataImport, style: const TextStyle(color: Colors.white)),
-            subtitle: Text(l10n.dataImportDesc, style: const TextStyle(color: Colors.white70)),
+            title: RubyText(l10n.dataImport, style: const TextStyle(color: Colors.white)),
+            subtitle: RubyText(l10n.dataImportDesc, style: const TextStyle(color: Colors.white70)),
             trailing: _isImporting
                 ? const SizedBox(
                     width: 20,
@@ -1314,11 +1330,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               child: ListTile(
                 leading: Icon(Icons.delete_forever,
                     color: AppTheme.dangerText(isDark)),
-                title: Text(
+                title: RubyText(
                   l10n.deleteAllData,
                   style: TextStyle(color: AppTheme.dangerText(isDark)),
                 ),
-                subtitle: Text(
+                subtitle: RubyText(
                   l10n.deleteAllDataDesc,
                   style: TextStyle(color: AppTheme.textColor(isDark)),
                 ),
@@ -1342,7 +1358,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (DriveBackupService.isAvailable) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: Text(
+              child: RubyText(
                 l10n.driveSection,
                 style: const TextStyle(
                   fontSize: 14,
@@ -1355,9 +1371,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               // 未ログイン: ログイン導線＋プライバシー説明
               ListTile(
                 leading: const Icon(Icons.cloud_outlined, color: Colors.white),
-                title: Text(l10n.driveSignIn,
+                title: RubyText(l10n.driveSignIn,
                     style: const TextStyle(color: Colors.white)),
-                subtitle: Text(l10n.driveSignInDesc,
+                subtitle: RubyText(l10n.driveSignInDesc,
                     style: const TextStyle(color: Colors.white70)),
                 isThreeLine: true,
                 trailing: _driveBusy
@@ -1382,9 +1398,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               SwitchListTile(
                 secondary:
                     const Icon(Icons.cloud_sync_outlined, color: Colors.white),
-                title: Text(l10n.driveAutoBackup,
+                title: RubyText(l10n.driveAutoBackup,
                     style: const TextStyle(color: Colors.white)),
-                subtitle: Text(l10n.driveAutoBackupDesc,
+                subtitle: RubyText(l10n.driveAutoBackupDesc,
                     style: const TextStyle(color: Colors.white70)),
                 value: _driveAutoBackup,
                 onChanged: _driveBusy ? null : _driveToggleAuto,
@@ -1394,9 +1410,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ListTile(
                 leading:
                     const Icon(Icons.cloud_upload_outlined, color: Colors.white),
-                title: Text(l10n.driveBackupNow,
+                title: RubyText(l10n.driveBackupNow,
                     style: const TextStyle(color: Colors.white)),
-                subtitle: Text(_driveLastBackupLabel(l10n),
+                subtitle: RubyText(_driveLastBackupLabel(l10n),
                     style: const TextStyle(color: Colors.white70)),
                 trailing: _driveBusy
                     ? const SizedBox(
@@ -1413,9 +1429,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ListTile(
                 leading: const Icon(Icons.cloud_download_outlined,
                     color: Colors.white),
-                title: Text(l10n.driveRestore,
+                title: RubyText(l10n.driveRestore,
                     style: const TextStyle(color: Colors.white)),
-                subtitle: Text(l10n.driveRestoreDesc,
+                subtitle: RubyText(l10n.driveRestoreDesc,
                     style: const TextStyle(color: Colors.white70)),
                 trailing: const Icon(Icons.chevron_right, color: Colors.white),
                 onTap: _driveBusy ? null : _driveRestore,
@@ -1431,9 +1447,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   child: ListTile(
                     leading: Icon(Icons.delete_outline,
                         color: AppTheme.dangerText(isDark)),
-                    title: Text(l10n.driveDeleteBackup,
+                    title: RubyText(l10n.driveDeleteBackup,
                         style: TextStyle(color: AppTheme.dangerText(isDark))),
-                    subtitle: Text(l10n.driveDeleteBackupDesc,
+                    subtitle: RubyText(l10n.driveDeleteBackupDesc,
                         style: TextStyle(color: AppTheme.textColor(isDark))),
                     onTap: _driveBusy ? null : _driveDeleteBackup,
                   ),
@@ -1443,7 +1459,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               // ログアウト
               ListTile(
                 leading: const Icon(Icons.logout, color: Colors.white),
-                title: Text(l10n.driveSignOut,
+                title: RubyText(l10n.driveSignOut,
                     style: const TextStyle(color: Colors.white)),
                 onTap: _driveBusy ? null : _driveSignOut,
               ),
@@ -1455,7 +1471,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // アプリ情報セクション
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text(
+            child: RubyText(
               l10n.appInfo,
               style: const TextStyle(
                 fontSize: 14,
@@ -1468,7 +1484,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // バージョン情報
           ListTile(
             leading: const Icon(Icons.info_outline, color: Colors.white),
-            title: Text(l10n.version, style: const TextStyle(color: Colors.white)),
+            title: RubyText(l10n.version, style: const TextStyle(color: Colors.white)),
             subtitle: const Text(AppConstants.appVersion,
                 style: TextStyle(color: Colors.white70)),
           ),
@@ -1478,7 +1494,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // 使い方をもう一度見る
           ListTile(
             leading: const Icon(Icons.help_outline, color: Colors.white),
-            title: Text(l10n.howToUse, style: const TextStyle(color: Colors.white)),
+            title: RubyText(l10n.howToUse, style: const TextStyle(color: Colors.white)),
             trailing: const Icon(Icons.chevron_right, color: Colors.white),
             onTap: () {
               Navigator.push(
@@ -1499,20 +1515,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: ExpansionTile(
               leading: const Icon(Icons.record_voice_over_outlined,
                   color: Colors.white),
-              title: Text(l10n.a11yGuideTitle,
+              title: RubyText(l10n.a11yGuideTitle,
                   style: const TextStyle(color: Colors.white)),
               iconColor: Colors.white,
               collapsedIconColor: Colors.white,
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               children: [
-                Text(l10n.a11yGuideStart,
+                RubyText(l10n.a11yGuideStart,
                     style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 12),
-                Text(l10n.a11yGuideNames,
+                RubyText(l10n.a11yGuideNames,
                     style: const TextStyle(color: Colors.white70)),
                 const SizedBox(height: 12),
-                Text(l10n.a11yGuideCalendar,
+                RubyText(l10n.a11yGuideCalendar,
                     style: const TextStyle(color: Colors.white70)),
               ],
             ),
@@ -1523,7 +1539,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // アプリ名
           ListTile(
             leading: const Icon(Icons.book, color: Colors.white),
-            title: Text(l10n.appName, style: const TextStyle(color: Colors.white)),
+            title: RubyText(l10n.appName, style: const TextStyle(color: Colors.white)),
             subtitle: const Text(AppConstants.appName, style: TextStyle(color: Colors.white70)),
           ),
 
@@ -1533,9 +1549,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (Localizations.localeOf(context).languageCode == 'ja') ...[
             ListTile(
               leading: const Icon(Icons.school_outlined, color: Colors.white),
-              title: Text(l10n.kidsSite,
+              title: RubyText(l10n.kidsSite,
                   style: const TextStyle(color: Colors.white)),
-              subtitle: Text(l10n.kidsSiteDesc,
+              subtitle: RubyText(l10n.kidsSiteDesc,
                   style: const TextStyle(color: Colors.white70)),
               trailing: const Icon(Icons.open_in_new, color: Colors.white),
               onTap: () => _launchURL(AppConstants.kidsSiteUrl),
@@ -1547,7 +1563,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // プライバシーポリシー
           ListTile(
             leading: const Icon(Icons.privacy_tip_outlined, color: Colors.white),
-            title: Text(l10n.privacyPolicy, style: const TextStyle(color: Colors.white)),
+            title: RubyText(l10n.privacyPolicy, style: const TextStyle(color: Colors.white)),
             trailing: const Icon(Icons.open_in_new, color: Colors.white),
             onTap: () {
               final locale = Localizations.localeOf(context).languageCode;
@@ -1563,7 +1579,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           // 利用規約
           ListTile(
             leading: const Icon(Icons.description_outlined, color: Colors.white),
-            title: Text(l10n.termsOfService, style: const TextStyle(color: Colors.white)),
+            title: RubyText(l10n.termsOfService, style: const TextStyle(color: Colors.white)),
             trailing: const Icon(Icons.open_in_new, color: Colors.white),
             onTap: () {
               final locale = Localizations.localeOf(context).languageCode;
