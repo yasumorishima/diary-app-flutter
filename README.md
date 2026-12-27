@@ -70,18 +70,18 @@
 
 ## 🔤 漢字に、ふりがな / Readings above the kanji
 
-<table>
-<tr>
-<td align="center" width="50%"><img src="docs/readme/home_furigana.png" width="280" alt="ふりがなを入れたホーム画面。連用日記、きょうの記録、検索、設定などの漢字の上に読みが出ている"></td>
-<td align="center" width="50%"><img src="docs/readme/settings_furigana.png" width="280" alt="設定画面の「ふりがな」のスイッチを入れたところ"></td>
-</tr>
-<tr>
-<td align="center"><b>ボタンや説明の漢字が読める</b><br>お子さんや、日本語を<br>勉強している人にも</td>
-<td align="center"><b>設定 → 表示設定 → ふりがな</b><br>最初はオフ。日本語の画面で使えます<br>（自分で書いた日記の本文には付きません）</td>
-</tr>
-</table>
+<p align="center">
+  <img src="docs/readme/home_furigana.png" width="360" alt="ふりがなを入れたホーム画面。連用日記、お題、記録などの漢字の上に読みが出ている">
+  <img src="docs/readme/settings_furigana.png" width="360" alt="設定画面の表示設定。「ふりがな」のスイッチを入れたところ">
+</p>
 
-<p align="center"><i>Turn on furigana in Settings to read the app's Japanese menus and messages.<br>Your own diary text is left as you wrote it.</i></p>
+<p align="center">
+  <b>ボタンや説明の漢字に、読みがつきます</b><br>
+  お子さんや、日本語を勉強している人にも<br>
+  （設定 → 表示設定 → ふりがな。最初はオフ）<br>
+  自分で書いた日記には、つきません<br>
+  <i>Turn on furigana in Settings to read the app's Japanese text.<br>Your own diary entries stay as you wrote them.</i>
+</p>
 
 ほかにも：アプリのロック（指紋・顔）、毎日のリマインダー通知、ランダムに昔の日記を読む、読み上げ（TalkBack）対応、機種変更のときのデータ移行。
 
