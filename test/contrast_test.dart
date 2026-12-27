@@ -179,7 +179,7 @@ void main() {
 
   test('「削除する」ボタンは、どれも赤いボタンにしている', () {
     final button =
-        RegExp(r'style: AppTheme\.dangerButton,\s*child: Text\(l10n\.delete\)');
+        RegExp(r'style: AppTheme\.dangerButton,\s*child: RubyText\(l10n\.delete\)');
     var count = 0;
     for (final f in sources) {
       final text = f.readAsStringSync();

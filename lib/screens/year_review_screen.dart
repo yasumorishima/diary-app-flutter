@@ -14,6 +14,7 @@ import '../providers/theme_provider.dart';
 import '../services/database_service.dart';
 import '../services/word_stats.dart';
 import '../utils/theme.dart';
+import '../widgets/ruby_text.dart';
 
 /// 1年の振り返り画面（Year in Review・ゆるのり ポップ版）
 ///
@@ -71,7 +72,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.randomError(e.toString())),
+            content: RubyText(l10n.randomError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -144,7 +145,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.randomError(e.toString())),
+            content: RubyText(l10n.randomError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -188,7 +189,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
                   onPressed: () => Navigator.pop(context),
                 ),
                 Expanded(
-                  child: Text(
+                  child: RubyText(
                     '🎞️ ${l10n.yearReview}',
                     semanticsLabel: l10n.yearReview,
                     style: TextStyle(
@@ -259,7 +260,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
           const ExcludeSemantics(
               child: Text('🎞️', style: TextStyle(fontSize: 64))),
           const SizedBox(height: 16),
-          Text(
+          RubyText(
             l10n.yearReviewNoData,
             style: TextStyle(
               fontSize: 18,
@@ -338,7 +339,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
             ),
             const SizedBox(height: 20),
             if (_topWords.isNotEmpty) ...[
-              Text(l10n.yearReviewTopWords, style: _sectionStyle),
+              RubyText(l10n.yearReviewTopWords, style: _sectionStyle),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -390,7 +391,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
           children: [
             Text(emoji, style: const TextStyle(fontSize: 22)),
             const SizedBox(height: 6),
-            Text(
+            RubyText(
               value,
               style: const TextStyle(
                 fontSize: 16,
@@ -399,7 +400,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
               ),
             ),
             const SizedBox(height: 2),
-            Text(
+            RubyText(
               label,
               style: const TextStyle(fontSize: 10, color: AppTheme.inkOnPop),
               textAlign: TextAlign.center,
@@ -422,7 +423,7 @@ class _YearReviewScreenState extends State<YearReviewScreen> {
                 child: CircularProgressIndicator(strokeWidth: 2),
               )
             : const Icon(Icons.share),
-        label: Text(l10n.yearReviewShare),
+        label: RubyText(l10n.yearReviewShare),
         style: ElevatedButton.styleFrom(
           backgroundColor: AppTheme.popGrape,
           foregroundColor: Colors.white,

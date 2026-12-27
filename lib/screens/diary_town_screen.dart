@@ -13,6 +13,7 @@ import '../services/diary_town.dart';
 import '../utils/theme.dart';
 import '../widgets/mood_button.dart';
 import 'write_screen.dart';
+import '../widgets/ruby_text.dart';
 
 /// 日記のまち。1年分の日記が、書いた日ごとのブロックになって建つ。
 ///
@@ -92,7 +93,7 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.randomError(e.toString())),
+            content: RubyText(l10n.randomError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -239,7 +240,7 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
             onPressed: () => Navigator.pop(context),
           ),
           Expanded(
-            child: Text(
+            child: RubyText(
               '🏙️ ${l10n.diaryTown}',
               semanticsLabel: l10n.diaryTown,
               style: TextStyle(
@@ -282,7 +283,7 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
           const ExcludeSemantics(
               child: Text('🏗️', style: TextStyle(fontSize: 64))),
           const SizedBox(height: 16),
-          Text(
+          RubyText(
             l10n.yearReviewNoData,
             style: TextStyle(
               fontSize: 18,
@@ -291,7 +292,7 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
             ),
           ),
           const SizedBox(height: 8),
-          Text(
+          RubyText(
             l10n.startWritingDiary,
             style: TextStyle(color: AppTheme.subTextColor(isDark)),
           ),
@@ -438,7 +439,7 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
           ],
         ),
         const SizedBox(height: 4),
-        Text(
+        RubyText(
           l10n.townHint,
           textAlign: TextAlign.center,
           style:
@@ -491,7 +492,7 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            RubyText(
                               date,
                               style: TextStyle(
                                 fontSize: 12,

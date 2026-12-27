@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:diary_app/l10n/app_localizations.dart';
 
 import '../utils/theme.dart';
+import '../widgets/ruby_text.dart';
 
 /// アプリロック画面（生体認証 / 画面ロックで解除）
 ///
@@ -54,7 +55,7 @@ class _LockScreenState extends State<LockScreen> {
                 children: [
                   const Icon(Icons.lock_outline, size: 72, color: Colors.white),
                   const SizedBox(height: 16),
-                  Text(
+                  RubyText(
                     l10n.appLockReason,
                     style: const TextStyle(color: Colors.white, fontSize: 16),
                     textAlign: TextAlign.center,
@@ -63,7 +64,7 @@ class _LockScreenState extends State<LockScreen> {
                   FilledButton.icon(
                     onPressed: () => widget.onUnlock(l10n.appLockReason),
                     icon: const Icon(Icons.fingerprint),
-                    label: Text(l10n.appLockUnlock),
+                    label: RubyText(l10n.appLockUnlock),
                     style: FilledButton.styleFrom(
                       backgroundColor: Colors.white,
                       foregroundColor:

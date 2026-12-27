@@ -1281,5 +1281,7 @@
   "townResetView": "向きを元に戻す",
   "@townResetView": {
     "description": "読み上げ用：日記のまちの向きと大きさを元に戻すボタンの名前"
-  }
+  },
+  "furigana": "ふりがな",
+  "furiganaDesc": "画面の漢字に読みがなをつけます（日記の本文にはつきません）"
 }

@@ -10,6 +10,7 @@ import 'write_screen.dart';
 import '../widgets/language_dialog.dart';
 import '../widgets/mood_button.dart';
 import '../utils/theme.dart';
+import '../widgets/ruby_text.dart';
 
 /// ランダム日記表示画面
 /// 全ての日記からランダムに1件を表示
@@ -111,7 +112,7 @@ class _RandomScreenState extends State<RandomScreen> {
                       onPressed: () => Navigator.pop(context),
                     ),
                     Expanded(
-                      child: Text(
+                      child: RubyText(
                         '🎲 ${l10n.random}',
                         semanticsLabel: l10n.random,
                         style: const TextStyle(
@@ -164,7 +165,7 @@ class _RandomScreenState extends State<RandomScreen> {
                         color: Colors.white,
                       ),
                       const SizedBox(height: 16),
-                      Text(
+                      RubyText(
                         _errorMessage!.startsWith('ERROR:')
                             ? l10n.randomError(_errorMessage!.substring(6))
                             : l10n.randomNoDiary,
@@ -177,7 +178,7 @@ class _RandomScreenState extends State<RandomScreen> {
                       FilledButton.icon(
                         onPressed: () => Navigator.of(context).pop(),
                         icon: const Icon(Icons.home, color: Colors.white),
-                        label: Text(l10n.backToHome),
+                        label: RubyText(l10n.backToHome),
                       ),
                     ],
                   ),
@@ -193,7 +194,7 @@ class _RandomScreenState extends State<RandomScreen> {
                             color: Colors.white,
                           ),
                           const SizedBox(height: 16),
-                          Text(
+                          RubyText(
                             l10n.randomNoDiary,
                             style: const TextStyle(
                               fontSize: 16,
@@ -201,7 +202,7 @@ class _RandomScreenState extends State<RandomScreen> {
                             ),
                           ),
                           const SizedBox(height: 8),
-                          Text(
+                          RubyText(
                             l10n.startWritingDiary,
                             style: const TextStyle(
                               fontSize: 14,
@@ -212,7 +213,7 @@ class _RandomScreenState extends State<RandomScreen> {
                           FilledButton.icon(
                             onPressed: () => Navigator.of(context).pop(),
                             icon: const Icon(Icons.home, color: Colors.white),
-                            label: Text(l10n.backToHome),
+                            label: RubyText(l10n.backToHome),
                           ),
                         ],
                       ),
@@ -281,7 +282,7 @@ class _RandomScreenState extends State<RandomScreen> {
                                         color: Theme.of(context).colorScheme.primary,
                                       ),
                                       const SizedBox(width: 8),
-                                      Text(
+                                      RubyText(
                                         l10n.diary,
                                         style: TextStyle(
                                           fontSize: 16,
@@ -323,7 +324,7 @@ class _RandomScreenState extends State<RandomScreen> {
                                           color: Theme.of(context).colorScheme.primary,
                                         ),
                                         const SizedBox(width: 8),
-                                        Text(
+                                        RubyText(
                                           l10n.tags,
                                           style: TextStyle(
                                             fontSize: 16,
@@ -369,7 +370,7 @@ class _RandomScreenState extends State<RandomScreen> {
                                 child: FilledButton.icon(
                                   onPressed: _loadRandomEntry,
                                   icon: const Icon(Icons.shuffle),
-                                  label: Text(l10n.randomTryAgain),
+                                  label: RubyText(l10n.randomTryAgain),
                                   style: FilledButton.styleFrom(
                                     padding: const EdgeInsets.all(16),
                                   ),
@@ -394,7 +395,7 @@ class _RandomScreenState extends State<RandomScreen> {
                                     }
                                   },
                                   icon: const Icon(Icons.edit, color: Colors.white),
-                                  label: Text(l10n.edit, style: const TextStyle(color: Colors.white)),
+                                  label: RubyText(l10n.edit, style: const TextStyle(color: Colors.white)),
                                   style: OutlinedButton.styleFrom(
                                     padding: const EdgeInsets.all(16),
                                     side: const BorderSide(color: Colors.white, width: 1),

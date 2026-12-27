@@ -6,7 +6,7 @@ class AppConstants {
   // アプリ情報
   static const String appName = 'Daily Diary';
   // pubspec.yaml の version と同じにする（test/app_version_test.dart が確かめる）
-  static const String appVersion = '1.0.50';
+  static const String appVersion = '1.0.51';
 
   // こども向け学習サイト（ICP 上の静的サイト）。
   // ホームと設定の 2 箇所から開くので定数に置く。
@@ -22,6 +22,7 @@ class AppConstants {
   // 設定キー（SharedPreferences）
   static const String prefAppLockEnabled = 'app_lock_enabled';
   static const String prefLastBackupAt = 'last_backup_at';
+  static const String prefFurigana = 'furigana_enabled';
   static const String prefOnboardingDone = 'onboarding_done';
   static const String prefDriveSignedIn = 'drive_signed_in';
   static const String prefDriveAccountEmail = 'drive_account_email';

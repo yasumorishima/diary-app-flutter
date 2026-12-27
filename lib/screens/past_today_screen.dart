@@ -9,6 +9,7 @@ import 'write_screen.dart';
 import '../widgets/language_dialog.dart';
 import '../widgets/mood_button.dart';
 import '../utils/theme.dart';
+import '../widgets/ruby_text.dart';
 
 /// 過去の今日画面
 /// 同じ月日の過去の日記を表示
@@ -66,7 +67,7 @@ class _PastTodayScreenState extends State<PastTodayScreen> {
                       onPressed: () => Navigator.pop(context),
                     ),
                     Expanded(
-                      child: Text(
+                      child: RubyText(
                         l10n.pastTodayTitle(monthDay),
                         style: const TextStyle(
                           fontSize: 28,
@@ -116,7 +117,7 @@ class _PastTodayScreenState extends State<PastTodayScreen> {
                           children: [
                             const Icon(Icons.error_outline, size: 60, color: Colors.white),
                             const SizedBox(height: 16),
-                            Text(
+                            RubyText(
                               l10n.randomError(snapshot.error.toString()),
                               style: const TextStyle(color: Colors.white),
                             ),
@@ -138,7 +139,7 @@ class _PastTodayScreenState extends State<PastTodayScreen> {
                               color: Colors.white,
                             ),
                             const SizedBox(height: 16),
-                            Text(
+                            RubyText(
                               l10n.pastTodayNoPastEntries(monthDay),
                               style: const TextStyle(
                                 fontSize: 16,
@@ -146,7 +147,7 @@ class _PastTodayScreenState extends State<PastTodayScreen> {
                               ),
                             ),
                             const SizedBox(height: 8),
-                            Text(
+                            RubyText(
                               l10n.pastTodayKeepWriting,
                               style: const TextStyle(
                                 fontSize: 14,

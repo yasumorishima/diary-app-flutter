@@ -309,5 +309,7 @@
   "townSummary": "Tagebuchstadt {year}. Blöcke: {count}",
   "townPrevEntry": "Vorheriger Eintrag",
   "townNextEntry": "Nächster Eintrag",
-  "townResetView": "Ansicht zurücksetzen"
+  "townResetView": "Ansicht zurücksetzen",
+  "furigana": "Furigana",
+  "furiganaDesc": "Zeigt die Lesung über Kanji auf dem Bildschirm (nicht im Tagebuchtext)"
 }

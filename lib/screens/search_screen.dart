@@ -9,6 +9,7 @@ import '../utils/theme.dart';
 import 'write_screen.dart';
 import '../widgets/language_dialog.dart';
 import '../widgets/mood_button.dart';
+import '../widgets/ruby_text.dart';
 
 /// 検索画面
 /// キーワードとタグで日記を検索
@@ -86,7 +87,7 @@ class _SearchScreenState extends State<SearchScreen> {
       final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(l10n.searchEnterKeywordOrTag),
+          content: RubyText(l10n.searchEnterKeywordOrTag),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -136,7 +137,7 @@ class _SearchScreenState extends State<SearchScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.randomError(e.toString())),
+            content: RubyText(l10n.randomError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -169,6 +170,14 @@ class _SearchScreenState extends State<SearchScreen> {
     final isDark = themeProvider.isDarkMode;
     final l10n = AppLocalizations.of(context)!;
     final dateFormat = DateFormat('yyyy/M/d');
+    final hintStyle =
+        TextStyle(color: isDark ? Colors.grey[400] : Colors.grey[600]);
+    final hint = rubyHint(
+        context,
+        _searchType == 'tag'
+            ? l10n.searchTagPlaceholder
+            : l10n.searchDiaryContent,
+        hintStyle);
 
     return Scaffold(
       body: Container(
@@ -203,7 +212,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       onPressed: () => Navigator.pop(context),
                     ),
                     Expanded(
-                      child: Text(
+                      child: RubyText(
                         '🔍 ${l10n.search}',
                         semanticsLabel: l10n.search,
                         style: const TextStyle(
@@ -260,7 +269,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     segments: [
                       ButtonSegment(
                         value: 'keyword',
-                        label: Text(
+                        label: RubyText(
                           l10n.keyword,
                           style: TextStyle(
                             // 選んでいる側は明るい色の上にのる
@@ -276,7 +285,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       ),
                       ButtonSegment(
                         value: 'tag',
-                        label: Text(
+                        label: RubyText(
                           l10n.tags,
                           style: TextStyle(
                             // 選んでいる側は明るい色の上にのる
@@ -308,10 +317,9 @@ class _SearchScreenState extends State<SearchScreen> {
                         color: isDark ? Colors.white : Colors.black,
                       ),
                       decoration: InputDecoration(
-                        hintText: l10n.searchDiaryContent,
-                        hintStyle: TextStyle(
-                          color: isDark ? Colors.grey[400] : Colors.grey[600],
-                        ),
+                        hintText: hint.hintText,
+                        hint: hint.hint,
+                        hintStyle: hintStyle,
                         prefixIcon: Icon(
                           Icons.search,
                           color: isDark ? Colors.grey[400] : Colors.grey[600],
@@ -347,10 +355,9 @@ class _SearchScreenState extends State<SearchScreen> {
                         color: isDark ? Colors.white : Colors.black,
                       ),
                       decoration: InputDecoration(
-                        hintText: l10n.searchTagPlaceholder,
-                        hintStyle: TextStyle(
-                          color: isDark ? Colors.grey[400] : Colors.grey[600],
-                        ),
+                        hintText: hint.hintText,
+                        hint: hint.hint,
+                        hintStyle: hintStyle,
                         prefixIcon: Icon(
                           Icons.local_offer,
                           color: isDark ? Colors.grey[400] : Colors.grey[600],
@@ -391,7 +398,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     else if (_tagSuggestions.isEmpty)
                       Padding(
                         padding: const EdgeInsets.all(16.0),
-                        child: Text(
+                        child: RubyText(
                           l10n.noTagsYet,
                           style: TextStyle(
                             fontSize: 14,
@@ -406,7 +413,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         children: [
                           Padding(
                             padding: const EdgeInsets.only(left: 4.0, bottom: 8.0),
-                            child: Text(
+                            child: RubyText(
                               l10n.tagSuggestions(_tagSuggestions.length),
                               style: TextStyle(
                                 fontSize: 12,
@@ -462,7 +469,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.search),
-                    label: Text(_isSearching ? l10n.searching : l10n.search),
+                    label: RubyText(_isSearching ? l10n.searching : l10n.search),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.all(16),
                     ),
@@ -474,7 +481,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     OutlinedButton.icon(
                       onPressed: _clearSearch,
                       icon: const Icon(Icons.refresh),
-                      label: Text(l10n.clear),
+                      label: RubyText(l10n.clear),
                       style: OutlinedButton.styleFrom(
                         padding: const EdgeInsets.all(12),
                       ),
@@ -500,7 +507,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               color: Colors.white,
                             ),
                             const SizedBox(height: 16),
-                            Text(
+                            RubyText(
                               l10n.searchByKeywordOrTag,
                               style: const TextStyle(
                                 fontSize: 16,
@@ -521,7 +528,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                   color: Colors.white,
                                 ),
                                 const SizedBox(height: 16),
-                                Text(
+                                RubyText(
                                   l10n.searchNoResults,
                                   style: const TextStyle(
                                     fontSize: 16,
@@ -529,7 +536,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                   ),
                                 ),
                                 const SizedBox(height: 8),
-                                Text(
+                                RubyText(
                                   l10n.searchTryDifferentKeyword,
                                   style: const TextStyle(
                                     fontSize: 14,
@@ -554,7 +561,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                       color: Colors.white,
                                     ),
                                     const SizedBox(width: 8),
-                                    Text(
+                                    RubyText(
                                       l10n.searchResults(_searchResults.length),
                                       style: const TextStyle(
                                         fontSize: 16,

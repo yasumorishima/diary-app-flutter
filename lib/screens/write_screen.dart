@@ -14,6 +14,7 @@ import '../utils/theme.dart';
 import '../widgets/celebration.dart';
 import '../widgets/mood_button.dart';
 import 'stamps_screen.dart';
+import '../widgets/ruby_text.dart';
 
 /// 日記を書く画面（ゆるのり ポップ版・本文フリー入力の日記エディタ）
 class WriteScreen extends StatefulWidget {
@@ -114,17 +115,17 @@ class _WriteScreenState extends State<WriteScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.unsavedChangesTitle),
-        content: Text(l10n.unsavedChangesMessage),
+        title: RubyText(l10n.unsavedChangesTitle),
+        content: RubyText(l10n.unsavedChangesMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancel),
+            child: RubyText(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: AppTheme.dangerButton,
-            child: Text(l10n.discardChanges),
+            child: RubyText(l10n.discardChanges),
           ),
         ],
       ),
@@ -162,18 +163,18 @@ class _WriteScreenState extends State<WriteScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(l10n.deleteEntryTitle),
-        content: Text(
+        title: RubyText(l10n.deleteEntryTitle),
+        content: RubyText(
             l10n.deleteEntryMessage(DateFormat('yyyy/M/d').format(date))),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancel),
+            child: RubyText(l10n.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
             style: AppTheme.dangerButton,
-            child: Text(l10n.delete),
+            child: RubyText(l10n.delete),
           ),
         ],
       ),
@@ -191,7 +192,7 @@ class _WriteScreenState extends State<WriteScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.deleteError(e.toString())),
+            content: RubyText(l10n.deleteError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -250,7 +251,7 @@ class _WriteScreenState extends State<WriteScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.saveError(e.toString())),
+            content: RubyText(l10n.saveError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -308,7 +309,7 @@ class _WriteScreenState extends State<WriteScreen> {
                   },
                 ),
                 Expanded(
-                  child: Text(
+                  child: RubyText(
                     '✍️ ${dateFormat.format(_selectedDate)}',
                     semanticsLabel: dateFormat.format(_selectedDate),
                     style: const TextStyle(
@@ -348,7 +349,7 @@ class _WriteScreenState extends State<WriteScreen> {
                       child: TextButton.icon(
                         onPressed: _isSaving ? null : _deleteDiary,
                         icon: const Icon(Icons.delete_outline),
-                        label: Text(l10n.deleteEntryTitle),
+                        label: RubyText(l10n.deleteEntryTitle),
                         style: TextButton.styleFrom(
                           foregroundColor: AppTheme.dangerText(isDark),
                         ),
@@ -384,7 +385,7 @@ class _WriteScreenState extends State<WriteScreen> {
                     color: AppTheme.popGrape,
                   ),
                 )
-              : Text(
+              : RubyText(
                   l10n.save,
                   style: const TextStyle(
                     color: AppTheme.popGrape,
@@ -476,7 +477,7 @@ class _WriteScreenState extends State<WriteScreen> {
       child: Row(
         children: [
           Expanded(
-            child: Text(
+            child: RubyText(
               '💡 ${l10n.writePromptHint(widget.promptText!)}',
               semanticsLabel: l10n.writePromptHint(widget.promptText!),
               style: TextStyle(
@@ -509,6 +510,8 @@ class _WriteScreenState extends State<WriteScreen> {
   }
 
   Widget _buildContentField(bool isDark, AppLocalizations l10n) {
+    final hintStyle = TextStyle(color: AppTheme.subTextColor(isDark));
+    final hint = rubyHint(context, l10n.diaryPlaceholder, hintStyle);
     return Container(
       decoration: BoxDecoration(
         color: AppTheme.cardColor(isDark),
@@ -526,11 +529,17 @@ class _WriteScreenState extends State<WriteScreen> {
           color: AppTheme.textColor(isDark),
         ),
         decoration: InputDecoration(
-          hintText: l10n.diaryPlaceholder,
-          hintStyle: TextStyle(color: AppTheme.subTextColor(isDark)),
+          hintText: hint.hintText,
+          hint: hint.hint,
+          hintStyle: hintStyle,
           border: InputBorder.none,
           isCollapsed: true,
         ),
+        errorBuilder: furiganaOn(context)
+            ? (context, error) => RubyText(error,
+                style: TextStyle(
+                    fontSize: 12, color: Theme.of(context).colorScheme.error))
+            : null,
         validator: (value) {
           if (value == null || value.trim().isEmpty) {
             return l10n.diaryValidationError;
@@ -542,6 +551,10 @@ class _WriteScreenState extends State<WriteScreen> {
   }
 
   Widget _buildTagsField(bool isDark, AppLocalizations l10n) {
+    final hintStyle = TextStyle(color: AppTheme.subTextColor(isDark));
+    final hint = rubyHint(context, l10n.tagsPlaceholder, hintStyle);
+    final helperStyle = hintStyle.copyWith(fontSize: 12);
+    final ruby = furiganaOn(context);
     return Container(
       decoration: BoxDecoration(
         color: AppTheme.cardColor(isDark),
@@ -555,9 +568,11 @@ class _WriteScreenState extends State<WriteScreen> {
           icon: const ExcludeSemantics(
             child: Text('🏷️', style: TextStyle(fontSize: 18)),
           ),
-          hintText: l10n.tagsPlaceholder,
-          hintStyle: TextStyle(color: AppTheme.subTextColor(isDark)),
-          helperText: l10n.tagsHelper,
+          hintText: hint.hintText,
+          hint: hint.hint,
+          hintStyle: hintStyle,
+          helperText: ruby ? null : l10n.tagsHelper,
+          helper: ruby ? RubyText(l10n.tagsHelper, style: helperStyle) : null,
           helperStyle: TextStyle(color: AppTheme.subTextColor(isDark)),
           border: InputBorder.none,
         ),
@@ -586,7 +601,7 @@ class _WriteScreenState extends State<WriteScreen> {
             child: Container(
               alignment: Alignment.center,
               padding: const EdgeInsets.symmetric(vertical: 18),
-              child: Text(
+              child: RubyText(
                 _isSaving ? l10n.saving : '💾 ${l10n.save}',
                 semanticsLabel: _isSaving ? l10n.saving : l10n.save,
                 style: const TextStyle(

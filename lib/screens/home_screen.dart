@@ -22,6 +22,7 @@ import '../widgets/mood_button.dart';
 import 'calendar_screen.dart';
 import 'settings_screen.dart';
 import '../widgets/language_dialog.dart';
+import '../widgets/ruby_text.dart';
 
 /// ホーム画面（ゆるのり ポップ版）
 class HomeScreen extends StatefulWidget {
@@ -232,7 +233,7 @@ class _HomeScreenState extends State<HomeScreen> {
           Row(
             children: [
               Expanded(
-                child: Text(
+                child: RubyText(
                   l10n.appTitle,
                   // 題名の先頭の絵文字は飾り。そのままだと読み上げが
                   // 「本 連用日記」のように読む（2026-09-01 に実機で確認）。
@@ -265,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   BoxShadow(color: Color(0xFFFFD0E5), offset: Offset(0, 4)),
                 ],
               ),
-              child: Text(
+              child: RubyText(
                 '🔥 ${l10n.homeStreakDays(_streak)}',
                 semanticsLabel: l10n.homeStreakDays(_streak),
                 style: const TextStyle(
@@ -320,7 +321,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Row(
                   children: [
-                    Text(
+                    RubyText(
                       l10n.homePromptLabel,
                       style: TextStyle(
                         fontSize: 11,
@@ -329,7 +330,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text(
+                    RubyText(
                       '· ${l10n.homePromptSkip}',
                       style: TextStyle(
                         fontSize: 11,
@@ -340,7 +341,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
                 const SizedBox(height: 4),
-                Text(
+                RubyText(
                   _todayPrompt(l10n),
                   semanticsLabel: spokenText(_todayPrompt(l10n)),
                   style: TextStyle(
@@ -411,7 +412,7 @@ class _HomeScreenState extends State<HomeScreen> {
               BoxShadow(color: AppTheme.popGrapeShadow, offset: Offset(0, 7)),
             ],
           ),
-          child: Text(
+          child: RubyText(
             '＋ ${l10n.writeTodayButton}',
             textAlign: TextAlign.center,
             style: const TextStyle(
@@ -462,7 +463,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Text(emoji, style: const TextStyle(fontSize: 22))),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
+                child: RubyText(
                   label,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -510,7 +511,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      RubyText(
                         l10n.kidsSite,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -520,7 +521,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       const SizedBox(height: 2),
-                      Text(
+                      RubyText(
                         l10n.kidsSiteDesc,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -554,7 +555,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final l10n = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(
+        content: RubyText(
           l10n.urlOpenError,
           style: const TextStyle(color: Colors.white),
         ),
@@ -579,7 +580,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ExcludeSemantics(
                     child: Text(emoji, style: const TextStyle(fontSize: 16))),
                 const SizedBox(width: 6),
-                Text(
+                RubyText(
                   label,
                   style: TextStyle(
                     fontSize: 13,
@@ -622,7 +623,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
+              RubyText(
                 l10n.homeCollectedStamps(_earnedStamps.length),
                 style: TextStyle(
                   fontSize: 13,

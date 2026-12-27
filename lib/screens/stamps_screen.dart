@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:diary_app/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../providers/theme_provider.dart';
 import '../services/streak_service.dart';
 import '../utils/theme.dart';
+import '../widgets/ruby_text.dart';
 
 /// スタンプID → ローカライズ名。celebration からも使う。
 String stampLabel(AppLocalizations l10n, String id) {
@@ -114,7 +117,7 @@ class _StampsScreenState extends State<StampsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                RubyText(
                   '🎁 ${l10n.stampsTitle}',
                   semanticsLabel: l10n.stampsTitle,
                   style: TextStyle(
@@ -124,7 +127,7 @@ class _StampsScreenState extends State<StampsScreen> {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
+                RubyText(
                   l10n.stampsCount(_earned.length),
                   style: TextStyle(
                     fontSize: 13,
@@ -141,12 +144,15 @@ class _StampsScreenState extends State<StampsScreen> {
   }
 
   Widget _buildGrid(bool isDark, AppLocalizations l10n) {
+    final textScale = MediaQuery.textScalerOf(context).scale(12) / 12;
     return GridView.count(
       padding: const EdgeInsets.all(16),
       crossAxisCount: 3,
       mainAxisSpacing: 14,
       crossAxisSpacing: 14,
-      childAspectRatio: 0.82,
+      // ふりがなと、大きくした文字の分だけ背を高くする
+      // （狭い画面で名前が 2 行になっても収まる）
+      childAspectRatio: (furiganaOn(context) ? 0.7 : 0.82) / math.max(1, textScale),
       children: StampService.all.map((stamp) {
         final got = _earned.contains(stamp.id);
         final card = Container(
@@ -180,7 +186,7 @@ class _StampsScreenState extends State<StampsScreen> {
               const SizedBox(height: 8),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: Text(
+                child: RubyText(
                   got ? stampLabel(l10n, stamp.id) : l10n.stampLockedHint,
                   textAlign: TextAlign.center,
                   maxLines: 2,

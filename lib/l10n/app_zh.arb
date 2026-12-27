@@ -431,5 +431,7 @@
   "townSummary": "{year}年的日记小镇。方块：{count}个",
   "townPrevEntry": "上一篇日记",
   "townNextEntry": "下一篇日记",
-  "townResetView": "重置视角"
+  "townResetView": "重置视角",
+  "furigana": "注音假名",
+  "furiganaDesc": "在界面的汉字上方显示读音（日记正文除外）"
 }

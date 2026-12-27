@@ -10,6 +10,7 @@ import '../utils/theme.dart';
 import '../widgets/mood_button.dart';
 import 'diary_town_screen.dart';
 import 'year_review_screen.dart';
+import '../widgets/ruby_text.dart';
 
 /// ふりかえり画面（ゆるのり ポップ版・採点や感情分析はなし）
 class StatsScreen extends StatefulWidget {
@@ -98,7 +99,7 @@ class _StatsScreenState extends State<StatsScreen> {
         final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(l10n.randomError(e.toString())),
+            content: RubyText(l10n.randomError(e.toString())),
             backgroundColor: AppTheme.dangerFill,
           ),
         );
@@ -154,7 +155,7 @@ class _StatsScreenState extends State<StatsScreen> {
             onPressed: () => Navigator.pop(context),
           ),
           Expanded(
-            child: Text(
+            child: RubyText(
               '✨ ${l10n.reviewTitle}',
               semanticsLabel: l10n.reviewTitle,
               style: TextStyle(
@@ -177,7 +178,7 @@ class _StatsScreenState extends State<StatsScreen> {
           const ExcludeSemantics(
               child: Text('📭', style: TextStyle(fontSize: 64))),
           const SizedBox(height: 16),
-          Text(
+          RubyText(
             l10n.randomNoDiary,
             style: TextStyle(
               fontSize: 18,
@@ -186,7 +187,7 @@ class _StatsScreenState extends State<StatsScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          Text(
+          RubyText(
             l10n.startWritingDiary,
             style: TextStyle(color: AppTheme.subTextColor(isDark)),
           ),
@@ -244,7 +245,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   child: Text(emoji, style: const TextStyle(fontSize: 26))),
               const SizedBox(width: 12),
               Expanded(
-                child: Text(
+                child: RubyText(
                   title,
                   style: TextStyle(
                     fontWeight: FontWeight.w800,
@@ -273,13 +274,13 @@ class _StatsScreenState extends State<StatsScreen> {
             children: [
               Text(emoji, style: const TextStyle(fontSize: 26)),
               const SizedBox(height: 6),
-              Text(
+              RubyText(
                 value,
                 style: TextStyle(
                     fontSize: 22, fontWeight: FontWeight.w900, color: color),
               ),
               const SizedBox(height: 2),
-              Text(
+              RubyText(
                 label,
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -325,10 +326,10 @@ class _StatsScreenState extends State<StatsScreen> {
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Row(
             children: [
-              Text(label,
+              RubyText(label,
                   style: TextStyle(color: AppTheme.subTextColor(isDark))),
               const Spacer(),
-              Text(
+              RubyText(
                 value,
                 style: TextStyle(
                     fontWeight: FontWeight.bold,
@@ -346,7 +347,7 @@ class _StatsScreenState extends State<StatsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          RubyText(
             l10n.statsPeriod,
             style: TextStyle(
                 fontSize: 16,
@@ -374,7 +375,7 @@ class _StatsScreenState extends State<StatsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          RubyText(
             l10n.statsMoodShare,
             style: TextStyle(
                 fontSize: 16,
@@ -402,7 +403,7 @@ class _StatsScreenState extends State<StatsScreen> {
                       style: const TextStyle(fontSize: 34),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                    RubyText(
                       e.key.isEmpty
                           ? '${l10n.notSet} ${e.value}'
                           : '${e.value}${l10n.times}',
@@ -428,7 +429,7 @@ class _StatsScreenState extends State<StatsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          RubyText(
             l10n.statsTopTags,
             style: TextStyle(
                 fontSize: 16,
