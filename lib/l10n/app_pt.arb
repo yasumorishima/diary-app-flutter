@@ -311,5 +311,5 @@
   "townNextEntry": "Próxima entrada",
   "townResetView": "Redefinir a visualização",
   "furigana": "Furigana",
-  "furiganaDesc": "Mostra a leitura acima dos kanji da tela (não no texto do diário)"
+  "furiganaDesc": "Mostra a leitura acima dos kanji, também no diário. Lá ela é automática e pode errar"
 }

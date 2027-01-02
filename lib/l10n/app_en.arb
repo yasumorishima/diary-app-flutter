@@ -433,5 +433,5 @@
   "townNextEntry": "Next entry",
   "townResetView": "Reset the view",
   "furigana": "Furigana",
-  "furiganaDesc": "Show readings above kanji on screen (not in your diary text)"
+  "furiganaDesc": "Show readings above kanji, in your diary too. Diary readings are automatic and can be wrong"
 }

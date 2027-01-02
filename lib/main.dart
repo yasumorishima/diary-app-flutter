@@ -41,6 +41,11 @@ void main() async {
   final localeProvider = LocaleProvider();
   await localeProvider.initialize();
 
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const ['IPADIC'],
+        await rootBundle.loadString('assets/furigana/LICENSE.txt'));
+  });
+
   final furiganaProvider = FuriganaProvider();
   await furiganaProvider.initialize();
 

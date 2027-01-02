@@ -433,5 +433,5 @@
   "townNextEntry": "Entrada siguiente",
   "townResetView": "Restablecer la vista",
   "furigana": "Furigana",
-  "furiganaDesc": "Muestra la lectura sobre los kanji de la pantalla (no en tu diario)"
+  "furiganaDesc": "Muestra la lectura sobre los kanji, también en tu diario. Allí es automática y puede fallar"
 }

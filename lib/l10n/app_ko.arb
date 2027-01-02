@@ -433,5 +433,5 @@
   "townNextEntry": "다음 일기",
   "townResetView": "시점 초기화",
   "furigana": "후리가나",
-  "furiganaDesc": "화면의 한자 위에 읽는 법을 표시합니다(일기 본문 제외)"
+  "furiganaDesc": "화면과 일기의 한자 위에 읽는 법을 표시합니다. 일기의 읽는 법은 자동이라 틀릴 수 있습니다"
 }

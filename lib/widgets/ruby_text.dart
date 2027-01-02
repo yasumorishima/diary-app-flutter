@@ -27,7 +27,7 @@ bool furiganaOn(BuildContext context) =>
 /// ふりがなは絵として重ねるだけで、文字そのものは変えない。だから
 /// 折り返しと読み上げは今までどおりで、読み上げが二重に読むこともない。
 ///
-/// 日記の本文・タグなど、使う人が書いた文字には [Text] を使う。
+/// 日記の本文など、使う人が書いた文には [RubyText.diary] を使う。
 class RubyText extends StatelessWidget {
   const RubyText(
     this.data, {
@@ -37,8 +37,23 @@ class RubyText extends StatelessWidget {
     this.maxLines,
     this.overflow,
     this.semanticsLabel,
-  });
+  }) : _diary = false;
 
+  /// 使う人が書いた文。読みは辞書で自動で決める（[FuriganaProvider.diaryMarks]）。
+  ///
+  /// 辞書を読み込んだときや、漢字の無い日記に移ったときに高さが変わらないよう、
+  /// 漢字が無くても行の高さは同じにする。
+  const RubyText.diary(
+    this.data, {
+    super.key,
+    this.style,
+    this.textAlign,
+    this.maxLines,
+    this.overflow,
+    this.semanticsLabel,
+  }) : _diary = true;
+
+  final bool _diary;
   final String data;
   final TextStyle? style;
   final TextAlign? textAlign;
@@ -58,8 +73,10 @@ class RubyText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!furiganaOn(context)) return _text(style);
-    final marks = furiganaFor(data);
-    if (marks.isEmpty) return _text(style);
+    final marks = _diary
+        ? context.watch<FuriganaProvider>().diaryMarks(data) ?? const []
+        : furiganaFor(data);
+    if (marks.isEmpty && !_diary) return _text(style);
 
     final base = DefaultTextStyle.of(context).style.merge(style);
     final size = MediaQuery.textScalerOf(context).scale(base.fontSize ?? 14);

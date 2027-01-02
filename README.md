@@ -78,12 +78,12 @@
 </p>
 
 <p align="center">
-  <b>ボタンや説明の漢字に、読みがつきます</b><br>
+  <b>ボタンや説明にも、自分で書いた日記にも、読みがつきます</b><br>
   お子さんや、日本語を勉強している人にも<br>
   いらないときは、ホームの「ふりがな」ボタンですぐ消せます<br>
   （アプリを日本語で表示しているときに使えます）<br>
-  自分で書いた日記には、つきません<br>
-  <i>Small hiragana readings above the kanji in the app's buttons and labels.<br>On by default when the app is in Japanese. One tap on the home screen turns them off.<br>Your own diary entries stay as you wrote them.</i>
+  日記の読みはスマホの中で自動でつけるので、名前などはまちがうことがあります<br>
+  <i>Small hiragana readings above the kanji in the app's buttons and labels, and in your diary entries.<br>On by default when the app is in Japanese. One tap on the home screen turns them off.<br>Diary readings are worked out on your phone, so names can sometimes be wrong.</i>
 </p>
 
 ## 🔒 あなたの日記は、あなたのもの / Your diary stays yours
@@ -113,7 +113,7 @@
 | **10 Language Support** | 🇯🇵 Japanese, 🇺🇸 English, 🇨🇳 Chinese, 🇰🇷 Korean, 🇪🇸 Spanish, 🇧🇷 Portuguese, 🇮🇳 Hindi, 🇮🇩 Indonesian, 🇫🇷 French, 🇩🇪 German |
 | **Dark Mode** | Full dark mode support with system preference detection |
 | **Readable Text** | Text colours on the coloured headers, buttons, notices and cards are chosen for a contrast ratio of at least 4.5:1 in light and dark mode; `test/contrast_test.dart` checks the main colour pairs |
-| **Furigana (Japanese)** | Optional readings above the kanji in the app's own text (on by default, Japanese display only, one-tap switch on the home screen). Diary text and tags are left alone. The readings are bundled with the app and nothing is sent anywhere. They are drawn on top of the text, so a screen reader still hears each sentence once. `test/furigana_test.dart` fails if any string in the Japanese language file has a kanji without a reading |
+| **Furigana (Japanese)** | Optional readings above the kanji in the app's own text and in diary entries (on by default, Japanese display only, one-tap switch on the home screen). Diary text is read on the device by a small analyzer written in Dart with a compact IPADIC dictionary (`lib/services/reading_analyzer.dart`, about 2.2 MB compressed), so nothing is sent anywhere. Names and rare words can still be misread. Tags are left alone. They are drawn on top of the text, so a screen reader still hears each sentence once. `test/furigana_test.dart` fails if any string in the Japanese language file has a kanji without a reading |
 | **Offline-First** | All data stored locally on device — no account needed, works fully offline |
 | **Calendar View** | Visual calendar with mood indicators and quick navigation |
 | **Mood Stickers** | One-tap mood stickers on the home and writing screens |
