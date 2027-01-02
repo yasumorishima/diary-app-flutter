@@ -311,5 +311,5 @@
   "townNextEntry": "Note suivante",
   "townResetView": "Réinitialiser la vue",
   "furigana": "Furigana",
-  "furiganaDesc": "Affiche la lecture au-dessus des kanji à l’écran (pas dans votre journal)"
+  "furiganaDesc": "Affiche la lecture au-dessus des kanji, journal compris. Dans le journal, elle est automatique et peut être fausse"
 }

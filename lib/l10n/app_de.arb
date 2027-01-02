@@ -311,5 +311,5 @@
   "townNextEntry": "Nächster Eintrag",
   "townResetView": "Ansicht zurücksetzen",
   "furigana": "Furigana",
-  "furiganaDesc": "Zeigt die Lesung über Kanji auf dem Bildschirm (nicht im Tagebuchtext)"
+  "furiganaDesc": "Zeigt die Lesung über Kanji, auch im Tagebuch. Dort ist sie automatisch und kann falsch sein"
 }

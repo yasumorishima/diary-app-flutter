@@ -1589,6 +1589,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
               _launchURL(url);
             },
           ),
+
+          const Divider(height: 1),
+
+          // 使っているソフトと辞書のライセンス
+          ListTile(
+            leading: const Icon(Icons.article_outlined, color: Colors.white),
+            title: Text(MaterialLocalizations.of(context).licensesPageTitle,
+                style: const TextStyle(color: Colors.white)),
+            trailing: const Icon(Icons.chevron_right, color: Colors.white),
+            onTap: () => showLicensePage(
+              context: context,
+              applicationVersion: AppConstants.appVersion,
+            ),
+          ),
                   ],
                 ),
               ),

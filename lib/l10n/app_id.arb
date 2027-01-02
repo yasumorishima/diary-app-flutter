@@ -311,5 +311,5 @@
   "townNextEntry": "Entri berikutnya",
   "townResetView": "Atur ulang tampilan",
   "furigana": "Furigana",
-  "furiganaDesc": "Tampilkan cara baca di atas kanji di layar (tidak pada isi buku harian)"
+  "furiganaDesc": "Tampilkan cara baca di atas kanji, termasuk di buku harian. Di sana dibuat otomatis dan bisa keliru"
 }

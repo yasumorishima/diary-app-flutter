@@ -433,5 +433,5 @@
   "townNextEntry": "下一篇日记",
   "townResetView": "重置视角",
   "furigana": "注音假名",
-  "furiganaDesc": "在界面的汉字上方显示读音（日记正文除外）"
+  "furiganaDesc": "在界面和日记的汉字上方显示读音。日记的读音是自动生成的，可能有误"
 }

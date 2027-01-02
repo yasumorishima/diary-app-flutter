@@ -502,7 +502,7 @@ class _DiaryTownScreenState extends State<DiaryTownScreen>
                             ),
                             const SizedBox(height: 2),
                             // 日記ごとにカードの高さが変わると、まちが上下に動いてしまう
-                            Text(
+                            RubyText.diary(
                               '${entry.content}\n',
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,

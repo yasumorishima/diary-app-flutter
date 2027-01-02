@@ -1,6 +1,6 @@
 name: diary_app
 description: 連用日記 - Flutter版スマホアプリ
-version: 1.0.52+52
+version: 1.0.53+53
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -72,6 +72,7 @@ flutter:
   # アセット（アイコン、画像等）
   assets:
     - assets/icon/
+    - assets/furigana/  # 日記の本文のふりがなの辞書と、そのライセンス
 
 # アプリアイコン自動生成設定
 flutter_launcher_icons:

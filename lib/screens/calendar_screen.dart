@@ -566,7 +566,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                                   ),
                                                 ),
                                                 const SizedBox(height: 6),
-                                                Text(
+                                                RubyText.diary(
                                                   entry.content,
                                                   maxLines: 2,
                                                   overflow:

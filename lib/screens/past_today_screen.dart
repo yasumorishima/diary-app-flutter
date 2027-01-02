@@ -228,7 +228,7 @@ class _PastTodayScreenState extends State<PastTodayScreen> {
                                 const SizedBox(height: 12),
 
                                 // 日記内容
-                                Text(
+                                RubyText.diary(
                                   entry.content,
                                   style: TextStyle(
                                     fontSize: 15,

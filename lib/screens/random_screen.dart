@@ -293,7 +293,7 @@ class _RandomScreenState extends State<RandomScreen> {
                                     ],
                                   ),
                                   const SizedBox(height: 12),
-                                  Text(
+                                  RubyText.diary(
                                     _currentEntry!.content,
                                     style: TextStyle(
                                       fontSize: 15,

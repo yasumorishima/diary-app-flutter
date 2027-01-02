@@ -619,7 +619,7 @@ class _SearchScreenState extends State<SearchScreen> {
                                               CrossAxisAlignment.start,
                                           children: [
                                             const SizedBox(height: 4),
-                                            Text(
+                                            RubyText.diary(
                                               entry.content,
                                               maxLines: 2,
                                               overflow: TextOverflow.ellipsis,
