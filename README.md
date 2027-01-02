@@ -74,11 +74,11 @@
 
 <p align="center">
   <img src="docs/readme/home_furigana.png" width="346" alt="ホーム画面。連用日記、お題、記録などの漢字の上に読みが出ていて、右上に「ふりがな」の切り替えボタンがある">&nbsp;&nbsp;
-  <img src="docs/readme/settings_furigana.png" width="360" alt="設定画面の表示設定。「ふりがな」のスイッチを入れたところ">
+  <img src="docs/readme/diary_furigana.png" width="346" alt="自分で書いた日記の一覧。近所、公園、散歩、配信などの漢字の上に読みが出ている">
 </p>
 
 <p align="center">
-  <b>ボタンや説明にも、自分で書いた日記にも、読みがつきます</b><br>
+  <b>ボタンや説明にも、自分で書いた日記にも、読みがつきます</b>（タグをのぞく）<br>
   お子さんや、日本語を勉強している人にも<br>
   いらないときは、ホームの「ふりがな」ボタンですぐ消せます<br>
   （アプリを日本語で表示しているときに使えます）<br>
@@ -219,7 +219,7 @@ This app was developed using **Claude Code** (AI-assisted development tool by An
 <details>
 <summary><b>How the README images were made</b></summary>
 
-The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries, driven by Playwright in a phone-sized window. The 3D banner is an HTML/CSS 3D scene that shows those screenshots on phones, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner and the town are still images. The older Play Store screenshots are in `assets/store/`.
+The screenshots and GIFs in `docs/readme/` were captured from a web build of this app (`flutter build web`) with sample diary entries (the town uses a larger one-year sample than the other screens), driven by Playwright in a phone-sized window. The 3D banner is an HTML/CSS 3D scene that shows those screenshots on phones, rendered frame by frame; the privacy picture is HTML rendered to an image. With "reduce motion" on, the banner and the town are still images. The older Play Store screenshots are in `assets/store/`.
 
 </details>
 
